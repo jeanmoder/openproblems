@@ -1,0 +1,20 @@
+41|2888|E|0|own|resident|child_word|2888.2;2888.3;2888.4;2888.5;2889|All five children of the Leghorn merchant have entries (four of them without birth years).
+42|4047|N|0|||none||Birth order of the subject and her stated adult age; no accompanying relative.
+43|154|N|0|||none||General remark about boys on tour.
+44|1064|E|0|own|resident|child_word|1064.2;1064.3|Two children taken home from Florence in 1733 have entries.
+45|324|E|0|own|tour|age_stated|4452;1072|Daughter and nine-year-old granddaughter both have entries with birth years.
+46|2828|E|0|own|tour|child_word|2828.2;2828.3;2828.4;2828.5|Four small children, one born at Naples in 1797, all have entries.
+47|5264|U|1|own|resident|child_word||A child she bore at about eighteen; the entry does not say where; no entry for the child.
+48|2891|E|0|own|tour|kin_word|2129.1;2129.2|Two orphaned Grimston girls travelling with the couple have entries (no birth years); the d'Osmond family is French.
+49|608.2|P|4|own|resident|child_word||Monument of 1719 at Leghorn to four children of the couple; ages not given; no entries.
+50|3170|E|0|own|tour|child_word|3170.2|Infant daughter brought to Florence in 1775 has an entry (no birth year).
+51|3134|E|0|own|resident|child_word|3135|Daughter painted as a child in Naples has an entry.
+52|3916|E|0|own|resident|child_word|3916.2;3916.3|Two infant sons buried at Leghorn have entries (no birth years).
+53|637|E|0|own|resident|child_word|637.2;637.3;637.4|Three daughters of the Venice merchant have entries.
+54|4187|N|0|||none||Birth order of the subject.
+55|1383|E|0|own|resident|child_word|1383.1|Infant son who died at Leghorn in 1796 has an entry (no birth year).
+56|4692|Y|1|own|tour|age_stated|4692.1;4692.2;4692.3;4692.4;4692.5;4692.6;4692.7|Seven children have entries; a fifth son, born 1778 and a midshipman, visited the family in Rome about 1791 and has no entry.
+57|2874|E|0|own|tour|age_stated|2874.2;2874.3;2874.4|Three children who died in Italy in 1797 have entries.
+58|3724|E|0|own|resident|child_word|3724.2;3724.3;3724.5;3724.6;3724.7|Infant son and the three daughters of the younger Panton have entries.
+59|912.2|P|5|own|resident|child_word||Five children of the couple buried at Leghorn 1757-63; ages not given; no entries. Same text as entry 912.1.
+60|912.1|P|5|own|resident|child_word||Five children of the couple buried at Leghorn 1757-63; ages not given; no entries. Same text as entry 912.2.

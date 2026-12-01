@@ -1,0 +1,95 @@
+{
+  "pid": 439396758105,
+  "status": "evidence added",
+  "headline": "Not provable here: the conjecture implies the Erdos-Straus conjecture. No counterexample: all 4,118,054,813 primes below 1e11 have a Type A or Type B congruence p = -4d or p = -n (mod 4dn-1), always with dn <= 18270 (the paper checked the first 10^4 primes). The conjecture is equivalent to its restriction to primes p = 1 (mod 24); explicit pairs are given for all other primes.",
+  "numbers": {
+    "primes_checked": 4118054813,
+    "upper_limit": 100000000000,
+    "counterexamples": 0,
+    "max_of_min_dn": 18270,
+    "attained_at_p": 55513585339,
+    "type": "B",
+    "d": 290,
+    "n": 63,
+    "max_of_min_dn_among_p_1_mod_24": 13234,
+    "attained_at_p_1_mod_24": 45894591961,
+    "not_covered_by_dn_le_K": {
+      "1": 2059018669,
+      "2": 1029500143,
+      "3": 720643900,
+      "5": 300255283,
+      "10": 113727594,
+      "20": 53150854,
+      "50": 10408661,
+      "100": 3119517,
+      "200": 739126,
+      "400": 157676,
+      "600": 59929
+    },
+    "primes_needing_exhaustive_search": 0,
+    "paper_range_first_10000_primes_max": 104729,
+    "first_10000_primes_without_type_A": [
+      193,
+      2521,
+      66529
+    ],
+    "first_10000_primes_without_type_B": [
+      3,
+      7,
+      31,
+      79,
+      127,
+      199,
+      409,
+      577,
+      2719,
+      5569,
+      8191,
+      9601,
+      23929,
+      83449,
+      102001
+    ],
+    "type_A_pairs_of_83449": [
+      [
+        13,
+        146
+      ],
+      [
+        17,
+        10
+      ],
+      [
+        53,
+        5
+      ],
+      [
+        321,
+        6
+      ]
+    ],
+    "run_seconds": [
+      69.4,
+      458.0,
+      475.9,
+      483.6
+    ],
+    "verify_seconds": 2
+  },
+  "sources": [
+    "https://arxiv.org/abs/2404.01508 (source, v3 read in full)",
+    "https://arxiv.org/abs/2608.24035 (citing work; abstract read)",
+    "https://arxiv.org/abs/1406.6307 (Salez; abstract read)",
+    "https://github.com/hidenori-endo/science-researcher/pull/134 (independent list of primes < 20000 without Type B; body read)"
+  ],
+  "limits": [
+    "No proof; a proof would prove the Erdos-Straus conjecture.",
+    "Bulk sieve re-derived by a second method only below 3e6; hardest primes spot-checked.",
+    "Whether published Erdos-Straus verifications (up to 1e17 or 1e18) already imply the conjecture in their range was not determined.",
+    "Not reviewed by a specialist."
+  ],
+  "title": "A congruence conjecture that would imply Erdős–Straus: no counterexample among the 4.1 billion primes below 10^11",
+  "checked": "The agent's verify.py passes. Not independently recomputed.",
+  "date": "2026-11-27",
+  "by": "AI agent"
+}

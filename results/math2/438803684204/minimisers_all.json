@@ -1,0 +1,1397 @@
+{
+"2,1": {
+"min_rho": "1.0",
+"minimisers": [
+"A_"
+],
+"tie_certificate": "single minimiser",
+"near_misses": []
+},
+"3,2": {
+"min_rho": "1.414213562373095048801689",
+"minimisers": [
+"BW"
+],
+"tie_certificate": "single minimiser",
+"near_misses": []
+},
+"3,3": {
+"min_rho": "2.0",
+"minimisers": [
+"Bw"
+],
+"tie_certificate": "single minimiser",
+"near_misses": []
+},
+"4,3": {
+"min_rho": "1.618033988749894848204587",
+"minimisers": [
+"CU"
+],
+"tie_certificate": "single minimiser",
+"near_misses": []
+},
+"4,4": {
+"min_rho": "2.0",
+"minimisers": [
+"C]"
+],
+"tie_certificate": "single minimiser",
+"near_misses": []
+},
+"4,5": {
+"min_rho": "2.561552812808830274910705",
+"minimisers": [
+"C^"
+],
+"tie_certificate": "single minimiser",
+"near_misses": []
+},
+"4,6": {
+"min_rho": "3.0",
+"minimisers": [
+"C~"
+],
+"tie_certificate": "single minimiser",
+"near_misses": []
+},
+"5,4": {
+"min_rho": "1.732050807568877293527446",
+"minimisers": [
+"DQo"
+],
+"tie_certificate": "single minimiser",
+"near_misses": []
+},
+"5,5": {
+"min_rho": "2.0",
+"minimisers": [
+"DUW"
+],
+"tie_certificate": "single minimiser",
+"near_misses": []
+},
+"5,6": {
+"min_rho": "2.449489742783178098197284",
+"minimisers": [
+"DFw"
+],
+"tie_certificate": "single minimiser",
+"near_misses": []
+},
+"5,7": {
+"min_rho": "2.8557725066359886758487",
+"minimisers": [
+"D]w"
+],
+"tie_certificate": "single minimiser",
+"near_misses": []
+},
+"5,8": {
+"min_rho": "3.236067977499789696409174",
+"minimisers": [
+"D]{"
+],
+"tie_certificate": "single minimiser",
+"near_misses": []
+},
+"5,9": {
+"min_rho": "3.645751311064590590501616",
+"minimisers": [
+"D^{"
+],
+"tie_certificate": "single minimiser",
+"near_misses": []
+},
+"5,10": {
+"min_rho": "4.0",
+"minimisers": [
+"D~{"
+],
+"tie_certificate": "single minimiser",
+"near_misses": []
+},
+"6,5": {
+"min_rho": "1.801937735804838252472205",
+"minimisers": [
+"ECZ?"
+],
+"tie_certificate": "single minimiser",
+"near_misses": []
+},
+"6,6": {
+"min_rho": "2.0",
+"minimisers": [
+"EEh_"
+],
+"tie_certificate": "single minimiser",
+"near_misses": []
+},
+"6,7": {
+"min_rho": "2.391382380630900845100729",
+"minimisers": [
+"ECxo"
+],
+"tie_certificate": "single minimiser",
+"near_misses": []
+},
+"6,8": {
+"min_rho": "2.732050807568877293527446",
+"minimisers": [
+"EEz_",
+"EQzO"
+],
+"tie_certificate": "exact tie certified by Sturm sequences: one common root of the gcd (degree 3) of the characteristic polynomials in [rho-1e-12, rho+1e-12]",
+"near_misses": []
+},
+"6,9": {
+"min_rho": "3.0",
+"minimisers": [
+"EFz_",
+"EUxo"
+],
+"tie_certificate": "all regular: rho = 2m/n exactly",
+"near_misses": []
+},
+"6,10": {
+"min_rho": "3.372281323269014329925306",
+"minimisers": [
+"EQ~o"
+],
+"tie_certificate": "single minimiser",
+"near_misses": []
+},
+"6,11": {
+"min_rho": "3.713584661871094092780462",
+"minimisers": [
+"E]zo"
+],
+"tie_certificate": "single minimiser",
+"near_misses": []
+},
+"6,12": {
+"min_rho": "4.0",
+"minimisers": [
+"E]~o"
+],
+"tie_certificate": "single minimiser",
+"near_misses": []
+},
+"6,13": {
+"min_rho": "4.372281323269014329925306",
+"minimisers": [
+"E]~w"
+],
+"tie_certificate": "single minimiser",
+"near_misses": []
+},
+"6,14": {
+"min_rho": "4.701562118716424343244109",
+"minimisers": [
+"E^~w"
+],
+"tie_certificate": "single minimiser",
+"near_misses": []
+},
+"6,15": {
+"min_rho": "5.0",
+"minimisers": [
+"E~~w"
+],
+"tie_certificate": "single minimiser",
+"near_misses": []
+},
+"7,6": {
+"min_rho": "1.847759065022573512256366",
+"minimisers": [
+"FCQb?"
+],
+"tie_certificate": "single minimiser",
+"near_misses": []
+},
+"7,7": {
+"min_rho": "2.0",
+"minimisers": [
+"FCp`_"
+],
+"tie_certificate": "single minimiser",
+"near_misses": []
+},
+"7,8": {
+"min_rho": "2.342923082777170208054859",
+"minimisers": [
+"FCQrO",
+"FCR`o"
+],
+"tie_certificate": "exact tie certified by Sturm sequences: one common root of the gcd (degree 4) of the characteristic polynomials in [rho-1e-12, rho+1e-12]",
+"near_misses": []
+},
+"7,9": {
+"min_rho": "2.64118647619329194611804",
+"minimisers": [
+"FCZTO",
+"FCpv?"
+],
+"tie_certificate": "exact tie certified by Sturm sequences: one common root of the gcd (degree 4) of the characteristic polynomials in [rho-1e-12, rho+1e-12]",
+"near_misses": []
+},
+"7,10": {
+"min_rho": "2.903211925911553287485216",
+"minimisers": [
+"FCxv?",
+"FEhuO"
+],
+"tie_certificate": "exact tie certified by Sturm sequences: one common root of the gcd (degree 4) of the characteristic polynomials in [rho-1e-12, rho+1e-12]",
+"near_misses": []
+},
+"7,11": {
+"min_rho": "3.176340998004517860663237",
+"minimisers": [
+"FCxv_"
+],
+"tie_certificate": "single minimiser",
+"near_misses": []
+},
+"7,12": {
+"min_rho": "3.464101615137754587054893",
+"minimisers": [
+"F?~v_"
+],
+"tie_certificate": "single minimiser",
+"near_misses": []
+},
+"7,13": {
+"min_rho": "3.75936551369903133519662",
+"minimisers": [
+"FQzuo"
+],
+"tie_certificate": "single minimiser",
+"near_misses": []
+},
+"7,14": {
+"min_rho": "4.0",
+"minimisers": [
+"FFzvO",
+"FUzro"
+],
+"tie_certificate": "all regular: rho = 2m/n exactly",
+"near_misses": []
+},
+"7,15": {
+"min_rho": "4.316624790355399849114933",
+"minimisers": [
+"FUZ~o"
+],
+"tie_certificate": "single minimiser",
+"near_misses": []
+},
+"7,16": {
+"min_rho": "4.605551275463989293119221",
+"minimisers": [
+"FFz~o"
+],
+"tie_certificate": "single minimiser",
+"near_misses": []
+},
+"7,17": {
+"min_rho": "4.88089912040137423975645",
+"minimisers": [
+"F]~vo"
+],
+"tie_certificate": "single minimiser",
+"near_misses": []
+},
+"7,18": {
+"min_rho": "5.162277660168379331998894",
+"minimisers": [
+"F]~vw"
+],
+"tie_certificate": "single minimiser",
+"near_misses": []
+},
+"7,19": {
+"min_rho": "5.464101615137754587054893",
+"minimisers": [
+"F]~~w"
+],
+"tie_certificate": "single minimiser",
+"near_misses": []
+},
+"7,20": {
+"min_rho": "5.741657386773941385583749",
+"minimisers": [
+"F^~~w"
+],
+"tie_certificate": "single minimiser",
+"near_misses": []
+},
+"7,21": {
+"min_rho": "6.0",
+"minimisers": [
+"F~~~w"
+],
+"tie_certificate": "single minimiser",
+"near_misses": []
+},
+"8,7": {
+"min_rho": "1.879385241571816768108219",
+"minimisers": [
+"G?`ad?"
+],
+"tie_certificate": "single minimiser",
+"near_misses": []
+},
+"8,8": {
+"min_rho": "2.0",
+"minimisers": [
+"G?qa`_"
+],
+"tie_certificate": "single minimiser",
+"near_misses": []
+},
+"8,9": {
+"min_rho": "2.302775637731994646559611",
+"minimisers": [
+"GCOe`W",
+"GCOf?w"
+],
+"tie_certificate": "exact tie certified by Sturm sequences: one common root of the gcd (degree 5) of the characteristic polynomials in [rho-1e-12, rho+1e-12]",
+"near_misses": []
+},
+"8,10": {
+"min_rho": "2.561552812808830274910705",
+"minimisers": [
+"G?opuG",
+"G?otQg",
+"G?q`qg"
+],
+"tie_certificate": "exact tie certified by Sturm sequences: one common root of the gcd (degree 4) of the characteristic polynomials in [rho-1e-12, rho+1e-12]",
+"near_misses": []
+},
+"8,11": {
+"min_rho": "2.812024963677423026657645",
+"minimisers": [
+"GCpb`o"
+],
+"tie_certificate": "single minimiser",
+"near_misses": []
+},
+"8,12": {
+"min_rho": "3.0",
+"minimisers": [
+"G?zTb_",
+"GCXmd_",
+"GCY^B_",
+"GCZJd_",
+"GCrb`o"
+],
+"tie_certificate": "all regular: rho = 2m/n exactly",
+"near_misses": []
+},
+"8,13": {
+"min_rho": "3.290748642300637390881513",
+"minimisers": [
+"GCpdrg",
+"GCpf`w"
+],
+"tie_certificate": "exact tie certified by Sturm sequences: one common root of the gcd (degree 4) of the characteristic polynomials in [rho-1e-12, rho+1e-12]",
+"near_misses": []
+},
+"8,14": {
+"min_rho": "3.541381265149109844499842",
+"minimisers": [
+"G?zTrg"
+],
+"tie_certificate": "single minimiser",
+"near_misses": []
+},
+"8,15": {
+"min_rho": "3.791287847477920003294024",
+"minimisers": [
+"G?zvf_",
+"GCZvfO",
+"GEjerW",
+"GEjf`w",
+"GQjVRg"
+],
+"tie_certificate": "exact tie certified by Sturm sequences: one common root of the gcd (degree 3) of the characteristic polynomials in [rho-1e-12, rho+1e-12]",
+"near_misses": []
+},
+"8,16": {
+"min_rho": "4.0",
+"minimisers": [
+"G?~vf_",
+"GCzvbo",
+"GEnbvG",
+"GEnfbW",
+"GQyurg",
+"GQzTrg"
+],
+"tie_certificate": "all regular: rho = 2m/n exactly",
+"near_misses": []
+},
+"8,17": {
+"min_rho": "4.28100496053483380491797",
+"minimisers": [
+"GCxvvg"
+],
+"tie_certificate": "single minimiser",
+"near_misses": []
+},
+"8,18": {
+"min_rho": "4.531128874149274826183307",
+"minimisers": [
+"G?~vvg"
+],
+"tie_certificate": "single minimiser",
+"near_misses": []
+},
+"8,19": {
+"min_rho": "4.782815955104414871211871",
+"minimisers": [
+"GUxvvg"
+],
+"tie_certificate": "single minimiser",
+"near_misses": []
+},
+"8,20": {
+"min_rho": "5.0",
+"minimisers": [
+"GFzvvW",
+"GQ~vvg",
+"GUzvrw"
+],
+"tie_certificate": "all regular: rho = 2m/n exactly",
+"near_misses": []
+},
+"8,21": {
+"min_rho": "5.274917217635374848618342",
+"minimisers": [
+"GFzf~w",
+"GUxv~w"
+],
+"tie_certificate": "exact tie certified by Sturm sequences: one common root of the gcd (degree 5) of the characteristic polynomials in [rho-1e-12, rho+1e-12]",
+"near_misses": []
+},
+"8,22": {
+"min_rho": "5.531128874149274826183307",
+"minimisers": [
+"GQ~v~w"
+],
+"tie_certificate": "single minimiser",
+"near_misses": []
+},
+"8,23": {
+"min_rho": "5.776527367847410872083568",
+"minimisers": [
+"G]~vvw"
+],
+"tie_certificate": "single minimiser",
+"near_misses": []
+},
+"8,24": {
+"min_rho": "6.0",
+"minimisers": [
+"G]~v~w"
+],
+"tie_certificate": "single minimiser",
+"near_misses": []
+},
+"8,25": {
+"min_rho": "6.274917217635374848618342",
+"minimisers": [
+"G]~v~{"
+],
+"tie_certificate": "single minimiser",
+"near_misses": []
+},
+"8,26": {
+"min_rho": "6.531128874149274826183307",
+"minimisers": [
+"G]~~~{"
+],
+"tie_certificate": "single minimiser",
+"near_misses": []
+},
+"8,27": {
+"min_rho": "6.772001872658765583935824",
+"minimisers": [
+"G^~~~{"
+],
+"tie_certificate": "single minimiser",
+"near_misses": []
+},
+"8,28": {
+"min_rho": "7.0",
+"minimisers": [
+"G~~~~{"
+],
+"tie_certificate": "single minimiser",
+"near_misses": []
+},
+"9,8": {
+"min_rho": "1.902113032590307144232879",
+"minimisers": [
+"H?`D@`O"
+],
+"tie_certificate": "single minimiser",
+"near_misses": []
+},
+"9,9": {
+"min_rho": "2.0",
+"minimisers": [
+"H?bB@_W"
+],
+"tie_certificate": "single minimiser",
+"near_misses": []
+},
+"9,10": {
+"min_rho": "2.278413609496444976355699",
+"minimisers": [
+"H?`@dPS",
+"H?`@f?["
+],
+"tie_certificate": "exact tie certified by Sturm sequences: one common root of the gcd (degree 5) of the characteristic polynomials in [rho-1e-12, rho+1e-12]",
+"near_misses": []
+},
+"9,11": {
+"min_rho": "2.503504498939527608354283",
+"minimisers": [
+"H?B@v?[",
+"H?BDbO["
+],
+"tie_certificate": "exact tie certified by Sturm sequences: one common root of the gcd (degree 5) of the characteristic polynomials in [rho-1e-12, rho+1e-12]",
+"near_misses": []
+},
+"9,12": {
+"min_rho": "2.732050807568877293527446",
+"minimisers": [
+"H?`beQo",
+"H?`ed`g",
+"H?qacha",
+"HCOebIg",
+"HCOedHg",
+"HCOf@pS",
+"HCQQT`g"
+],
+"tie_certificate": "exact tie certified by Sturm sequences: one common root of the gcd (degree 2) of the characteristic polynomials in [rho-1e-12, rho+1e-12]",
+"near_misses": []
+},
+"9,13": {
+"min_rho": "2.927922961060865894723526",
+"minimisers": [
+"HCQf@o["
+],
+"tie_certificate": "single minimiser",
+"near_misses": []
+},
+"9,14": {
+"min_rho": "3.14133611565536413477594",
+"minimisers": [
+"H?opuJo",
+"H?otQjo",
+"H?ouPjo",
+"H?q`qjo"
+],
+"tie_certificate": "exact tie certified by Sturm sequences: one common root of the gcd (degree 4) of the characteristic polynomials in [rho-1e-12, rho+1e-12]",
+"near_misses": []
+},
+"9,15": {
+"min_rho": "3.372281323269014329925306",
+"minimisers": [
+"HCOethk",
+"HCOfbY[",
+"HCOfeW{"
+],
+"tie_certificate": "exact tie certified by Sturm sequences: one common root of the gcd (degree 3) of the characteristic polynomials in [rho-1e-12, rho+1e-12]",
+"near_misses": []
+},
+"9,16": {
+"min_rho": "3.601219384772634140341689",
+"minimisers": [
+"H?o~Egy"
+],
+"tie_certificate": "single minimiser",
+"near_misses": []
+},
+"9,17": {
+"min_rho": "3.817734139994776438838031",
+"minimisers": [
+"HCpdrhw",
+"HCpf`xw"
+],
+"tie_certificate": "exact tie certified by Sturm sequences: one common root of the gcd (degree 5) of the characteristic polynomials in [rho-1e-12, rho+1e-12]",
+"near_misses": []
+},
+"9,18": {
+"min_rho": "4.0",
+"minimisers": [
+"H?zTv`s",
+"H?zVf_{",
+"HCXk~bo",
+"HCY^N`w",
+"HCZTv`k",
+"HCZVRqs",
+"HCZbmqw",
+"HCpvRqs",
+"HCpvV_{",
+"HCpvbqk",
+"HCrfbo{",
+"HEhbtjK",
+"HEherik",
+"HEhethk",
+"HEhfcxk",
+"HQhVTh["
+],
+"tie_certificate": "all regular: rho = 2m/n exactly",
+"near_misses": []
+},
+"9,19": {
+"min_rho": "4.252591107133940366252372",
+"minimisers": [
+"HCZLbzq",
+"HCZLfpu",
+"HCrbdxy",
+"HCrbfo}"
+],
+"tie_certificate": "exact tie certified by Sturm sequences: one common root of the gcd (degree 5) of the characteristic polynomials in [rho-1e-12, rho+1e-12]",
+"near_misses": []
+},
+"9,20": {
+"min_rho": "4.472135954999579392818347",
+"minimisers": [
+"H?B~vrw"
+],
+"tie_certificate": "single minimiser",
+"near_misses": []
+},
+"9,21": {
+"min_rho": "4.701562118716424343244109",
+"minimisers": [
+"HCZfnrw",
+"HEhfvjk",
+"HEhtnrk",
+"HEhurym",
+"HEhutxm",
+"HEjdnp{",
+"HQjVNp{"
+],
+"tie_certificate": "exact tie certified by Sturm sequences: one common root of the gcd (degree 2) of the characteristic polynomials in [rho-1e-12, rho+1e-12]",
+"near_misses": []
+},
+"9,22": {
+"min_rho": "4.908524834550321025253343",
+"minimisers": [
+"H?~vfrs"
+],
+"tie_certificate": "single minimiser",
+"near_misses": []
+},
+"9,23": {
+"min_rho": "5.128301606181364963987203",
+"minimisers": [
+"HCxvvj{"
+],
+"tie_certificate": "single minimiser",
+"near_misses": []
+},
+"9,24": {
+"min_rho": "5.358898943540673552236982",
+"minimisers": [
+"HEhf~z{",
+"HQhV~z{"
+],
+"tie_certificate": "exact tie certified by Sturm sequences: one common root of the gcd (degree 6) of the characteristic polynomials in [rho-1e-12, rho+1e-12]",
+"near_misses": []
+},
+"9,25": {
+"min_rho": "5.582575694955840006588047",
+"minimisers": [
+"H?~vvzu"
+],
+"tie_certificate": "single minimiser",
+"near_misses": []
+},
+"9,26": {
+"min_rho": "5.802908345718773464793269",
+"minimisers": [
+"HFzfvz{",
+"HFzvVzy"
+],
+"tie_certificate": "exact tie certified by Sturm sequences: one common root of the gcd (degree 6) of the characteristic polynomials in [rho-1e-12, rho+1e-12]",
+"near_misses": []
+},
+"9,27": {
+"min_rho": "6.0",
+"minimisers": [
+"HFzf~z{",
+"HFzvvzm",
+"HUZ~vzy",
+"HUzvvx}"
+],
+"tie_certificate": "all regular: rho = 2m/n exactly",
+"near_misses": []
+},
+"9,28": {
+"min_rho": "6.242640687119285146405066",
+"minimisers": [
+"HFzvV~}",
+"HUzrv~}"
+],
+"tie_certificate": "exact tie certified by Sturm sequences: one common root of the gcd (degree 3) of the characteristic polynomials in [rho-1e-12, rho+1e-12]",
+"near_misses": []
+},
+"9,29": {
+"min_rho": "6.472135954999579392818347",
+"minimisers": [
+"HUZ~v~}"
+],
+"tie_certificate": "single minimiser",
+"near_misses": []
+},
+"9,30": {
+"min_rho": "6.69041575982342955456563",
+"minimisers": [
+"HFz~v~}"
+],
+"tie_certificate": "single minimiser",
+"near_misses": []
+},
+"9,31": {
+"min_rho": "6.902355221426847831804199",
+"minimisers": [
+"H]~v~z}"
+],
+"tie_certificate": "single minimiser",
+"near_misses": []
+},
+"9,32": {
+"min_rho": "7.12310562561766054982141",
+"minimisers": [
+"H]~v~z~"
+],
+"tie_certificate": "single minimiser",
+"near_misses": []
+},
+"9,33": {
+"min_rho": "7.358898943540673552236982",
+"minimisers": [
+"H]~v~~~"
+],
+"tie_certificate": "single minimiser",
+"near_misses": []
+},
+"9,34": {
+"min_rho": "7.582575694955840006588047",
+"minimisers": [
+"H]~~~~~"
+],
+"tie_certificate": "single minimiser",
+"near_misses": []
+},
+"9,35": {
+"min_rho": "7.795831523312719541597438",
+"minimisers": [
+"H^~~~~~"
+],
+"tie_certificate": "single minimiser",
+"near_misses": []
+},
+"9,36": {
+"min_rho": "8.0",
+"minimisers": [
+"H~~~~~~"
+],
+"tie_certificate": "single minimiser",
+"near_misses": []
+},
+"10,9": {
+"min_rho": "1.918985947228994779780736",
+"minimisers": [
+"I?ABA_gc?"
+],
+"tie_certificate": "single minimiser",
+"near_misses": []
+},
+"10,10": {
+"min_rho": "2.0",
+"minimisers": [
+"I?BDA_gE?"
+],
+"tie_certificate": "single minimiser",
+"near_misses": []
+},
+"10,11": {
+"min_rho": "2.256189749205338525835114",
+"minimisers": [
+"I?AB?rOJ?",
+"I?AB?r_F?"
+],
+"tie_certificate": "exact tie certified by Sturm sequences: one common root of the gcd (degree 5) of the characteristic polynomials in [rho-1e-12, rho+1e-12]",
+"near_misses": []
+},
+"10,12": {
+"min_rho": "2.449489742783178098197284",
+"minimisers": [
+"I??F?zOJ?",
+"I??FCpSJ?"
+],
+"tie_certificate": "exact tie certified by Sturm sequences: one common root of the gcd (degree 6) of the characteristic polynomials in [rho-1e-12, rho+1e-12]",
+"near_misses": []
+},
+"10,13": {
+"min_rho": "2.670839404427163862704007",
+"minimisers": [
+"I?BDApoi?",
+"I?`@eQcD_",
+"I?`DAhoi?",
+"I?`DB_kd?"
+],
+"tie_certificate": "exact tie certified by Sturm sequences: one common root of the gcd (degree 5) of the characteristic polynomials in [rho-1e-12, rho+1e-12]",
+"near_misses": []
+},
+"10,14": {
+"min_rho": "2.8557725066359886758487",
+"minimisers": [
+"I?B@pr_s?",
+"I?`Db_kF?",
+"I?`acgwg_",
+"I?`adGwc_",
+"I?`adQWP_",
+"I?b@aToJ?",
+"I?b@bCwq?"
+],
+"tie_certificate": "exact tie certified by Sturm sequences: one common root of the gcd (degree 3) of the characteristic polynomials in [rho-1e-12, rho+1e-12]",
+"near_misses": []
+},
+"10,15": {
+"min_rho": "3.0",
+"minimisers": [
+"I?Bcu`gM?",
+"I?BeeOwM?",
+"I?`amQoM?",
+"I?`bM_we?",
+"I?`bfAWF?",
+"I?`c]`oM?",
+"I?`cmPoM?",
+"I?`cm`gM?",
+"I?`cspoX?",
+"I?`cu`oJ?",
+"I?bEHow[?",
+"I?bFB_wF?",
+"ICOedO[X?",
+"ICOedPKL?",
+"ICOef?kF?",
+"ICOf@pSb?",
+"ICOfBaKF?",
+"ICQRD_iR?",
+"ICQRD_kQ_"
+],
+"tie_certificate": "all regular: rho = 2m/n exactly",
+"near_misses": []
+},
+"10,16": {
+"min_rho": "3.236067977499789696409174",
+"minimisers": [
+"I?qa``[go",
+"I?qa``eeO",
+"I?qa``kco",
+"I?qa`awPo",
+"I?qa`bKKo",
+"I?qa`bgDo",
+"I?qa`boBo",
+"I?r@`aiTO",
+"I?r@`awPo",
+"I?r@`bgDo",
+"I?r@`boBo",
+"ICQR@PidO",
+"ICQR@RWHo",
+"ICQR@RoBo"
+],
+"tie_certificate": "exact tie certified by Sturm sequences: one common root of the gcd (degree 2) of the characteristic polynomials in [rho-1e-12, rho+1e-12]",
+"near_misses": []
+},
+"10,17": {
+"min_rho": "3.438069399204955894519885",
+"minimisers": [
+"I?AFfP[N?"
+],
+"tie_certificate": "single minimiser",
+"near_misses": []
+},
+"10,18": {
+"min_rho": "3.645751311064590590501616",
+"minimisers": [
+"I?BfEqw]?",
+"I?`fBrWl?",
+"I?`fEqw\\?",
+"I?opuIiTO",
+"I?opuJILO",
+"I?otQhidO",
+"I?ouPiiTO",
+"I?qa`mkU_",
+"I?qa`wuq_",
+"I?qaawui_",
+"I?qabK{e_",
+"I?qabWue_",
+"I?qadKyV?",
+"I?qadWyT_",
+"I?qdR`pf?",
+"I?r@dVoT_",
+"I?r@ddqr?",
+"I?r@dfoR_",
+"ICOfDrK\\?",
+"ICOfDrSZ?",
+"ICOfEqsZ?",
+"ICQeJPpf?"
+],
+"tie_certificate": "exact tie certified by Sturm sequences: one common root of the gcd (degree 2) of the characteristic polynomials in [rho-1e-12, rho+1e-12]",
+"near_misses": []
+},
+"10,19": {
+"min_rho": "3.838028495719765996002337",
+"minimisers": [
+"I?batroV?",
+"I?otRjop_",
+"I?qmbawTO",
+"ICQbThwT_",
+"ICQbeo{i_",
+"ICQubQi[O",
+"ICdebHki_",
+"ICpdQiw\\?"
+],
+"tie_certificate": "exact tie certified by Sturm sequences: one common root of the gcd (degree 5) of the characteristic polynomials in [rho-1e-12, rho+1e-12]",
+"near_misses": []
+},
+"10,20": {
+"min_rho": "4.0",
+"minimisers": [
+"I?BvUqw]?",
+"I?`rnRWm?",
+"I?ba~`wm?",
+"I?bc~`w]?",
+"I?bejpwm?",
+"I?betpw\\?",
+"I?otZrS{?",
+"I?ou\\ro\\?",
+"I?ovUqs\\?",
+"I?o~Eew\\?",
+"I?qazrol?",
+"I?qa|ro\\?",
+"I?qbupsl?",
+"I?qczro\\?",
+"I?qff`[N?",
+"I?qjayq{?",
+"I?qjbrQl?",
+"I?qjczo[_",
+"I?qrdXqu?",
+"I?qreYw[_",
+"I?qteXq]?",
+"I?qvAtwl?",
+"I?rDrqs\\?",
+"I?rDtps\\?",
+"I?rFf_{N?",
+"I?rL`xq{?",
+"ICQfdX[]?",
+"ICQfeW{]?",
+"ICQfeo{Z?",
+"ICQffP[N?",
+"ICQrThiu?",
+"ICQuRiwY_",
+"ICQvCtk]?",
+"ICQvDT[]?",
+"ICRVDXwM_",
+"ICR`pzau?",
+"ICR`riiu?",
+"ICR`szoY_",
+"ICR`tjWY_",
+"ICR`uiwY_",
+"ICR`vGyu?",
+"ICRb`yiu?",
+"ICRbfQ[M_",
+"ICXedW{s_",
+"ICXedfKN?",
+"ICdbJNWm?",
+"ICdbMLwm?",
+"ICdedhkY_",
+"ICdedpkX_",
+"ICpbQysk_",
+"ICpbdq[X_",
+"ICpbegyj?",
+"ICpbfG{e_",
+"ICpdUg{[_",
+"ICpdcxqZ?",
+"ICpddpUZ?",
+"ICpdeXqN?",
+"ICpdepkL_",
+"ICpdf_]Z?"
+],
+"tie_certificate": "all regular: rho = 2m/n exactly",
+"near_misses": []
+},
+"10,21": {
+"min_rho": "4.22924699353775595482829",
+"minimisers": [
+"I?o~D`uuO",
+"I?o~D`ytO",
+"I?o~DbU]O",
+"I?o~DbY\\O"
+],
+"tie_certificate": "exact tie certified by Sturm sequences: one common root of the gcd (degree 5) of the characteristic polynomials in [rho-1e-12, rho+1e-12]",
+"near_misses": []
+},
+"10,22": {
+"min_rho": "4.429896799580447050995597",
+"minimisers": [
+"I?`Ftzs^?"
+],
+"tie_certificate": "single minimiser",
+"near_misses": []
+},
+"10,23": {
+"min_rho": "4.635224767310150346391003",
+"minimisers": [
+"I?zTbp]ho",
+"I?zTbrMLo"
+],
+"tie_certificate": "exact tie certified by Sturm sequences: one common root of the gcd (degree 5) of the characteristic polynomials in [rho-1e-12, rho+1e-12]",
+"near_misses": [
+{
+"graph6": "I?zTbq]Xo",
+"excess": "8.24916e-8"
+}
+]
+},
+"10,24": {
+"min_rho": "4.828427124746190097603377",
+"minimisers": [
+"I?Bvvrw}?",
+"I?`vvrw|?",
+"I?bvVrw^?",
+"I?ovvrs|?",
+"I?qrvrwl_",
+"I?qvdzw]_",
+"I?qvfrwN_",
+"I?zTfZq\\_",
+"I?zTfrsN_",
+"I?zTv`ytO",
+"I?zTvbwTo",
+"ICQvRvw|?",
+"ICRturwZ_",
+"ICRvUp{m_",
+"ICXmdvwx_",
+"ICXmdzwt_",
+"ICY]nbwZO",
+"ICZJd^s{_",
+"ICZJfVsl_",
+"ICZLbzsm_",
+"ICZLfp{l_",
+"ICZMn`{mO",
+"ICZTfL{]_",
+"ICZTnPuyO",
+"ICZTvbM]O",
+"ICZTvbiVO",
+"ICZVExym_",
+"ICZVFp]m_",
+"ICZVFq]]_",
+"ICZVRr[ko",
+"ICZVfQ]]O",
+"ICZVfQuZO",
+"ICdfNrw\\_",
+"ICdffZk]_",
+"ICpdrnw^?",
+"ICpf`~w^?",
+"ICpfbx{m_",
+"IEherYy\\O",
+"IEherhmmO",
+"IEhetpuZO",
+"IEhf`y]xO",
+"IEhfczeNO",
+"IEhfczsJo",
+"IEhfdW|t_",
+"IEhfdY\\\\_",
+"IQhVUiy\\O"
+],
+"tie_certificate": "exact tie certified by Sturm sequences: one common root of the gcd (degree 2) of the characteristic polynomials in [rho-1e-12, rho+1e-12]",
+"near_misses": []
+},
+"10,25": {
+"min_rho": "5.0",
+"minimisers": [
+"I?B~vrw}?",
+"I?bvvrw^?",
+"I?q~ffw^?",
+"I?q~fjw]_",
+"I?q~frw\\_",
+"I?rvfrwN_",
+"I?zVdzw\\_",
+"I?zVfe{^?",
+"ICRvRzwm_",
+"ICRvTzw]_",
+"ICXmvjsm_",
+"ICXmvrsl_",
+"ICXnezwl_",
+"ICY^Njw]_",
+"ICY^Nrw\\_",
+"ICY^Vjs]_",
+"ICY^fjk]_",
+"ICY^frsZ_",
+"ICZJlvs}?",
+"ICZLrzs{_",
+"ICZNdzs]_",
+"ICZNfq{\\_",
+"ICZVRu{|?",
+"ICZVTt{|?",
+"ICZ\\vbpZ_",
+"ICZbmzwm_",
+"ICZelzw]_",
+"ICZevd{n?",
+"ICZevi{]_",
+"ICfvRrwXo",
+"ICpvTvs^?",
+"ICpvTzw\\_",
+"ICpvbzkm_",
+"ICpvbzwj_",
+"ICpvfZwN_",
+"ICpvfq{Z_",
+"ICrffp{N_",
+"ICrvRpylO",
+"ICxvBzYl_",
+"ICxvExyl_",
+"ICxvFjYN_",
+"IEhbunkn?",
+"IEhernkn?",
+"IEhf`~kv?",
+"IEhuRzqj_",
+"IEhuTzqZ_",
+"IEhuVquZ_",
+"IEhvBvMn?",
+"IEhvEtmn?",
+"IEhvFT]n?",
+"IEjdjrM]O",
+"IQhVe]{^?",
+"IQjRbzMm_",
+"IQjRd^[]_",
+"IQjRe\\yn?",
+"IQjRfqmV_",
+"IQjUjp{io",
+"IQjUjqm]O",
+"IQjVJqyVO",
+"IQjVRiyVO"
+],
+"tie_certificate": "all regular: rho = 2m/n exactly",
+"near_misses": []
+},
+"10,26": {
+"min_rho": "5.223662261660574115593984",
+"minimisers": [
+"I?zTrjy|O",
+"I?zTrj{{o"
+],
+"tie_certificate": "exact tie certified by Sturm sequences: one common root of the gcd (degree 6) of the characteristic polynomials in [rho-1e-12, rho+1e-12]",
+"near_misses": []
+},
+"10,27": {
+"min_rho": "5.424428900898052360873106",
+"minimisers": [
+"ICOf~z{~?"
+],
+"tie_certificate": "single minimiser",
+"near_misses": []
+},
+"10,28": {
+"min_rho": "5.628323919139005316594005",
+"minimisers": [
+"I?zT~ru^O",
+"I?zVd~{^_"
+],
+"tie_certificate": "exact tie certified by Sturm sequences: one common root of the gcd (degree 6) of the characteristic polynomials in [rho-1e-12, rho+1e-12]",
+"near_misses": []
+},
+"10,29": {
+"min_rho": "5.823754941833230296204677",
+"minimisers": [
+"IQyurzy|O",
+"IQyurz{{o",
+"IQzTvjm\\o",
+"IQzTvj{No"
+],
+"tie_certificate": "exact tie certified by Sturm sequences: one common root of the gcd (degree 5) of the characteristic polynomials in [rho-1e-12, rho+1e-12]",
+"near_misses": [
+{
+"graph6": "IEh~fVuzO",
+"excess": "6.7741e-9"
+},
+{
+"graph6": "IEh~fVm|O",
+"excess": "6.7741e-9"
+},
+{
+"graph6": "IEh~fVy^O",
+"excess": "6.99644e-9"
+},
+{
+"graph6": "ICx~ffy^O",
+"excess": "1.45072e-8"
+}
+]
+},
+"10,30": {
+"min_rho": "6.0",
+"minimisers": [
+"I?~vfzy|_",
+"I?~vvjy|O",
+"ICZ~vr{{o",
+"ICzvfzy^_",
+"ICzvnrx^_",
+"ICzvnr{]o",
+"ICzvvr{\\o",
+"IEjvVzy^_",
+"IEjv^rx^_",
+"IEjv^r{]o",
+"IEnb~jyzO",
+"IEnff^{^_",
+"IEnfnZ{]o",
+"IEnfvjm^O",
+"IQju~p}}O",
+"IQyve|}~?",
+"IQyvux||_",
+"IQzVtzu^O",
+"IQzVvh}nO",
+"IQzVvi}^O",
+"IUZurzmmo"
+],
+"tie_certificate": "all regular: rho = 2m/n exactly",
+"near_misses": []
+},
+"10,31": {
+"min_rho": "6.219868282937853465646509",
+"minimisers": [
+"ICxvvj}~O"
+],
+"tie_certificate": "single minimiser",
+"near_misses": []
+},
+"10,32": {
+"min_rho": "6.424428900898052360873106",
+"minimisers": [
+"IEhf~z}~O",
+"IQhV~z}~O"
+],
+"tie_certificate": "exact tie certified by Sturm sequences: one common root of the gcd (degree 7) of the characteristic polynomials in [rho-1e-12, rho+1e-12]",
+"near_misses": []
+},
+"10,33": {
+"min_rho": "6.623475382979799191610519",
+"minimisers": [
+"I?~vf~}~_",
+"I?~vvz}|o"
+],
+"tie_certificate": "exact tie certified by Sturm sequences: one common root of the gcd (degree 7) of the characteristic polynomials in [rho-1e-12, rho+1e-12]",
+"near_misses": []
+},
+"10,34": {
+"min_rho": "6.820035273077472738341888",
+"minimisers": [
+"IFzvU~}~_",
+"IQ~vvj}~O"
+],
+"tie_certificate": "exact tie certified by Sturm sequences: one common root of the gcd (degree 7) of the characteristic polynomials in [rho-1e-12, rho+1e-12]",
+"near_misses": []
+},
+"10,35": {
+"min_rho": "7.0",
+"minimisers": [
+"IFzf~z}~O",
+"IQ~vvz}|o",
+"IUZ~vz}}o",
+"IUzrv~}~_",
+"IUzvvz}^o"
+],
+"tie_certificate": "all regular: rho = 2m/n exactly",
+"near_misses": []
+},
+"10,36": {
+"min_rho": "7.21699056602830190566033",
+"minimisers": [
+"IFzvvZ~~o",
+"IQ~vvj~~o",
+"IUzvrz~~o"
+],
+"tie_certificate": "exact tie certified by Sturm sequences: one common root of the gcd (degree 3) of the characteristic polynomials in [rho-1e-12, rho+1e-12]",
+"near_misses": []
+},
+"10,37": {
+"min_rho": "7.424428900898052360873106",
+"minimisers": [
+"IFzf~z~~o",
+"IUxv~z~~o"
+],
+"tie_certificate": "exact tie certified by Sturm sequences: one common root of the gcd (degree 7) of the characteristic polynomials in [rho-1e-12, rho+1e-12]",
+"near_misses": []
+},
+"10,38": {
+"min_rho": "7.623475382979799191610519",
+"minimisers": [
+"IQ~v~z~~o"
+],
+"tie_certificate": "single minimiser",
+"near_misses": []
+},
+"10,39": {
+"min_rho": "7.817271385464853337511752",
+"minimisers": [
+"I]~v~z}~o"
+],
+"tie_certificate": "single minimiser",
+"near_misses": []
+},
+"10,40": {
+"min_rho": "8.0",
+"minimisers": [
+"I]~v~z~~o"
+],
+"tie_certificate": "single minimiser",
+"near_misses": []
+},
+"10,41": {
+"min_rho": "8.21699056602830190566033",
+"minimisers": [
+"I]~v~z~~w"
+],
+"tie_certificate": "single minimiser",
+"near_misses": []
+},
+"10,42": {
+"min_rho": "8.424428900898052360873106",
+"minimisers": [
+"I]~v~~~~w"
+],
+"tie_certificate": "single minimiser",
+"near_misses": []
+},
+"10,43": {
+"min_rho": "8.623475382979799191610519",
+"minimisers": [
+"I]~~~~~~w"
+],
+"tie_certificate": "single minimiser",
+"near_misses": []
+},
+"10,44": {
+"min_rho": "8.815072906367324703999561",
+"minimisers": [
+"I^~~~~~~w"
+],
+"tie_certificate": "single minimiser",
+"near_misses": []
+},
+"10,45": {
+"min_rho": "9.0",
+"minimisers": [
+"I~~~~~~~w"
+],
+"tie_certificate": "single minimiser",
+"near_misses": []
+}
+}

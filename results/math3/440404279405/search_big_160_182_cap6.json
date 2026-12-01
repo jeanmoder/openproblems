@@ -1,0 +1,11 @@
+{
+ "LMIN": 160,
+ "LMAX": 182,
+ "CAP": 6,
+ "prefixes": 16772,
+ "histogram": {
+  "<=6": 16772
+ },
+ "above_cap": [],
+ "seconds": 440.5
+}

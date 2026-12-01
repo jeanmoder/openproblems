@@ -1,0 +1,263 @@
+{
+ "retrieved": "2026-11-27",
+ "stanford_deposit_primary": {
+  "title": "Primary Dataset for Explorer in WMT",
+  "druid": "zw306dd1178",
+  "purl": "https://purl.stanford.edu/zw306dd1178",
+  "version": 2,
+  "created": "2024-05-31",
+  "modified": "2024-06-13",
+  "copyright": "Stanford University, 2024.",
+  "license": "https://creativecommons.org/licenses/by-nc-nd/4.0/legalcode",
+  "use_and_reproduction_statement": "This work is licensed under a Creative Commons license. The material is made available for non-commercial, research purposes. Any third party material may need to be permissioned separately for reuse.",
+  "file_url_pattern": "https://stacks.stanford.edu/file/druid:zw306dd1178/{file}",
+  "files": [
+   {
+    "name": "alternate-names.tsv",
+    "bytes": 14188,
+    "md5": "ddc847d2e72121daceea2ee9ee6951ad"
+   },
+   {
+    "name": "dates-of-birth-and-death.tsv",
+    "bytes": 63800,
+    "md5": "72b6f826f9e0ca271dfe5552cf52cfde"
+   },
+   {
+    "name": "dbiti-employments-and-identifiers.tsv",
+    "bytes": 18966,
+    "md5": "df3fa98270a18e762bdbe42a98099bde"
+   },
+   {
+    "name": "education.tsv",
+    "bytes": 104842,
+    "md5": "12f9322b61984f1cdf6d27400aec63df"
+   },
+   {
+    "name": "exhibitions-and-awards.tsv",
+    "bytes": 16845,
+    "md5": "ce5978d37220ae1b1eaa73ded5da59af"
+   },
+   {
+    "name": "marriages.tsv",
+    "bytes": 77860,
+    "md5": "3439e225b7ae770e147bdc8a25d71809"
+   },
+   {
+    "name": "mentioned-names.tsv",
+    "bytes": 664209,
+    "md5": "1c9aaa7b48d5771159b3873711dc413e"
+   },
+   {
+    "name": "military-careers.tsv",
+    "bytes": 20556,
+    "md5": "929d4be7ac09b4ddd8f90655e4e48a16"
+   },
+   {
+    "name": "occupations-and-posts.tsv",
+    "bytes": 199815,
+    "md5": "c1416106bf033d3bf21e80c6c5206a10"
+   },
+   {
+    "name": "parents.tsv",
+    "bytes": 125948,
+    "md5": "43a0b92d0011f5d45b10a81ab68c8320"
+   },
+   {
+    "name": "places-of-birth-and-death.tsv",
+    "bytes": 6664,
+    "md5": "21afba4f93cbf313edb9271ca803d5be"
+   },
+   {
+    "name": "societies-and-academies.tsv",
+    "bytes": 32187,
+    "md5": "2de51a19c124189c06314a07250a6369"
+   },
+   {
+    "name": "sources.tsv",
+    "bytes": 1229427,
+    "md5": "dc9699b98096f18bc3ac489bd5beb0e0"
+   },
+   {
+    "name": "traveler-names-gender-and-entry-origin.tsv",
+    "bytes": 318392,
+    "md5": "cde90f97657eae64a4174af634c303b2"
+   },
+   {
+    "name": "travels.tsv",
+    "bytes": 2306146,
+    "md5": "ec3d54cca929aaa84f6a4adb5f97c1ed"
+   }
+  ],
+  "files_used": [
+   {
+    "name": "dates-of-birth-and-death.tsv",
+    "bytes": 63800,
+    "md5": "72b6f826f9e0ca271dfe5552cf52cfde"
+   },
+   {
+    "name": "marriages.tsv",
+    "bytes": 77860,
+    "md5": "3439e225b7ae770e147bdc8a25d71809"
+   },
+   {
+    "name": "parents.tsv",
+    "bytes": 125948,
+    "md5": "43a0b92d0011f5d45b10a81ab68c8320"
+   },
+   {
+    "name": "traveler-names-gender-and-entry-origin.tsv",
+    "bytes": 318392,
+    "md5": "cde90f97657eae64a4174af634c303b2"
+   },
+   {
+    "name": "travels.tsv",
+    "bytes": 2306146,
+    "md5": "ec3d54cca929aaa84f6a4adb5f97c1ed"
+   }
+  ],
+  "files_used_by_build_only": [
+   {
+    "name": "places-of-birth-and-death.tsv",
+    "bytes": 6664,
+    "md5": "21afba4f93cbf313edb9271ca803d5be"
+   }
+  ]
+ },
+ "stanford_deposits_consulted": [
+  {
+   "title": "Dataset Exports from Explorer in WMT",
+   "druid": "xd447mm7279",
+   "purl": "https://purl.stanford.edu/xd447mm7279",
+   "version": 1,
+   "created": "2024-05-23",
+   "modified": "2024-06-13",
+   "copyright": "Stanford University, 2024.",
+   "license": "https://creativecommons.org/licenses/by-nc-nd/4.0/legalcode",
+   "use_and_reproduction_statement": "This work is licensed under a Creative Commons license. The material is made available for non-commercial, research purposes. Any third party material may need to be permissioned separately for reuse.",
+   "file_url_pattern": "https://stacks.stanford.edu/file/druid:xd447mm7279/{file}",
+   "files": [
+    {
+     "name": "travelers-itineraries.tsv",
+     "bytes": 2658024,
+     "md5": "9b69897e69f6cbf2cc7c713f1bb6c999"
+    },
+    {
+     "name": "travelers-life-events.tsv",
+     "bytes": 946422,
+     "md5": "d3ddce5e0580cb6962376a791e1dfa75"
+    },
+    {
+     "name": "travelers.tsv",
+     "bytes": 1163517,
+     "md5": "f96714ef972561b7c6a9777d2cb8aef3"
+    }
+   ]
+  },
+  {
+   "title": "Data for Rosemary Sweet's \"Who Traveled, Where and When?\" in WMT",
+   "druid": "mz598ph0356",
+   "purl": "https://purl.stanford.edu/mz598ph0356",
+   "version": 1,
+   "created": "2024-05-23",
+   "modified": "2024-06-13",
+   "copyright": "Stanford University, 2024.",
+   "license": "https://creativecommons.org/licenses/by-nc-nd/4.0/legalcode",
+   "use_and_reproduction_statement": "This work is licensed under a Creative Commons license. The material is made available for non-commercial, research purposes. Any third party material may need to be permissioned separately for reuse.",
+   "file_url_pattern": "https://stacks.stanford.edu/file/druid:mz598ph0356/{file}",
+   "files": [
+    {
+     "name": "number-of-female-travelers-by-decade-of-start-year-of-travel-fig-7.tsv",
+     "bytes": 177,
+     "md5": "614533c406df0c93e199adc3bdf34334"
+    },
+    {
+     "name": "number-of-travelers-40-to-50-age-as-count-and-as-percentage-of-travelers-with-known-birthdate-by-decade-fig-6.tsv",
+     "bytes": 775,
+     "md5": "09c27d1bf50f0f12d782b6e18bfe6c98"
+    },
+    {
+     "name": "number-of-travelers-aged-15-to-25-as-percentage-of-traveler-population-by-decades-for-all-of-Italy-and-Rome-and-Turin-fig-5.tsv",
+     "bytes": 1720,
+     "md5": "bfe0afb9f9d0d41182689cef1e6086ea"
+    },
+    {
+     "name": "number-of-travelers-by-age-and-by-gender-fig-8.tsv",
+     "bytes": 607,
+     "md5": "f1e37418e72e4da3fa5a1e1c2d3c3502"
+    },
+    {
+     "name": "number-of-travelers-recorded-in-top-five-cities-by-decade-fig-1.tsv",
+     "bytes": 377,
+     "md5": "d49f52ace4a51c764364290b07df1bf3"
+    },
+    {
+     "name": "number-of-travelers-recorded-in-top-ten-cities-by-decade-fig-2.tsv",
+     "bytes": 580,
+     "md5": "13d72d28cae3f0abee51684f529f0bc8"
+    },
+    {
+     "name": "number-of-travelers-recorded-in-Turin-by-decade-fig-3.tsv",
+     "bytes": 190,
+     "md5": "a5afd417b2c1be4eab0ffa1b2f3a4796"
+    },
+    {
+     "name": "travelers-itineraries-with-age-age-groups-timeslices.tsv",
+     "bytes": 3750981,
+     "md5": "22069f641c478e2879becac32c69f9b5"
+    },
+    {
+     "name": "travelers-names-gender-birthdates-parents.tsv",
+     "bytes": 348982,
+     "md5": "d3f733cc4242b8041a7eea1a93a51a56"
+    }
+   ]
+  },
+  {
+   "title": "Geographical Dataset for Explorer in WMT",
+   "druid": "fq701qq4914",
+   "purl": "https://purl.stanford.edu/fq701qq4914",
+   "version": 1,
+   "created": "2024-05-23",
+   "modified": "2024-06-13",
+   "copyright": "Stanford University, 2024.",
+   "license": "https://creativecommons.org/licenses/by-nc-nd/4.0/legalcode",
+   "use_and_reproduction_statement": "This work is licensed under a Creative Commons license. The material is made available for non-commercial, research purposes. Any third party material may need to be permissioned separately for reuse.",
+   "file_url_pattern": "https://stacks.stanford.edu/file/druid:fq701qq4914/{file}",
+   "files": [
+    {
+     "name": "placenames-and-coordinates-for-the-explorer-in-wmt.tsv",
+     "bytes": 44823,
+     "md5": "3e63e8b1c6d8898456d704ac2522d134"
+    }
+   ]
+  }
+ ],
+ "data_index_page": "https://aworldmadebytravel.supdigital.org/the-grand-tour-explorer/data (lists the repository records; fetched once before its robots.txt was read)",
+ "entry_texts": {
+  "what": "MongoDB dump of the Explorer database, the only open copy found that contains the entry texts (fields biography, tours, narrative, notes)",
+  "repository": "https://github.com/cestastanford/grandtour",
+  "repository_license": "Apache-2.0 (LICENSE file of the repository)",
+  "commit": "47ad321578eaf50298f982abbd4fe1c5756c2017",
+  "commit_date": "2025-06-23",
+  "path": "dump/grandtour/entries.bson",
+  "added_in_commit": "c710f167693aa1d537545a86feb580e8bd0b466f",
+  "bytes": 49993712,
+  "git_blob_sha1": "b0f8d861f6416bccbf114d66d65095adec10d21d",
+  "sha256": "6f82c68ac5f89ce4b8579797f388d2b6a10d5b6806dfc182bad6f6c54a499303",
+  "raw_url": "https://raw.githubusercontent.com/cestastanford/grandtour/47ad321578eaf50298f982abbd4fe1c5756c2017/dump/grandtour/entries.bson",
+  "note": "The texts derive from Ingamells, A Dictionary of British and Irish Travellers in Italy 1701-1800 (Yale University Press for the Paul Mellon Centre, 1997), which is in copyright. No entry text is included in this folder: only entry identifiers, character offsets, the matched words and notes written by the classifier.",
+  "agreement_with_deposit": "identifiers (6,007) and birth years with markers (2,439) are identical to the Stanford deposit; every entry has the same number of travel rows (27,316 in all) and the same earliest year; 116 names differ only by non-breaking spaces"
+ },
+ "book": {
+  "citation": "Giovanna Ceserani, A World Made by Travel: The Digital Grand Tour (Redwood City: Stanford University Press, 2024)",
+  "doi": "https://doi.org/10.21627/2024wmt",
+  "terms_of_use": "https://aworldmadebytravel.org/tou/index.html (website content CC BY-NC-ND 4.0)",
+  "chapters_read_from": "https://ceserani.github.io/gt-book/ (presenting-the-data; scholars-essays/sweet-who-traveled; the-grand-tour-explorer/glossary)"
+ },
+ "source_paper": {
+  "citation": "M. O. Grenby, 'Towards a History of Children and Heritage: Young People, Heritage Education and the Eighteenth-Century Grand Tour', Childhood in the Past 17:1 (2024), 4-21",
+  "doi": "https://doi.org/10.1080/17585716.2024.2331989",
+  "openalex": "https://api.openalex.org/works/W4394693562",
+  "full_text": "not read: the publisher site answered HTTP 403 to the script and the repository copy (https://eprints.ncl.ac.uk/297556) failed TLS certificate verification; neither was bypassed. The abstract was read from OpenAlex."
+ }
+}

@@ -1,0 +1,20 @@
+{
+  // openproblems on Cloudflare. the files in public/ are served by Cloudflare itself; every other request runs cloudflare/worker.mjs,
+  // which passes it to the origin (the machine deploy/launch.sh makes). deploy with: npx wrangler deploy   (deploy/push.sh does both halves)
+  "name": "openproblems",
+  "main": "cloudflare/worker.mjs",
+  "compatibility_date": "2026-11-01",
+  // the site answers only at its own domain: no workers.dev address, no preview addresses
+  "workers_dev": false,
+  "preview_urls": false,
+  // routes, as on the account's other sites: the Worker answers everything asked of these two names. a route needs the name to resolve
+  // to Cloudflare, which it does through the zone's proxied DNS records for the apex and www. what those records point at never
+  // matters, because the Worker answers first, but they have to stay
+  "routes": [
+    { "pattern": "openproblems.space/*", "zone_name": "openproblems.space" },
+    { "pattern": "www.openproblems.space/*", "zone_name": "openproblems.space" }
+  ],
+  "assets": { "directory": "./public", "html_handling": "none", "not_found_handling": "none" }
+  // two secrets, set at every deploy by deploy/push.sh and deploy/launch.sh: ORIGIN, the address of the machine behind this Worker, and
+  // ORIGIN_KEY, which that machine asks for on every request. neither is written here
+}

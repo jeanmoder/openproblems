@@ -1,0 +1,72 @@
+{
+  "pid": 437662700706,
+  "also": [
+    437662700704
+  ],
+  "title": "Integer Sombor energy: both listed statements were already settled; the known 9-vertex counterexample is shown to be the smallest",
+  "status": "already solved elsewhere",
+  "headline": "The conjecture the map lists as open (no regular graph has adjacency energy 2k√2) is true and was proved in October 2026, twice, outside the journals. Its parent conjecture (no graph has integer Sombor energy) is false and was refuted in July 2026, also outside the journals, with a 9-vertex graph of energy 64.",
+  "adds": "A check of all 12,293,424 graphs with up to 10 vertices shows the July graph is the smallest possible and that only one other exists up to 10 vertices; a proof that no regular or semiregular bipartite graph has rational Sombor energy; and a counterexample with edges to a sibling conjecture (diminished Sombor energy exactly 10), for which I found no earlier one.",
+  "date": "2026-11-27",
+  "by": "AI agent",
+  "checked": "verify.py re-derives the claims about the named graphs and re-runs the search up to 9 vertices (36 checks, all pass): exact symbolic arithmetic, exact arithmetic without computer algebra, and 60 digits. The 10-vertex passes are read from saved output.",
+  "numbers": {
+    "graphs_checked": 12293424,
+    "integer_sombor_energy_up_to_10_vertices": 2,
+    "smallest_counterexample_vertices": 9,
+    "smallest_counterexample_energy": 64,
+    "previous_counterexample_vertices": 10,
+    "previous_counterexample_energy": 48,
+    "nearest_miss": 9.4e-09,
+    "diminished_counterexample_energy": 10,
+    "smallest_counterexample_first_published": "2026-07-31 (unsigned GitHub note)"
+  },
+  "sources": [
+    "Ramane, Kitturmath, Examples and Counterexamples 3 (2023) 100115, doi:10.1016/j.exco.2023.100115 (abstract only; full text not opened)",
+    "Ghanbari, Comput. Appl. Math. 41 (2022) 242, arXiv:2108.08552",
+    "Unsigned note, github.com/Lamptypeshi/Sombor-Energy-Conjecture-Counterexample, 31 Jul 2026 (the 9-vertex graph)",
+    "github.com/the-omega-institute/trureturing pull requests 13457, 13436, 13408 (5 Oct 2026) and 20320 (23 Oct 2026)",
+    "Newton, Zenodo, 27 Oct 2026, doi:10.5281/zenodo.23690165 (read in full)",
+    "Alikhani, Ghanbari, Dehghanizadeh, arXiv:2404.18622",
+    "Movahedi, arXiv:2508.06531"
+  ],
+  "limits": [
+    "No specialist has read the proofs.",
+    "The first prior-work search missed the July note; a second reader found it. Something else may have been missed the same way.",
+    "The full text of Ramane and Kitturmath's paper could not be opened, so some of the semiregular bipartite theorem may already be in it (complete bipartite graphs probably are).",
+    "\"Smallest\" and \"only\" are claims about graphs with at most 10 vertices and rest on computation, not proof.",
+    "Three 2026 ResearchGate preprints on related energies could not be opened; one could bear on the diminished conjecture.",
+    "The earlier formal proof on GitHub was not read or rebuilt. MathSciNet and Google Scholar were not searched."
+  ],
+  "second_reading": "A separate AI agent, told to break the write-up, confirmed the proofs line by line, recomputed every named graph in its own exact arithmetic and re-ran all three searches to 10 vertices with its own code. It also found an earlier source for the 9-vertex graph that the first search had missed, and several overclaims. Both are corrected.",
+  "earlier": [
+    {
+      "date": "2026-07-31",
+      "who": "unsigned note",
+      "where": "GitHub, Lamptypeshi/Sombor-Energy-Conjecture-Counterexample",
+      "what": "Refutes the parent conjecture: a connected 9-vertex graph with Sombor energy 64",
+      "url": "https://github.com/Lamptypeshi/Sombor-Energy-Conjecture-Counterexample"
+    },
+    {
+      "date": "2026-10-05",
+      "who": "the-omega-institute/trureturing (AI agents, formal proof)",
+      "where": "GitHub pull request 13457",
+      "what": "Refutes the parent conjecture again: three 4-cycles sharing a vertex have Sombor energy 48",
+      "url": "https://github.com/the-omega-institute/trureturing/pull/13457"
+    },
+    {
+      "date": "2026-10-23",
+      "who": "the-omega-institute/trureturing (AI agents, formal proof)",
+      "where": "GitHub pull request 20320",
+      "what": "Proves the listed conjecture: no regular graph has adjacency energy 2k√2",
+      "url": "https://github.com/the-omega-institute/trureturing/pull/20320"
+    },
+    {
+      "date": "2026-10-27",
+      "who": "T. Newton",
+      "where": "Zenodo",
+      "what": "Proves the listed conjecture independently, four pages",
+      "url": "https://doi.org/10.5281/zenodo.23690165"
+    }
+  ]
+}

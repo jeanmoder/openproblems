@@ -1,0 +1,10 @@
+201|3120.1|E|0|own|tour|kin_word|3120.3|The brother travelling with the couple has an entry; nothing indicates his age.
+202|607|N|0|||none||The subject, an adult painter, as another painter's pupil.
+203|2280|N|0|||none||The hit is 'Master' before an Italian painter's name.
+204|1374|A|0|other|tour|kin_word|2799|The tutor's pupil was a baronet of about twenty-one who has an entry.
+205|2649|N|0|||none||The subject described as a painter's pupil.
+206|4373|N|0|||none||The subject described as a painter's pupil.
+207|1535|N|0|||none||The subject described as a painter's pupil; an adult's stated age.
+208|4057|N|0|||none||The subject described as his father's pupil.
+209|1074|N|0|||none||The subject, aged about twenty-one, as his tutor's pupil.
+210|532|N|0|||none||A tutor travelling without a pupil; an adult's stated age.

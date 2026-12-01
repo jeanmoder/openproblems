@@ -1,0 +1,60 @@
+{
+  "pid": 304650524506,
+  "status": "solved",
+  "headline": "Frederickson's Conjecture 1 is true: for every loopless digraph G on n vertices with at least one arc, H(G) <= H(DC_n), with equality (n >= 3) only for the directed cycle. Proof: H(G)-H(G') = (1/ln 2) * integral_0^inf ln(Q_G(s)/Q_G'(s)) ds with Q_G(s) = det(sI + L/tr L); by the matrix-forest theorem and Maclaurin's inequality the coefficients of Q_G are at most those of Q_DCn(s) = (s+1/n)^n - n^-n.",
+  "numbers": {
+    "labelled_digraphs_tested_n3": 63,
+    "labelled_digraphs_tested_n4": 4095,
+    "labelled_digraphs_tested_n5": 1048575,
+    "digraphs_tested_n6_covering_all_isomorphism_classes": 9838591,
+    "five_vertex_digraph_classes_used_for_n6": 9608,
+    "digraphs_beating_the_directed_cycle": 0,
+    "maximisers_n3_n4_n5_labelled": [
+      2,
+      6,
+      24
+    ],
+    "H_DCn_bits": {
+      "3": 1.2286078083519547,
+      "4": 1.8165450177283995,
+      "5": 2.210034715622274,
+      "6": 2.5095783791945983
+    },
+    "two_pow_H_DCn": {
+      "3": 2.3434074335605466,
+      "4": 3.5223664737423634,
+      "5": 4.6268640706769295,
+      "6": 5.694536337863123
+    },
+    "gap_to_runner_up_bits": {
+      "3": 0.2286078083519545,
+      "4": 0.08381103700530046,
+      "5": 0.03487060655219221,
+      "6": 0.01786036119434975
+    },
+    "lemma3_bruteforce_pairs_checked": 66036,
+    "coefficient_domination_violations": 0,
+    "float_tolerance": 1e-09,
+    "random_structured_digraphs_n6_to_n12": 80751
+  },
+  "sources": [
+    "https://doi.org/10.26076/22cb-3b99 (thesis; read via https://web.archive.org/web/20250329164216/https://digitalcommons.usu.edu/cgi/viewcontent.cgi?article=1497&context=honors)",
+    "https://arxiv.org/abs/1812.09458 (Brown, Culver, Frederickson, Tate, Thomas, Entropy of tournament digraphs; DOI 10.1016/j.laa.2019.09.026)",
+    "https://api.openalex.org/works?filter=cites:W3046505245 (0 citing works)",
+    "https://arxiv.org/abs/2512.13318 (abstract only)"
+  ],
+  "limits": [
+    "No human specialist has read the proof, and nothing is formally verified.",
+    "The search for an earlier proof could not cover Google Scholar, MathSciNet or GitHub code search; three other results this day turned out to have been settled earlier in unindexed places.",
+    "Maclaurin's inequality is quoted (classical), not reproved.",
+    "Exhaustive computer check only up to 6 vertices; it is a sanity check, the proof is for all n.",
+    "Applies to the entropy exactly as defined in the thesis (L = D_out - A normalised by its trace), loopless digraphs without parallel arcs.",
+    "The thesis PDF was read from the Internet Archive because the repository refused scripted access (403)."
+  ],
+  "title": "The directed cycle has the largest von Neumann entropy among digraphs on n vertices",
+  "checked": "The agent's verify.py passes. The proof was read line by line by the session lead: correct, apart from one clause of a lemma that was stated too broadly and is not used in the broad form. The value for n = 3 and the closed formula were recomputed by hand.",
+  "second_reading": "A separate AI agent, told to break it, confirmed the statement against the thesis text, found every step correct except the same clause (now fixed), recomputed all labelled digraphs on 3 to 5 vertices and 58.7 million on 6 with its own code, ran 9.6 million stress cases, and searched arXiv, zbMATH, GitHub, Zenodo and StackExchange for an earlier proof without finding one.",
+  "date": "2026-11-27",
+  "by": "AI agent",
+  "adds": "A closed formula for the maximum, H(DC_n) = log2 n − (1/ln 2) Σ 1/(kn(kn−1)), and the equality case: for n ≥ 3 only the directed Hamilton cycle attains it."
+}

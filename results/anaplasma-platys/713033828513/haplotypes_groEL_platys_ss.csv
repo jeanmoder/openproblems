@@ -1,0 +1,15 @@
+haplotype,n_sequences,n_host_groups,n_countries,n_studies,host_groups,countries,(unknown),camel,cattle,dog,other,other carnivore,tick,accessions
+H001,79,5,18,32,(unknown);camel;dog;other carnivore;tick,(unknown);Argentina;Brazil;Chile;China;Colombia;Cuba;Grenada;India;Italy;Malawi;Malaysia;Nepal;Philippines;Taiwan;Thailand;Uruguay;Viet Nam,6,1,0,60,0,5,7,AF399916;AF478129;AY008300;AY044161;AY077621;AY848753;EF201806;KC525895;KF826283;KF826285;KP090272;KR011925;KR011926;KR909453;KU765203;KU765204;KU765205;KX792012;KY425417;KY581623;KY709326;KY709327;LC428207;LC556384;LC831036;LC831037;LC831038;LC831039;LC831040;LC831041
+H003,12,4,4,6,(unknown);cattle;other;tick,(unknown);Bolivia;China;Malawi,1,0,7,0,2,0,2,KU585926;KU585931;KX987394;LC645239;LC645240;LC645241;LC664074;LC664075;LC664076;LC664077;MW428327;OQ185207
+H010,6,1,2,2,dog,India;Nepal,0,0,0,6,0,0,0,LC831052;LC831053;LC831054;LC831055;LC831056;PZ290496
+H002,2,1,1,1,dog,(unknown),0,0,0,2,0,0,0,KP090270;KP090271
+H013,2,2,1,1,cattle;tick,China,0,0,1,0,0,0,1,OP765650;OQ509026
+H004,2,1,1,1,other,China,0,0,0,0,2,0,0,KU585927;KU585938
+H009,1,1,1,1,tick,Italy,0,0,0,0,0,0,1,KY709328
+H011,1,1,1,1,dog,Tunisia,0,0,0,1,0,0,0,MT576978
+H008,1,1,1,1,other,China,0,0,0,0,1,0,0,KU585947
+H012,1,1,1,1,dog,Grenada,0,0,0,1,0,0,0,MW450813
+H006,1,1,1,1,other,China,0,0,0,0,1,0,0,KU585933
+H005,1,1,1,1,other,China,0,0,0,0,1,0,0,KU585930
+H007,1,1,1,1,other,China,0,0,0,0,1,0,0,KU585939
+H014,1,1,1,1,dog,India,0,0,0,1,0,0,0,PP181960

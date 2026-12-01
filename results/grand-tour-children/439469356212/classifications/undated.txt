@@ -1,0 +1,50 @@
+1|27.3|X|One of three sons living with their parents in Rome in a 1716 parish list; ages not given.
+2|449.2|X|Daughter crossing the Alps with her parents in 1793; age not given.
+3|1064.3|Mp|Sister of a boy born in 1732, taken home from Florence by their widowed mother in 1733; the parents had been in Italy only since about 1729.
+4|1250.2|X|Inn-keeper's daughter in the 1790s; age not given.
+5|1250.1|X|Inn-keeper's daughter in the 1790s; age not given.
+6|4713.2|Mp|Second of three daughters travelling with their widowed mother from 1792; the eldest was born in 1775.
+7|5267.4|M|Fourth of five daughters; the second and third were born in 1779 and 1780, so she was at most eight in 1789.
+8|754.3|X|Daughter of the Pretender's agent met at Naples; age not given.
+9|3191|A|Married in 1787, the year she is first recorded.
+10|1310.5|X|One of four children travelling with their parents in 1790-91; ages not given.
+11|5286.4|A|A lady in waiting at the Tuscan court in 1794.
+12|2850.2|X|One of two daughters with their parents at Naples in 1787; ages not given.
+13|2081.2|X|One of two daughters with their mother at Venice in 1796; ages not given.
+14|2035.1|A|Signed a merchants' memorial at Leghorn with his father in 1710.
+15|1585.2|Mp|Parents married in 1771 and her brother was born in 1772; first recorded in 1789 at a dinner party.
+16|4895.2|Mp|An only daughter with her parents from 1769; she married sixteen years later.
+17|2121.2|Mp|Parents married in 1769; first recorded in 1787, so at most seventeen or eighteen.
+18|4692.5|Mp|One of eight or more children of a marriage of 1769 taken abroad for their education; the siblings with known birth years were ten to fifteen in 1789.
+19|3573.2|X|Daughter travelling with her father and brother in 1751; age not given.
+20|5286.3|A|A lady in waiting at the Tuscan court in 1794.
+21|2651.2|Mp|One of three orphans left in a relative's care near Naples in 1795.
+22|1408.2|X|Parents married in 1775; first recorded in 1795, so at most nineteen or twenty.
+23|363.2|X|Son travelling with his parents in 1778, his father then fifty-five; age not given.
+24|3916.3|M|An infant buried at Leghorn.
+25|3756.1|A|An adopted child who was running the family business by 1799.
+26|1075.2|M|Described as a small son.
+27|2112.2|M|Described as an infant daughter.
+28|1448.2|A|The consul's daughters named in the 1790s were married women.
+29|5267.2|X|Eldest daughter of a marriage of 1770; she married early in 1789, the year she is first recorded.
+30|1566.4|M|One of four children aged between one and five in a Roman parish list of 1740-41.
+31|5001.2|X|Son with his parents at Naples in 1792-93; age not given.
+32|401.2|X|One of three sisters with their widowed mother from 1792; parents married in 1768; of marriageable age by 1795.
+33|426.1|X|Daughter travelling with her father about 1730, fulfilling a vow she had made at eight; present age not given.
+34|5286.1|A|A private secretary at the imperial court in 1794.
+35|3293.3|M|One of five children aged between two and fourteen in a Roman parish list of 1782-83.
+36|1566.5|M|One of four children aged between one and five in a Roman parish list of 1740-41.
+37|1932.1|X|Sister of a woman born about 1761, travelling with their parents in 1789-90; age not given.
+38|1411.2|X|One of the sons with a colonel at Venice in 1768; ages not given.
+39|646.1|X|One of four children with their father at Venice in 1776; ages not given.
+40|2651.1|Mp|One of three orphans left in a relative's care near Naples in 1795.
+41|3633.3|X|Sister travelling with her brother and mother in 1796; age not given.
+42|2925.2|X|One of two daughters with their mother in 1792-93; ages not given.
+43|3973.2|X|Daughter with her parents at Venice in 1769; age not given.
+44|268.1|X|'Miss Barry' with her mother at Leghorn in 1794; age not given.
+45|1227.2|A|Described as a merchant.
+46|401.3|X|One of three sisters with their widowed mother from 1792; parents married in 1768.
+47|2860.3|X|One of three children with their parents at Venice in 1795; ages not given.
+48|5286.2|A|An army officer in 1794.
+49|3073.1|A|Carried on his father's shipping agency after 1785.
+50|673.3|Mp|One of two daughters with their parents in 1787; the four daughters were born between 1769 and 1780.

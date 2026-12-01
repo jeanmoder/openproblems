@@ -1,0 +1,41 @@
+{
+  "pid": 431916565311,
+  "status": "partly solved",
+  "headline": "p = 2 is proved (T(n) = 0 mod 4 for n >= 1 because Z = 1 mod 4); 'no other primes p < 10^4' is confirmed exactly and extended to all primes p <= 500000; p = 59 and p = 5581 remain open but hold for all pn <= 500000. New empirical law T(pn) = T(n) + n T(n-1) (T(p) - T(1)) mod p^2 (801712 pairs, no exception) would imply them and explains the paper's Table 9.",
+  "numbers": {
+    "exact_computation_up_to_index": 500000,
+    "primes_tested": 41538,
+    "primes_p_le_500000_with_T(p)=T(1)_mod_p2": [
+      2,
+      59,
+      5581
+    ],
+    "n_tested_p_2": 250000,
+    "n_tested_p_59": 8474,
+    "n_tested_p_5581": 89,
+    "paper_n_tested_p_59": 1694,
+    "paper_n_tested_p_5581": 17,
+    "law_pairs_tested_pn_le_300000": 801712,
+    "law_failures": 0,
+    "law_primes_involved": 13848,
+    "other_sequences_tested": 5,
+    "law_pairs_per_other_sequence_pn_le_20000": 47864,
+    "table9_primes_reproduced": 26
+  },
+  "sources": [
+    "https://arxiv.org/abs/2302.00757 (v2, source; opened) / https://doi.org/10.1090/conm/818/16373",
+    "https://doi.org/10.1112/blms.13182 (Lucas congruences proved; abstract via OpenAlex)",
+    "https://api.openalex.org/works?filter=cites:W4319165653 (8 citing works; none settles the conjecture)",
+    "GitHub, arXiv, Zenodo and web searches: nothing on Conjecture 11.1"
+  ],
+  "limits": [
+    "The cases p = 59 and p = 5581 are not proved; the law is an empirical observation.",
+    "The p = 2 proof uses the paper's identification of T(n) with the coefficients of Z in powers of X (checked numerically for n <= 130).",
+    "The modular explanation sketched in RESULT.md is heuristic and only checked numerically for p = 5, 7, 13.",
+    "No search for further primes beyond 500000."
+  ],
+  "title": "Cooper's supercongruence for the level-11 Apéry-like sequence: the case p = 2 proved; 59 and 5581 still open, with an empirical law that would imply them",
+  "checked": "The agent's verify.py passes. The proof for p = 2 was read in a second pass and is correct (it is short: the generating form is 1 modulo 4). The computations for 59 and 5581 and the empirical law were not independently recomputed.",
+  "date": "2026-11-27",
+  "by": "AI agent"
+}

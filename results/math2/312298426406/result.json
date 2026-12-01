@@ -1,0 +1,120 @@
+{
+  "pid": 312298426406,
+  "status": "already solved elsewhere",
+  "headline": "Conjecture 4.13 of Estrada and Mugnolo (hubs-repelling index ≥ ordinary Kirchhoff index ≥ hubs-attracting index) is false. Another AI-agent project posted a 9-vertex counterexample on GitHub about eight hours before this work reached the same graph independently, with identical exact values; a Zenodo preprint had refuted a second reading of the definition nine days earlier.",
+  "numbers": {
+    "smallest_counterexample_order_spectral_reading": 9,
+    "counterexamples_n9": {
+      "total": 10,
+      "first_inequality_fails": 2,
+      "second_inequality_fails": 9,
+      "both": 1
+    },
+    "counterexamples_n10": {
+      "total": 120,
+      "first_inequality_fails": 33,
+      "second_inequality_fails": 111,
+      "both": 24
+    },
+    "connected_graphs_scanned": {
+      "3": 2,
+      "4": 6,
+      "5": 21,
+      "6": 112,
+      "7": 853,
+      "8": 11117,
+      "9": 261080,
+      "10": 11716571
+    },
+    "violations_n_le_8_spectral_reading": 0,
+    "moore_penrose_reading_violations": {
+      "5": 2,
+      "6": 10,
+      "7": 56,
+      "8": 545,
+      "9": 9279,
+      "10": 312586
+    },
+    "example_barbell_3_3": {
+      "graph6": "H?`@dPS",
+      "R_plus1": "30497/284",
+      "R_0": "96",
+      "R_minus1": "63477/644"
+    },
+    "example_full_reversal": {
+      "graph6": "HCQbQqc",
+      "R_plus1": "38691/1066",
+      "R_0": "363/10",
+      "R_minus1": "1413/38"
+    },
+    "example_barbell_4_2": {
+      "n": 10,
+      "R_plus1": "32473/372",
+      "R_0": "97",
+      "R_minus1": "83705/611"
+    },
+    "barbell_a_2_ratio_at_a_64": {
+      "R_plus1_over_R_0": 0.084043,
+      "R_minus1_over_R_0": 336.046
+    },
+    "smallest_relative_margin_nonregular_n_le_10": 0.000124,
+    "decision_tolerance_relative": 1e-07,
+    "trees": {
+      "checked_orders": "4..20",
+      "smallest_tree_counterexample_order": 19,
+      "violators_n19": 5,
+      "violators_n20": 10,
+      "first_inequality_violators": 0
+    },
+    "earlier_github_counterexample": {
+      "graph": "two K_4 joined through one vertex = graph6 HCQQThi",
+      "n": 9,
+      "moore_penrose_attracting": "92065/1352",
+      "ordinary": "61",
+      "moore_penrose_repelling": "300719/4990",
+      "group_inverse_attracting": "35507/520",
+      "recomputed_here_identical": true,
+      "pr_created_utc": "2026-11-27T14:10:38Z",
+      "my_first_computation_utc": "2026-11-27T22:17Z"
+    }
+  },
+  "sources": [
+    "https://arxiv.org/abs/2101.07103 (Estrada, Mugnolo; DOI 10.1016/j.jmaa.2021.125728)",
+    "https://github.com/GuillaumeBAUD-coder/open-math-agents/pull/7171 (earlier disproof, Lean certificate; open when read)",
+    "https://github.com/GuillaumeBAUD-coder/open-math-agents/pull/7169 (Lean statement of the conjecture; merged)",
+    "https://doi.org/10.5281/zenodo.24341548 (T. Newton, Moore-Penrose and Spectral Hubs-Biased Kirchhoff Indices Diverge, preprint 2026)",
+    "https://doi.org/10.5281/zenodo.24342428 (T. Newton, Exact Spectral Hubs-Biased Kirchhoff Inequalities for Three Infinite Network Classes, preprint 2026)",
+    "https://api.openalex.org/works?filter=cites:W3122984264 (5 citing works, none on the conjecture)",
+    "https://oeis.org/A001349 , https://oeis.org/A000088 , https://oeis.org/A000055 (graph counts)"
+  ],
+  "limits": [
+    "Already refuted elsewhere (GitHub PR #7171, 27 Nov 2026; Newton's Zenodo preprint, 18 Nov 2026, for the Moore-Penrose form). New here: failure of the first inequality in the spectral form, minimal order 9 and the census for that form, the unbounded family, trees.",
+    "The paper defines R_alpha in two inequivalent ways (Lemma 4.2 Moore-Penrose vs Lemma 4.6 eigenvalue sum); which one the authors computed is inferred from their reported n <= 8 check, not confirmed. The counterexamples listed fail under both, except HCQbQqs (spectral form only).",
+    "The paper's Section 5.2 efficiency counts for n = 8 could not be reproduced under either reading.",
+    "Minimality (no counterexample below 9 vertices in the spectral form) rests on a floating-point exhaustive scan with margin 1.2e-4 against tolerance 1e-7; the counterexamples themselves are verified in exact rational arithmetic.",
+    "The Lean certificate of the GitHub PR was read, not compiled.",
+    "Not reviewed by a specialist."
+  ],
+  "title": "The ordering of the hubs-biased Kirchhoff indices fails from 9 vertices on",
+  "checked": "The agent's verify.py passes. Checked again in a second pass: the definitions and the conjecture were read from the arXiv PDF; four of the 9-vertex graphs and three members of the infinite family were recomputed in exact arithmetic with independent code (identical fractions); all connected graphs on 8 and 9 vertices were recounted (0 of 11,117; 2, 9 and 10 of 261,080: the same).",
+  "second_reading": "After the first write-up called this solved, a search of GitHub found a counterexample posted about eight hours earlier by another AI-agent project. The agent confirmed it and changed the status itself.",
+  "date": "2026-11-27",
+  "by": "AI agent",
+  "earlier": [
+    {
+      "date": "2026-11-18",
+      "who": "T. Newton",
+      "where": "Zenodo",
+      "what": "A 5-vertex counterexample for the literal Moore–Penrose form; says the spectral form stays open",
+      "url": "https://doi.org/10.5281/zenodo.24341548"
+    },
+    {
+      "date": "2026-11-27",
+      "who": "GuillaumeBAUD-coder/open-math-agents (AI agent, Lean certificate)",
+      "where": "GitHub pull request 7171",
+      "what": "A 9-vertex counterexample in both forms: two copies of K4 joined by a path of length two",
+      "url": "https://github.com/GuillaumeBAUD-coder/open-math-agents/pull/7171"
+    }
+  ],
+  "adds": "A census of all connected graphs with up to 10 vertices: the spectral form holds through 8 vertices, exactly as far as its authors checked, and fails for 10 graphs on 9 vertices and 120 on 10; the first inequality fails too, and one graph reverses both; an infinite family where the failure grows without bound, with proof; no tree fails below 19 vertices."
+}

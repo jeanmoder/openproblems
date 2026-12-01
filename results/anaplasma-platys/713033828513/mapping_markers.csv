@@ -1,0 +1,14 @@
+marker,matched_on_gene_qualifier,matched_on_product_qualifier,matched_on_definition,priority
+16S rRNA,^16s | ^rrs$,16s ribosomal rna | ^16s rrna,\b16s\b,1
+groEL,^groel$ | ^groesl$ | ^groes$,groel | groesl | chaperonin | heat shock protein | ^60 kd,\bgroel\b | \bgroesl\b | heat shock protein | chaperonin,2
+gltA,^glta$,citrate synthase | citrate \(si\)-synthase,\bglta\b | citrate synthase,3
+23S rRNA,^23s | ^rrl$,23s ribosomal rna,\b23s\b,4
+msp2/p44,^p44 | ^msp2$ | ^msp-2$,p44 | msp2 | msp-2,\bp44\b | \bmsp2\b | \bmsp-2\b,5
+msp4,^msp4$ | ^msp-4$,msp4 | major surface protein 4,\bmsp4\b | \bmsp-4\b,6
+msp5,^msp5$ | ^msp-5$,msp5 | major surface protein 5,\bmsp5\b,7
+rpoB,^rpob$,rpob | rna polymerase subunit beta,\brpob\b,8
+pCS20,^pcs20$,pcs20,\bpcs20\b,9
+ankA,^anka$,\banka\b,\banka\b,10
+COI (arthropod barcode),^co[i1]$ | ^cox1$ | ^mt-co1$,cytochrome oxidase subunit i | cytochrome c oxidase subunit 1,cytochrome oxidase subunit i | \bcoi\b,11
+genome/multi-locus,,,length >= 20000 bp and >= 10 CDS features,overrides all
+unclassified,,,no rule above matched,last

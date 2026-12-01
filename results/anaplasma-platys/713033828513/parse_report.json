@@ -1,0 +1,37 @@
+{
+ "n_records": 1375,
+ "n_with_sequence": 1374,
+ "n_non_anaplasma_excluded": 7,
+ "by_record_class": {
+  "A. platys (organism = A. platys)": 1251,
+  "A. platys-like (other organism name)": 112,
+  "A. cf. platys": 5,
+  "non-Anaplasma (excluded)": 7
+ },
+ "by_marker_primary": {
+  "gltA": 112,
+  "16S rRNA": 849,
+  "groEL": 319,
+  "genome/multi-locus": 1,
+  "unclassified": 22,
+  "msp2/p44": 32,
+  "23S rRNA": 26,
+  "rpoB": 7,
+  "COI (arthropod barcode)": 7
+ },
+ "by_host_group": {
+  "(unknown)": 79,
+  "tick": 188,
+  "dog": 636,
+  "sheep/goat": 40,
+  "other carnivore": 31,
+  "cattle": 274,
+  "wild ruminant": 29,
+  "camel": 50,
+  "other": 48
+ },
+ "n_country_stated": 1177,
+ "n_host_stated": 1296,
+ "n_pubmed": 406,
+ "n_collection_date": 637
+}

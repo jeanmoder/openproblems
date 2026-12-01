@@ -1,0 +1,20 @@
+121|592|N|0|||none||The hit is the French possessive 'son'.
+122|2364|N|0|||none||A father's remark to his adult son.
+123|2507|N|0|||none||The subject is described as an eldest son; he travelled at twenty-one with a governor.
+124|1619|E|0|own|tour|kin_word|1197;2388.2|Her daughter (born 1779) and her young niece Elizabeth Hervey both have entries (the niece without birth year).
+125|3421|E|0|own|tour|kin_word|3420|The son who may have been in Italy at the same time has an entry with birth year.
+126|4676|N|0|||none||The subject is identified as someone's son; no accompanying relative.
+127|363|E|0|own|tour|kin_word|363.2|The son travelling with his parents has an entry (no birth year).
+128|3884|N|0|||none||Figure of speech.
+129|2118|N|0|||none||The subject as his father's son.
+130|4028|E|0|other|resident|kin_word|898|Governor to the Pretender's small son, who has an entry.
+131|4746|A|0|own|tour|kin_word|4746.1|An artist of twenty-one travelling with his father, who has an entry.
+132|2805|A|0|own|tour|kin_word|2806|The son was about twenty and has an entry.
+133|2770|E|0|other|tour|kin_word|3573.1;3573.2|The son and daughter of Joseph Nightingale travelling with him have entries (no birth years).
+134|3183|E|0|own|resident|kin_word|3183.2|The daughter who came out with her mother in 1718 has an entry (no birth year).
+135|2443|N|0|||none||The subject as his father's son.
+136|3809|E|0|other|resident|born_in_italy|5043.1|Lady Webster's daughter born at Florence in 1794 has an entry.
+137|2274.2|N|0|||none||The subject is possibly someone's married daughter.
+138|3981|N|0|||none||The subject described as an eldest son; adult.
+139|1188|N|0|||none||The subject described as a son of an MP.
+140|757.1|N|0|||none||The subject as his father's adult son.

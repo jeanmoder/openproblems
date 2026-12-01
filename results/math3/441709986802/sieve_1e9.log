@@ -1,0 +1,8 @@
+B_2 done, 82.1s
+B_3 done, 202.6s
+B_4 done, 395.2s
+after 8 shifts: 15 integers of [0,1000000000) not yet in B_4+P
+M = 1000000000 prime powers below M: 3689
+integers in [1,M) that are not a sum of 1..4 prime powers: 14 largest: 3881313
+integers in [0,M) that are not a sum of 2..5 prime powers: [0, 1, 2, 3, 4, 5, 6, 7, 9, 10, 11, 14, 15, 19, 23]
+seconds: 395.7

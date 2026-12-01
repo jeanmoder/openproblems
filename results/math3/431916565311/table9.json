@@ -1,0 +1,132 @@
+{
+ "2": {
+  "paper": 1000,
+  "recomputed": 1000,
+  "law": 1000
+ },
+ "3": {
+  "paper": 333,
+  "recomputed": 333,
+  "law": 333
+ },
+ "5": {
+  "paper": 200,
+  "recomputed": 200,
+  "law": 200
+ },
+ "7": {
+  "paper": 750,
+  "recomputed": 750,
+  "law": 750
+ },
+ "11": {
+  "paper": 875,
+  "recomputed": 875,
+  "law": 875
+ },
+ "13": {
+  "paper": 274,
+  "recomputed": 274,
+  "law": 274
+ },
+ "17": {
+  "paper": 222,
+  "recomputed": 222,
+  "law": 222
+ },
+ "19": {
+  "paper": 286,
+  "recomputed": 286,
+  "law": 286
+ },
+ "23": {
+  "paper": 129,
+  "recomputed": 129,
+  "law": 129
+ },
+ "29": {
+  "paper": 62,
+  "recomputed": 62,
+  "law": 62
+ },
+ "31": {
+  "paper": 32,
+  "recomputed": 32,
+  "law": 32
+ },
+ "37": {
+  "paper": 27,
+  "recomputed": 27,
+  "law": 27
+ },
+ "41": {
+  "paper": 48,
+  "recomputed": 48,
+  "law": 48
+ },
+ "43": {
+  "paper": 87,
+  "recomputed": 87,
+  "law": 87
+ },
+ "47": {
+  "paper": 87,
+  "recomputed": 87,
+  "law": 87
+ },
+ "53": {
+  "paper": 18,
+  "recomputed": 18,
+  "law": 18
+ },
+ "59": {
+  "paper": 1000,
+  "recomputed": 1000,
+  "law": 1000
+ },
+ "61": {
+  "paper": 49,
+  "recomputed": 49,
+  "law": 49
+ },
+ "67": {
+  "paper": 136,
+  "recomputed": 136,
+  "law": 136
+ },
+ "71": {
+  "paper": 56,
+  "recomputed": 56,
+  "law": 56
+ },
+ "73": {
+  "paper": 27,
+  "recomputed": 27,
+  "law": 27
+ },
+ "79": {
+  "paper": 63,
+  "recomputed": 63,
+  "law": 63
+ },
+ "83": {
+  "paper": 24,
+  "recomputed": 24,
+  "law": 24
+ },
+ "89": {
+  "paper": 11,
+  "recomputed": 11,
+  "law": 11
+ },
+ "97": {
+  "paper": 10,
+  "recomputed": 10,
+  "law": 10
+ },
+ "101": {
+  "paper": 9,
+  "recomputed": 9,
+  "law": 9
+ }
+}

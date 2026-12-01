@@ -1,0 +1,20 @@
+81|1123|N|0|||none||Family was in London; other hits are a picture title and a birthplace.
+82|3760|N|0|||none||Family estate, nephews in England and an adult's stated age.
+83|23|N|0|||none||Family firm and family correspondence at home.
+84|610|N|0|||none||Remark about Roman families.
+85|4871|N|0|||none||The royal family, in a later appointment.
+86|5217|N|0|||none||Family fortunes; travelled with an adult tutor.
+87|266|N|0|||none||Picture title.
+88|2171|E|0|self|resident|family_word|2171;2169;2166;2167;2168|The subject and his four siblings, children of the Florence inn-keeper, all have entries with birth years.
+89|4887|N|0|||none||Lineage, and adult tourists described as sons of their fathers.
+90|4301|N|0|||none||The five-month-old son was left in England.
+91|1536|N|0|||none||Remarks on the subject's own birth; the royal family of Turin.
+92|1224|U|1|own|tour|family_word||'Crowley's family' in Rome in 1738; who they were is not stated; no entries.
+93|952|N|0|||none||Picture title.
+94|4183|E|0|self|resident|kin_word|4183|The subject is said to have been brought up in Rome; he has an entry but no birth year.
+95|3266|E|0|own|resident|born_in_italy|3266.1|Daughter born at Florence in 1786 has an entry.
+96|644|U|1|own|tour|family_word|644.1|Visited with 'his family' in Rome in 1776; only the wife has an entry.
+97|554|N|0|||none||Family background; the young men he tutored were adults with entries.
+98|2265|N|0|||none||The hit is in the title of a source.
+99|4691|N|0|||none||Family as later owners of a picture.
+100|390|N|0|||none||Family travel diaries named as a source.

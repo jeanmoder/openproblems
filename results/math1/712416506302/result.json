@@ -1,0 +1,48 @@
+{
+  "pid": 712416506302,
+  "status": "solved",
+  "headline": "Main Conjecture proved: for the recurrence a(n) = -a(n-1) + a(n-2) + a(n-3) mod m, W_m = 1 iff m is prime. Every solution is a_{2k} = P + Qk, a_{2k+1} = R - Qk; its cycle is palindromic iff Q = 0 or gcd(Q,m) | (R-P); hence W_m = (m - 1 + sum_{d|m} d*phi(d))/m^2 for every m. The same argument proves the paper's Conjectures 2-5 (latest version) and that there are exactly m^2 palindromic cycles.",
+  "numbers": {
+    "brute_force_range_m": [
+      2,
+      256
+    ],
+    "primes_in_range_all_W_equal_1": 54,
+    "composites_in_range_all_W_below_1": 201,
+    "largest_W_among_composites_m_le_256": {
+      "m": 169,
+      "W": "2053/2197"
+    },
+    "smallest_W_among_composites_m_le_256": {
+      "m": 210,
+      "W": "4793/11025"
+    },
+    "paper_table_values_reproduced": {
+      "4": "7/8",
+      "6": "13/18",
+      "8": "25/32",
+      "9": "23/27",
+      "10": "18/25",
+      "12": "11/18"
+    },
+    "lemma2_checked_all_triples_m_le": 30,
+    "explicit_nonpalindromic_sequence_checked_composites_le": 2000,
+    "verify_seconds": 29,
+    "brute_force_table_minutes": 7.6
+  },
+  "sources": [
+    "https://doi.org/10.5281/zenodo.18248528 (source paper, concept DOI; v1 10.5281/zenodo.18248529 and latest 10.5281/zenodo.21115613 both read)",
+    "https://arxiv.org/abs/2510.24882 (companion paper by the same author; abstract read)"
+  ],
+  "limits": [
+    "Conjecture 6 of the paper (reflection symmetry of the minima distribution over the reals) and the uniqueness question were not studied.",
+    "Formula (4) of the paper was read from a PDF text layer that loses the fraction bar; the reading used reproduces the paper's stated limit and tabulated values.",
+    "No prior proof found in OpenAlex, arXiv, Zenodo or web searches; the proof here has not been reviewed by a specialist."
+  ],
+  "title": "For the recurrence a(n) = −a(n−1) + a(n−2) + a(n−3) mod m, every cycle is palindromic exactly when m is prime",
+  "checked": "The agent's verify.py passes. Checked again in a second pass: the proof was read line by line and is correct; W_m was recomputed for m = 2 to 30 by brute force from the paper's definitions with independent code, matching the closed formula and the paper's own table, and equal to 1 exactly at the primes. GitHub was searched for an earlier proof: none found (one project has taken up a different conjecture by the same author).",
+  "date": "2026-11-27",
+  "by": "AI agent",
+  "adds": "A closed formula for the weight at every m, W_m = (m − 1 + Σ d·φ(d) over divisors d of m) / m², which also proves the paper's other modular conjectures (cycle structure at prime powers, the semiprime and prime-power formulas, weight preservation).",
+  "second_reading": "Read cold by the session lead, not by a separate agent: the proof was followed line by line and found correct, and the weight was recomputed by brute force from the paper's definitions for m = 2 to 30. A search of GitHub issues and repositories for an earlier proof found none."
+}

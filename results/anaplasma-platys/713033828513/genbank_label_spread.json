@@ -1,0 +1,214 @@
+{
+ "summary": {
+  "16S": {
+   "window_bp": 710,
+   "n_records_organism_is_A_platys": 95,
+   "canine_reference_haplotype": "H001",
+   "n_below_95pct_identity_to_canine": 0,
+   "pct_below_95": 0.0,
+   "n_below_90pct_identity_to_canine": 0,
+   "min_identity_to_canine": 0.9845,
+   "most_divergent_haplotype": {
+    "haplotype": "H027",
+    "identity": 0.9845,
+    "host_groups": "tick",
+    "countries": "Taiwan",
+    "example_accessions": "OK560281"
+   },
+   "identity_histogram_weighted_by_records": {
+    "0.98": 1,
+    "0.99": 15,
+    "1.0": 79
+   }
+  },
+  "groEL": {
+   "window_bp": 420,
+   "n_records_organism_is_A_platys": 111,
+   "canine_reference_haplotype": "H001",
+   "n_below_95pct_identity_to_canine": 20,
+   "pct_below_95": 18.0,
+   "n_below_90pct_identity_to_canine": 20,
+   "min_identity_to_canine": 0.8548,
+   "most_divergent_haplotype": {
+    "haplotype": "H004",
+    "identity": 0.8548,
+    "host_groups": "other",
+    "countries": "China",
+    "example_accessions": "KU585927;KU585938"
+   },
+   "identity_histogram_weighted_by_records": {
+    "0.85": 3,
+    "0.86": 17,
+    "0.99": 3,
+    "1.0": 88
+   }
+  },
+  "gltA": {
+   "window_bp": 460,
+   "n_records_organism_is_A_platys": 94,
+   "canine_reference_haplotype": "H001",
+   "n_below_95pct_identity_to_canine": 13,
+   "pct_below_95": 13.8,
+   "n_below_90pct_identity_to_canine": 13,
+   "min_identity_to_canine": 0.737,
+   "most_divergent_haplotype": {
+    "haplotype": "H007",
+    "identity": 0.737,
+    "host_groups": "cattle;tick",
+    "countries": "Bolivia;China",
+    "example_accessions": "LC645225;OQ185241;OR555726"
+   },
+   "identity_histogram_weighted_by_records": {
+    "0.74": 12,
+    "0.87": 1,
+    "0.99": 2,
+    "1.0": 79
+   }
+  }
+ },
+ "haplotypes_below_97pct": [
+  {
+   "marker": "groEL",
+   "haplotype": "H003",
+   "n_records": 12,
+   "identity_to_canine_haplotype": 0.8619,
+   "differences": 58,
+   "window_bp": 420,
+   "host_groups": "(unknown);cattle;other;tick",
+   "countries": "(unknown);Bolivia;China;Malawi",
+   "example_accessions": "KU585926;KU585931;KX987394;LC645239;LC645240;LC645241;LC664074;LC664075"
+  },
+  {
+   "marker": "groEL",
+   "haplotype": "H013",
+   "n_records": 2,
+   "identity_to_canine_haplotype": 0.8595,
+   "differences": 59,
+   "window_bp": 420,
+   "host_groups": "cattle;tick",
+   "countries": "China",
+   "example_accessions": "OP765650;OQ509026"
+  },
+  {
+   "marker": "groEL",
+   "haplotype": "H004",
+   "n_records": 2,
+   "identity_to_canine_haplotype": 0.8548,
+   "differences": 61,
+   "window_bp": 420,
+   "host_groups": "other",
+   "countries": "China",
+   "example_accessions": "KU585927;KU585938"
+  },
+  {
+   "marker": "groEL",
+   "haplotype": "H008",
+   "n_records": 1,
+   "identity_to_canine_haplotype": 0.8595,
+   "differences": 59,
+   "window_bp": 420,
+   "host_groups": "other",
+   "countries": "China",
+   "example_accessions": "KU585947"
+  },
+  {
+   "marker": "groEL",
+   "haplotype": "H006",
+   "n_records": 1,
+   "identity_to_canine_haplotype": 0.8619,
+   "differences": 58,
+   "window_bp": 420,
+   "host_groups": "other",
+   "countries": "China",
+   "example_accessions": "KU585933"
+  },
+  {
+   "marker": "groEL",
+   "haplotype": "H005",
+   "n_records": 1,
+   "identity_to_canine_haplotype": 0.8548,
+   "differences": 61,
+   "window_bp": 420,
+   "host_groups": "other",
+   "countries": "China",
+   "example_accessions": "KU585930"
+  },
+  {
+   "marker": "groEL",
+   "haplotype": "H007",
+   "n_records": 1,
+   "identity_to_canine_haplotype": 0.8595,
+   "differences": 59,
+   "window_bp": 420,
+   "host_groups": "other",
+   "countries": "China",
+   "example_accessions": "KU585939"
+  },
+  {
+   "marker": "gltA",
+   "haplotype": "H008",
+   "n_records": 5,
+   "identity_to_canine_haplotype": 0.7413,
+   "differences": 119,
+   "window_bp": 460,
+   "host_groups": "cattle",
+   "countries": "Bolivia",
+   "example_accessions": "LC645226;LC645227;LC645228;LC645231;LC645232"
+  },
+  {
+   "marker": "gltA",
+   "haplotype": "H007",
+   "n_records": 3,
+   "identity_to_canine_haplotype": 0.737,
+   "differences": 121,
+   "window_bp": 460,
+   "host_groups": "cattle;tick",
+   "countries": "Bolivia;China",
+   "example_accessions": "LC645225;OQ185241;OR555726"
+  },
+  {
+   "marker": "gltA",
+   "haplotype": "H009",
+   "n_records": 2,
+   "identity_to_canine_haplotype": 0.7391,
+   "differences": 120,
+   "window_bp": 460,
+   "host_groups": "cattle",
+   "countries": "Bolivia",
+   "example_accessions": "LC645229;LC645230"
+  },
+  {
+   "marker": "gltA",
+   "haplotype": "H010",
+   "n_records": 1,
+   "identity_to_canine_haplotype": 0.8652,
+   "differences": 62,
+   "window_bp": 460,
+   "host_groups": "cattle",
+   "countries": "Malawi",
+   "example_accessions": "LC664060"
+  },
+  {
+   "marker": "gltA",
+   "haplotype": "H012",
+   "n_records": 1,
+   "identity_to_canine_haplotype": 0.7391,
+   "differences": 120,
+   "window_bp": 460,
+   "host_groups": "tick",
+   "countries": "China",
+   "example_accessions": "MH716424"
+  },
+  {
+   "marker": "gltA",
+   "haplotype": "H014",
+   "n_records": 1,
+   "identity_to_canine_haplotype": 0.737,
+   "differences": 121,
+   "window_bp": 460,
+   "host_groups": "tick",
+   "countries": "China",
+   "example_accessions": "PV173663"
+  }
+ ]
+}

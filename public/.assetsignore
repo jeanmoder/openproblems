@@ -1,0 +1,2 @@
+# the page shell is made by the server for each address (it fills in the title), so Cloudflare must not serve the bare file
+index.html

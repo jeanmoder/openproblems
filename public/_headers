@@ -1,0 +1,7 @@
+# for the files Cloudflare serves from this folder. pages and the API get their headers from the server (server.mjs: SECURITY)
+/*
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin
+  Strict-Transport-Security: max-age=31536000
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()

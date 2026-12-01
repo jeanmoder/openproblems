@@ -1,0 +1,18 @@
+{
+ "s": {
+  "connected": 11117,
+  "E_m1_gt_1": 11097,
+  "E_1_gt_1": 0,
+  "both_lt_1": 3,
+  "both_eq_1": 17,
+  "E1_ge_1_implies_Em1_ge_1": true
+ },
+ "m": {
+  "connected": 11117,
+  "E_m1_gt_1": 11098,
+  "E_1_gt_1": 236,
+  "both_lt_1": 2,
+  "both_eq_1": 17,
+  "E1_ge_1_implies_Em1_ge_1": true
+ }
+}

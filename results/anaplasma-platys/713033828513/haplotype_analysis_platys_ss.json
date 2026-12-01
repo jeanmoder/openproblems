@@ -1,0 +1,1247 @@
+{
+ "16S": {
+  "marker": "16S rRNA",
+  "subset": "platys_ss",
+  "n_sequences_in_marker": 766,
+  "coordinate_reference": "LC269820",
+  "reference_length": 1487,
+  "window_tradeoff": [
+   {
+    "window_bp": 300,
+    "max_sequences_covering": 497
+   },
+   {
+    "window_bp": 400,
+    "max_sequences_covering": 329
+   },
+   {
+    "window_bp": 500,
+    "max_sequences_covering": 182
+   },
+   {
+    "window_bp": 700,
+    "max_sequences_covering": 95
+   },
+   {
+    "window_bp": 900,
+    "max_sequences_covering": 67
+   },
+   {
+    "window_bp": 1100,
+    "max_sequences_covering": 64
+   },
+   {
+    "window_bp": 1300,
+    "max_sequences_covering": 57
+   }
+  ],
+  "windows": {
+   "primary": {
+    "window_ref_1based": [
+     69,
+     778
+    ],
+    "window_bp": 710,
+    "n_kept_in_window": 95,
+    "n_dropped_ambiguous": 0,
+    "n_haplotypes_in_window": 28,
+    "n_singleton_haplotypes": 21,
+    "haplotypes_shared_across_host_groups": 5,
+    "host_groups_analysed": [
+     "cattle",
+     "dog",
+     "other",
+     "tick"
+    ],
+    "top_haplotypes": [
+     {
+      "haplotype": "H001",
+      "n": 60,
+      "by_host_group": {
+       "(unknown)": 8,
+       "dog": 46,
+       "tick": 6
+      },
+      "n_countries": 20,
+      "n_studies": 25
+     },
+     {
+      "haplotype": "H024",
+      "n": 3,
+      "by_host_group": {
+       "cattle": 1,
+       "other carnivore": 1,
+       "tick": 1
+      },
+      "n_countries": 1,
+      "n_studies": 1
+     },
+     {
+      "haplotype": "H016",
+      "n": 3,
+      "by_host_group": {
+       "cattle": 1,
+       "dog": 2
+      },
+      "n_countries": 3,
+      "n_studies": 3
+     },
+     {
+      "haplotype": "H004",
+      "n": 2,
+      "by_host_group": {
+       "wild ruminant": 2
+      },
+      "n_countries": 1,
+      "n_studies": 1
+     },
+     {
+      "haplotype": "H013",
+      "n": 2,
+      "by_host_group": {
+       "(unknown)": 1,
+       "other": 1
+      },
+      "n_countries": 2,
+      "n_studies": 2
+     },
+     {
+      "haplotype": "H008",
+      "n": 2,
+      "by_host_group": {
+       "other": 2
+      },
+      "n_countries": 1,
+      "n_studies": 1
+     },
+     {
+      "haplotype": "H021",
+      "n": 2,
+      "by_host_group": {
+       "cattle": 1,
+       "dog": 1
+      },
+      "n_countries": 1,
+      "n_studies": 1
+     },
+     {
+      "haplotype": "H002",
+      "n": 1,
+      "by_host_group": {
+       "dog": 1
+      },
+      "n_countries": 1,
+      "n_studies": 1
+     }
+    ],
+    "all_sequences": {
+     "n": 82,
+     "n_haplotypes": 26,
+     "n_host_groups": 4,
+     "n_countries": 21,
+     "n_studies": 29,
+     "host_group_counts": {
+      "dog": 55,
+      "tick": 10,
+      "other": 8,
+      "cattle": 9
+     },
+     "cramers_v": 0.8399,
+     "cramers_v_boot95": [
+      0.8001,
+      0.9252
+     ],
+     "P_same_haplotype_same_hostgroup": 0.66,
+     "P_same_haplotype_diff_hostgroup": 0.1621,
+     "sharing_difference": 0.4978,
+     "sharing_difference_boot95": [
+      0.3469,
+      0.6788
+     ],
+     "perm_unconditional": {
+      "chi2_obs": 173.54,
+      "p_perm_chi2": 4.999750012499375e-05,
+      "sharing_difference_obs": 0.4978,
+      "p_perm_sharing": 4.999750012499375e-05,
+      "nperm": 20000,
+      "n_permutable": 82,
+      "n_strata_used": 1
+     },
+     "perm_within_country": {
+      "chi2_obs": 173.54,
+      "p_perm_chi2": 0.05564721763911804,
+      "sharing_difference_obs": 0.4978,
+      "p_perm_sharing": 0.06489675516224189,
+      "nperm": 20000,
+      "n_permutable": 71,
+      "n_strata_used": 10
+     }
+    },
+    "study_collapsed": {
+     "n": 50,
+     "n_haplotypes": 26,
+     "n_host_groups": 4,
+     "n_countries": 21,
+     "n_studies": 29,
+     "host_group_counts": {
+      "dog": 29,
+      "tick": 5,
+      "other": 7,
+      "cattle": 9
+     },
+     "cramers_v": 0.9039,
+     "cramers_v_boot95": [
+      0.8291,
+      1.0
+     ],
+     "P_same_haplotype_same_hostgroup": 0.4038,
+     "P_same_haplotype_diff_hostgroup": 0.0319,
+     "sharing_difference": 0.3719,
+     "sharing_difference_boot95": [
+      0.2134,
+      0.6042
+     ],
+     "perm_unconditional": {
+      "chi2_obs": 122.56,
+      "p_perm_chi2": 0.0003999200159968006,
+      "sharing_difference_obs": 0.3719,
+      "p_perm_sharing": 0.0001999600079984003,
+      "nperm": 5000,
+      "n_permutable": 50,
+      "n_strata_used": 1
+     },
+     "perm_within_country": {
+      "chi2_obs": 122.56,
+      "p_perm_chi2": 0.5808838232353529,
+      "sharing_difference_obs": 0.3719,
+      "p_perm_sharing": 0.4979004199160168,
+      "nperm": 5000,
+      "n_permutable": 37,
+      "n_strata_used": 8
+     }
+    }
+   },
+   "short": {
+    "window_ref_1based": [
+     165,
+     534
+    ],
+    "window_bp": 370,
+    "n_kept_in_window": 366,
+    "n_dropped_ambiguous": 4,
+    "n_haplotypes_in_window": 60,
+    "n_singleton_haplotypes": 49,
+    "haplotypes_shared_across_host_groups": 5,
+    "host_groups_analysed": [
+     "cattle",
+     "dog",
+     "other",
+     "sheep/goat",
+     "tick",
+     "wild ruminant"
+    ],
+    "top_haplotypes": [
+     {
+      "haplotype": "H001",
+      "n": 265,
+      "by_host_group": {
+       "(unknown)": 18,
+       "camel": 3,
+       "cattle": 70,
+       "dog": 104,
+       "other": 6,
+       "sheep/goat": 4,
+       "tick": 53,
+       "wild ruminant": 7
+      },
+      "n_countries": 33,
+      "n_studies": 74
+     },
+     {
+      "haplotype": "H003",
+      "n": 16,
+      "by_host_group": {
+       "(unknown)": 1,
+       "dog": 14,
+       "tick": 1
+      },
+      "n_countries": 8,
+      "n_studies": 9
+     },
+     {
+      "haplotype": "H037",
+      "n": 10,
+      "by_host_group": {
+       "(unknown)": 2,
+       "cattle": 5,
+       "other": 1,
+       "sheep/goat": 2
+      },
+      "n_countries": 1,
+      "n_studies": 2
+     },
+     {
+      "haplotype": "H025",
+      "n": 6,
+      "by_host_group": {
+       "cattle": 4,
+       "other carnivore": 1,
+       "tick": 1
+      },
+      "n_countries": 2,
+      "n_studies": 2
+     },
+     {
+      "haplotype": "H040",
+      "n": 4,
+      "by_host_group": {
+       "cattle": 4
+      },
+      "n_countries": 1,
+      "n_studies": 2
+     },
+     {
+      "haplotype": "H038",
+      "n": 3,
+      "by_host_group": {
+       "cattle": 3
+      },
+      "n_countries": 1,
+      "n_studies": 2
+     },
+     {
+      "haplotype": "H059",
+      "n": 3,
+      "by_host_group": {
+       "tick": 3
+      },
+      "n_countries": 1,
+      "n_studies": 1
+     },
+     {
+      "haplotype": "H055",
+      "n": 3,
+      "by_host_group": {
+       "dog": 3
+      },
+      "n_countries": 1,
+      "n_studies": 1
+     }
+    ],
+    "all_sequences": {
+     "n": 336,
+     "n_haplotypes": 56,
+     "n_host_groups": 6,
+     "n_countries": 34,
+     "n_studies": 74,
+     "host_group_counts": {
+      "dog": 131,
+      "tick": 68,
+      "wild ruminant": 9,
+      "other": 16,
+      "cattle": 105,
+      "sheep/goat": 7
+     },
+     "cramers_v": 0.5239,
+     "cramers_v_boot95": [
+      0.4495,
+      0.6239
+     ],
+     "P_same_haplotype_same_hostgroup": 0.567,
+     "P_same_haplotype_diff_hostgroup": 0.5142,
+     "sharing_difference": 0.0528,
+     "sharing_difference_boot95": [
+      0.0148,
+      0.1042
+     ],
+     "perm_unconditional": {
+      "chi2_obs": 461.13,
+      "p_perm_chi2": 0.0027498625068746564,
+      "sharing_difference_obs": 0.0528,
+      "p_perm_sharing": 0.0038998050097495125,
+      "nperm": 20000,
+      "n_permutable": 336,
+      "n_strata_used": 1
+     },
+     "perm_within_country": {
+      "chi2_obs": 461.13,
+      "p_perm_chi2": 0.02984850757462127,
+      "sharing_difference_obs": 0.0528,
+      "p_perm_sharing": 0.015549222538873057,
+      "nperm": 20000,
+      "n_permutable": 327,
+      "n_strata_used": 25
+     }
+    },
+    "study_collapsed": {
+     "n": 140,
+     "n_haplotypes": 56,
+     "n_host_groups": 6,
+     "n_countries": 33,
+     "n_studies": 74,
+     "host_group_counts": {
+      "dog": 62,
+      "tick": 28,
+      "wild ruminant": 4,
+      "other": 10,
+      "cattle": 33,
+      "sheep/goat": 3
+     },
+     "cramers_v": 0.7255,
+     "cramers_v_boot95": [
+      0.6412,
+      0.8579
+     ],
+     "P_same_haplotype_same_hostgroup": 0.3851,
+     "P_same_haplotype_diff_hostgroup": 0.197,
+     "sharing_difference": 0.1882,
+     "sharing_difference_boot95": [
+      0.1103,
+      0.3142
+     ],
+     "perm_unconditional": {
+      "chi2_obs": 368.4,
+      "p_perm_chi2": 0.025994801039792043,
+      "sharing_difference_obs": 0.1882,
+      "p_perm_sharing": 0.0001999600079984003,
+      "nperm": 5000,
+      "n_permutable": 140,
+      "n_strata_used": 1
+     },
+     "perm_within_country": {
+      "chi2_obs": 368.4,
+      "p_perm_chi2": 0.4527094581083783,
+      "sharing_difference_obs": 0.1882,
+      "p_perm_sharing": 0.22335532893421317,
+      "nperm": 5000,
+      "n_permutable": 127,
+      "n_strata_used": 20
+     }
+    }
+   }
+  }
+ },
+ "groEL": {
+  "marker": "groEL",
+  "subset": "platys_ss",
+  "n_sequences_in_marker": 269,
+  "coordinate_reference": "AY044161",
+  "reference_length": 1670,
+  "window_tradeoff": [
+   {
+    "window_bp": 300,
+    "max_sequences_covering": 126
+   },
+   {
+    "window_bp": 400,
+    "max_sequences_covering": 111
+   },
+   {
+    "window_bp": 500,
+    "max_sequences_covering": 100
+   },
+   {
+    "window_bp": 700,
+    "max_sequences_covering": 57
+   },
+   {
+    "window_bp": 900,
+    "max_sequences_covering": 39
+   },
+   {
+    "window_bp": 1100,
+    "max_sequences_covering": 25
+   },
+   {
+    "window_bp": 1300,
+    "max_sequences_covering": 5
+   }
+  ],
+  "windows": {
+   "primary": {
+    "window_ref_1based": [
+     688,
+     1107
+    ],
+    "window_bp": 420,
+    "n_kept_in_window": 111,
+    "n_dropped_ambiguous": 0,
+    "n_haplotypes_in_window": 14,
+    "n_singleton_haplotypes": 8,
+    "haplotypes_shared_across_host_groups": 3,
+    "host_groups_analysed": [
+     "cattle",
+     "dog",
+     "other",
+     "other carnivore",
+     "tick"
+    ],
+    "top_haplotypes": [
+     {
+      "haplotype": "H001",
+      "n": 79,
+      "by_host_group": {
+       "(unknown)": 6,
+       "camel": 1,
+       "dog": 60,
+       "other carnivore": 5,
+       "tick": 7
+      },
+      "n_countries": 18,
+      "n_studies": 32
+     },
+     {
+      "haplotype": "H003",
+      "n": 12,
+      "by_host_group": {
+       "(unknown)": 1,
+       "cattle": 7,
+       "other": 2,
+       "tick": 2
+      },
+      "n_countries": 4,
+      "n_studies": 6
+     },
+     {
+      "haplotype": "H010",
+      "n": 6,
+      "by_host_group": {
+       "dog": 6
+      },
+      "n_countries": 2,
+      "n_studies": 2
+     },
+     {
+      "haplotype": "H002",
+      "n": 2,
+      "by_host_group": {
+       "dog": 2
+      },
+      "n_countries": 1,
+      "n_studies": 1
+     },
+     {
+      "haplotype": "H013",
+      "n": 2,
+      "by_host_group": {
+       "cattle": 1,
+       "tick": 1
+      },
+      "n_countries": 1,
+      "n_studies": 1
+     },
+     {
+      "haplotype": "H004",
+      "n": 2,
+      "by_host_group": {
+       "other": 2
+      },
+      "n_countries": 1,
+      "n_studies": 1
+     },
+     {
+      "haplotype": "H009",
+      "n": 1,
+      "by_host_group": {
+       "tick": 1
+      },
+      "n_countries": 1,
+      "n_studies": 1
+     },
+     {
+      "haplotype": "H011",
+      "n": 1,
+      "by_host_group": {
+       "dog": 1
+      },
+      "n_countries": 1,
+      "n_studies": 1
+     }
+    ],
+    "all_sequences": {
+     "n": 103,
+     "n_haplotypes": 14,
+     "n_host_groups": 5,
+     "n_countries": 19,
+     "n_studies": 33,
+     "host_group_counts": {
+      "dog": 71,
+      "tick": 11,
+      "other": 8,
+      "cattle": 8,
+      "other carnivore": 5
+     },
+     "cramers_v": 0.6274,
+     "cramers_v_boot95": [
+      0.5616,
+      0.729
+     ],
+     "P_same_haplotype_same_hostgroup": 0.7064,
+     "P_same_haplotype_diff_hostgroup": 0.2977,
+     "sharing_difference": 0.4088,
+     "sharing_difference_boot95": [
+      0.26,
+      0.5745
+     ],
+     "perm_unconditional": {
+      "chi2_obs": 162.19,
+      "p_perm_chi2": 4.999750012499375e-05,
+      "sharing_difference_obs": 0.4088,
+      "p_perm_sharing": 4.999750012499375e-05,
+      "nperm": 20000,
+      "n_permutable": 103,
+      "n_strata_used": 1
+     },
+     "perm_within_country": {
+      "chi2_obs": 162.19,
+      "p_perm_chi2": 0.10294485275736213,
+      "sharing_difference_obs": 0.4088,
+      "p_perm_sharing": 0.07284635768211589,
+      "nperm": 20000,
+      "n_permutable": 98,
+      "n_strata_used": 14
+     }
+    },
+    "study_collapsed": {
+     "n": 46,
+     "n_haplotypes": 14,
+     "n_host_groups": 5,
+     "n_countries": 19,
+     "n_studies": 33,
+     "host_group_counts": {
+      "dog": 26,
+      "tick": 10,
+      "other": 6,
+      "cattle": 3,
+      "other carnivore": 1
+     },
+     "cramers_v": 0.6126,
+     "cramers_v_boot95": [
+      0.5616,
+      0.8361
+     ],
+     "P_same_haplotype_same_hostgroup": 0.5361,
+     "P_same_haplotype_diff_hostgroup": 0.2396,
+     "sharing_difference": 0.2965,
+     "sharing_difference_boot95": [
+      0.132,
+      0.5301
+     ],
+     "perm_unconditional": {
+      "chi2_obs": 69.04,
+      "p_perm_chi2": 0.22415516896620677,
+      "sharing_difference_obs": 0.2965,
+      "p_perm_sharing": 0.0005998800239952009,
+      "nperm": 5000,
+      "n_permutable": 46,
+      "n_strata_used": 1
+     },
+     "perm_within_country": {
+      "chi2_obs": 69.04,
+      "p_perm_chi2": 0.3021395720855829,
+      "sharing_difference_obs": 0.2965,
+      "p_perm_sharing": 0.12037592481503699,
+      "nperm": 5000,
+      "n_permutable": 38,
+      "n_strata_used": 11
+     }
+    }
+   },
+   "short": {
+    "window_ref_1based": [
+     689,
+     1048
+    ],
+    "window_bp": 360,
+    "n_kept_in_window": 126,
+    "n_dropped_ambiguous": 0,
+    "n_haplotypes_in_window": 14,
+    "n_singleton_haplotypes": 8,
+    "haplotypes_shared_across_host_groups": 3,
+    "host_groups_analysed": [
+     "cattle",
+     "dog",
+     "other",
+     "other carnivore",
+     "tick"
+    ],
+    "top_haplotypes": [
+     {
+      "haplotype": "H001",
+      "n": 85,
+      "by_host_group": {
+       "(unknown)": 6,
+       "camel": 1,
+       "dog": 64,
+       "other carnivore": 5,
+       "tick": 9
+      },
+      "n_countries": 19,
+      "n_studies": 36
+     },
+     {
+      "haplotype": "H003",
+      "n": 18,
+      "by_host_group": {
+       "(unknown)": 1,
+       "cattle": 10,
+       "other": 4,
+       "tick": 3
+      },
+      "n_countries": 6,
+      "n_studies": 8
+     },
+     {
+      "haplotype": "H008",
+      "n": 6,
+      "by_host_group": {
+       "dog": 6
+      },
+      "n_countries": 2,
+      "n_studies": 2
+     },
+     {
+      "haplotype": "H004",
+      "n": 5,
+      "by_host_group": {
+       "cattle": 2,
+       "other": 2,
+       "tick": 1
+      },
+      "n_countries": 2,
+      "n_studies": 3
+     },
+     {
+      "haplotype": "H009",
+      "n": 2,
+      "by_host_group": {
+       "cattle": 2
+      },
+      "n_countries": 1,
+      "n_studies": 1
+     },
+     {
+      "haplotype": "H002",
+      "n": 2,
+      "by_host_group": {
+       "dog": 2
+      },
+      "n_countries": 1,
+      "n_studies": 1
+     },
+     {
+      "haplotype": "H011",
+      "n": 1,
+      "by_host_group": {
+       "dog": 1
+      },
+      "n_countries": 1,
+      "n_studies": 1
+     },
+     {
+      "haplotype": "H013",
+      "n": 1,
+      "by_host_group": {
+       "cattle": 1
+      },
+      "n_countries": 1,
+      "n_studies": 1
+     }
+    ],
+    "all_sequences": {
+     "n": 118,
+     "n_haplotypes": 14,
+     "n_host_groups": 5,
+     "n_countries": 22,
+     "n_studies": 40,
+     "host_group_counts": {
+      "dog": 75,
+      "tick": 14,
+      "other": 8,
+      "cattle": 16,
+      "other carnivore": 5
+     },
+     "cramers_v": 0.5577,
+     "cramers_v_boot95": [
+      0.5084,
+      0.6553
+     ],
+     "P_same_haplotype_same_hostgroup": 0.706,
+     "P_same_haplotype_diff_hostgroup": 0.2658,
+     "sharing_difference": 0.4402,
+     "sharing_difference_boot95": [
+      0.3102,
+      0.5799
+     ],
+     "perm_unconditional": {
+      "chi2_obs": 146.78,
+      "p_perm_chi2": 9.99950002499875e-05,
+      "sharing_difference_obs": 0.4402,
+      "p_perm_sharing": 4.999750012499375e-05,
+      "nperm": 20000,
+      "n_permutable": 118,
+      "n_strata_used": 1
+     },
+     "perm_within_country": {
+      "chi2_obs": 146.78,
+      "p_perm_chi2": 0.09239538023098845,
+      "sharing_difference_obs": 0.4402,
+      "p_perm_sharing": 0.0015999200039998,
+      "nperm": 20000,
+      "n_permutable": 113,
+      "n_strata_used": 17
+     }
+    },
+    "study_collapsed": {
+     "n": 55,
+     "n_haplotypes": 14,
+     "n_host_groups": 5,
+     "n_countries": 22,
+     "n_studies": 40,
+     "host_group_counts": {
+      "dog": 28,
+      "tick": 13,
+      "other": 4,
+      "cattle": 9,
+      "other carnivore": 1
+     },
+     "cramers_v": 0.5929,
+     "cramers_v_boot95": [
+      0.5125,
+      0.8064
+     ],
+     "P_same_haplotype_same_hostgroup": 0.5422,
+     "P_same_haplotype_diff_hostgroup": 0.233,
+     "sharing_difference": 0.3091,
+     "sharing_difference_boot95": [
+      0.1855,
+      0.4948
+     ],
+     "perm_unconditional": {
+      "chi2_obs": 77.33,
+      "p_perm_chi2": 0.1867626474705059,
+      "sharing_difference_obs": 0.3091,
+      "p_perm_sharing": 0.0001999600079984003,
+      "nperm": 5000,
+      "n_permutable": 55,
+      "n_strata_used": 1
+     },
+     "perm_within_country": {
+      "chi2_obs": 77.33,
+      "p_perm_chi2": 0.2855428914217157,
+      "sharing_difference_obs": 0.3091,
+      "p_perm_sharing": 0.032993401319736056,
+      "nperm": 5000,
+      "n_permutable": 46,
+      "n_strata_used": 13
+     }
+    }
+   }
+  }
+ },
+ "gltA": {
+  "marker": "gltA",
+  "subset": "platys_ss",
+  "n_sequences_in_marker": 112,
+  "coordinate_reference": "AB058782",
+  "reference_length": 1716,
+  "window_tradeoff": [
+   {
+    "window_bp": 300,
+    "max_sequences_covering": 99
+   },
+   {
+    "window_bp": 400,
+    "max_sequences_covering": 99
+   },
+   {
+    "window_bp": 500,
+    "max_sequences_covering": 80
+   },
+   {
+    "window_bp": 700,
+    "max_sequences_covering": 35
+   },
+   {
+    "window_bp": 900,
+    "max_sequences_covering": 35
+   },
+   {
+    "window_bp": 1100,
+    "max_sequences_covering": 22
+   },
+   {
+    "window_bp": 1300,
+    "max_sequences_covering": 7
+   }
+  ],
+  "windows": {
+   "primary": {
+    "window_ref_1based": [
+     519,
+     978
+    ],
+    "window_bp": 460,
+    "n_kept_in_window": 94,
+    "n_dropped_ambiguous": 5,
+    "n_haplotypes_in_window": 15,
+    "n_singleton_haplotypes": 6,
+    "haplotypes_shared_across_host_groups": 5,
+    "host_groups_analysed": [
+     "cattle",
+     "dog",
+     "tick"
+    ],
+    "top_haplotypes": [
+     {
+      "haplotype": "H001",
+      "n": 47,
+      "by_host_group": {
+       "(unknown)": 2,
+       "camel": 1,
+       "dog": 43,
+       "tick": 1
+      },
+      "n_countries": 10,
+      "n_studies": 11
+     },
+     {
+      "haplotype": "H013",
+      "n": 8,
+      "by_host_group": {
+       "dog": 8
+      },
+      "n_countries": 2,
+      "n_studies": 3
+     },
+     {
+      "haplotype": "H011",
+      "n": 7,
+      "by_host_group": {
+       "dog": 7
+      },
+      "n_countries": 1,
+      "n_studies": 1
+     },
+     {
+      "haplotype": "H002",
+      "n": 7,
+      "by_host_group": {
+       "(unknown)": 1,
+       "dog": 6
+      },
+      "n_countries": 3,
+      "n_studies": 3
+     },
+     {
+      "haplotype": "H003",
+      "n": 6,
+      "by_host_group": {
+       "(unknown)": 1,
+       "dog": 4,
+       "tick": 1
+      },
+      "n_countries": 4,
+      "n_studies": 5
+     },
+     {
+      "haplotype": "H008",
+      "n": 5,
+      "by_host_group": {
+       "cattle": 5
+      },
+      "n_countries": 1,
+      "n_studies": 1
+     },
+     {
+      "haplotype": "H006",
+      "n": 3,
+      "by_host_group": {
+       "(unknown)": 1,
+       "dog": 2
+      },
+      "n_countries": 2,
+      "n_studies": 2
+     },
+     {
+      "haplotype": "H007",
+      "n": 3,
+      "by_host_group": {
+       "cattle": 1,
+       "tick": 2
+      },
+      "n_countries": 2,
+      "n_studies": 3
+     }
+    ],
+    "all_sequences": {
+     "n": 87,
+     "n_haplotypes": 14,
+     "n_host_groups": 3,
+     "n_countries": 11,
+     "n_studies": 18,
+     "host_group_counts": {
+      "dog": 72,
+      "tick": 6,
+      "cattle": 9
+     },
+     "cramers_v": 0.8643,
+     "cramers_v_boot95": [
+      0.7598,
+      1.0
+     ],
+     "P_same_haplotype_same_hostgroup": 0.3782,
+     "P_same_haplotype_diff_hostgroup": 0.0432,
+     "sharing_difference": 0.335,
+     "sharing_difference_boot95": [
+      0.2201,
+      0.4859
+     ],
+     "perm_unconditional": {
+      "chi2_obs": 129.97,
+      "p_perm_chi2": 4.999750012499375e-05,
+      "sharing_difference_obs": 0.335,
+      "p_perm_sharing": 4.999750012499375e-05,
+      "nperm": 20000,
+      "n_permutable": 87,
+      "n_strata_used": 1
+     },
+     "perm_within_country": {
+      "chi2_obs": 129.97,
+      "p_perm_chi2": 0.1664916754162292,
+      "sharing_difference_obs": 0.335,
+      "p_perm_sharing": 0.1664916754162292,
+      "nperm": 20000,
+      "n_permutable": 86,
+      "n_strata_used": 10
+     }
+    },
+    "study_collapsed": {
+     "n": 30,
+     "n_haplotypes": 14,
+     "n_host_groups": 3,
+     "n_countries": 11,
+     "n_studies": 18,
+     "host_group_counts": {
+      "dog": 20,
+      "tick": 6,
+      "cattle": 4
+     },
+     "cramers_v": 0.8268,
+     "cramers_v_boot95": [
+      0.7105,
+      1.0
+     ],
+     "P_same_haplotype_same_hostgroup": 0.1706,
+     "P_same_haplotype_diff_hostgroup": 0.058,
+     "sharing_difference": 0.1126,
+     "sharing_difference_boot95": [
+      0.056,
+      0.3302
+     ],
+     "perm_unconditional": {
+      "chi2_obs": 41.01,
+      "p_perm_chi2": 0.01199760047990402,
+      "sharing_difference_obs": 0.1126,
+      "p_perm_sharing": 0.01779644071185763,
+      "nperm": 5000,
+      "n_permutable": 30,
+      "n_strata_used": 1
+     },
+     "perm_within_country": {
+      "chi2_obs": 41.01,
+      "p_perm_chi2": 0.16676664667066587,
+      "sharing_difference_obs": 0.1126,
+      "p_perm_sharing": 0.16676664667066587,
+      "nperm": 5000,
+      "n_permutable": 28,
+      "n_strata_used": 9
+     }
+    }
+   },
+   "short": {
+    "window_ref_1based": [
+     519,
+     978
+    ],
+    "window_bp": 460,
+    "n_kept_in_window": 94,
+    "n_dropped_ambiguous": 5,
+    "n_haplotypes_in_window": 15,
+    "n_singleton_haplotypes": 6,
+    "haplotypes_shared_across_host_groups": 5,
+    "host_groups_analysed": [
+     "cattle",
+     "dog",
+     "tick"
+    ],
+    "top_haplotypes": [
+     {
+      "haplotype": "H001",
+      "n": 47,
+      "by_host_group": {
+       "(unknown)": 2,
+       "camel": 1,
+       "dog": 43,
+       "tick": 1
+      },
+      "n_countries": 10,
+      "n_studies": 11
+     },
+     {
+      "haplotype": "H013",
+      "n": 8,
+      "by_host_group": {
+       "dog": 8
+      },
+      "n_countries": 2,
+      "n_studies": 3
+     },
+     {
+      "haplotype": "H011",
+      "n": 7,
+      "by_host_group": {
+       "dog": 7
+      },
+      "n_countries": 1,
+      "n_studies": 1
+     },
+     {
+      "haplotype": "H002",
+      "n": 7,
+      "by_host_group": {
+       "(unknown)": 1,
+       "dog": 6
+      },
+      "n_countries": 3,
+      "n_studies": 3
+     },
+     {
+      "haplotype": "H003",
+      "n": 6,
+      "by_host_group": {
+       "(unknown)": 1,
+       "dog": 4,
+       "tick": 1
+      },
+      "n_countries": 4,
+      "n_studies": 5
+     },
+     {
+      "haplotype": "H008",
+      "n": 5,
+      "by_host_group": {
+       "cattle": 5
+      },
+      "n_countries": 1,
+      "n_studies": 1
+     },
+     {
+      "haplotype": "H006",
+      "n": 3,
+      "by_host_group": {
+       "(unknown)": 1,
+       "dog": 2
+      },
+      "n_countries": 2,
+      "n_studies": 2
+     },
+     {
+      "haplotype": "H007",
+      "n": 3,
+      "by_host_group": {
+       "cattle": 1,
+       "tick": 2
+      },
+      "n_countries": 2,
+      "n_studies": 3
+     }
+    ],
+    "all_sequences": {
+     "n": 87,
+     "n_haplotypes": 14,
+     "n_host_groups": 3,
+     "n_countries": 11,
+     "n_studies": 18,
+     "host_group_counts": {
+      "dog": 72,
+      "tick": 6,
+      "cattle": 9
+     },
+     "cramers_v": 0.8643,
+     "cramers_v_boot95": [
+      0.7631,
+      1.0
+     ],
+     "P_same_haplotype_same_hostgroup": 0.3782,
+     "P_same_haplotype_diff_hostgroup": 0.0432,
+     "sharing_difference": 0.335,
+     "sharing_difference_boot95": [
+      0.217,
+      0.4817
+     ],
+     "perm_unconditional": {
+      "chi2_obs": 129.97,
+      "p_perm_chi2": 4.999750012499375e-05,
+      "sharing_difference_obs": 0.335,
+      "p_perm_sharing": 4.999750012499375e-05,
+      "nperm": 20000,
+      "n_permutable": 87,
+      "n_strata_used": 1
+     },
+     "perm_within_country": {
+      "chi2_obs": 129.97,
+      "p_perm_chi2": 0.16674166291685416,
+      "sharing_difference_obs": 0.335,
+      "p_perm_sharing": 0.16674166291685416,
+      "nperm": 20000,
+      "n_permutable": 86,
+      "n_strata_used": 10
+     }
+    },
+    "study_collapsed": {
+     "n": 30,
+     "n_haplotypes": 14,
+     "n_host_groups": 3,
+     "n_countries": 11,
+     "n_studies": 18,
+     "host_group_counts": {
+      "dog": 20,
+      "tick": 6,
+      "cattle": 4
+     },
+     "cramers_v": 0.8268,
+     "cramers_v_boot95": [
+      0.7111,
+      1.0
+     ],
+     "P_same_haplotype_same_hostgroup": 0.1706,
+     "P_same_haplotype_diff_hostgroup": 0.058,
+     "sharing_difference": 0.1126,
+     "sharing_difference_boot95": [
+      0.0585,
+      0.3323
+     ],
+     "perm_unconditional": {
+      "chi2_obs": 41.01,
+      "p_perm_chi2": 0.015996800639872025,
+      "sharing_difference_obs": 0.1126,
+      "p_perm_sharing": 0.023395320935812838,
+      "nperm": 5000,
+      "n_permutable": 30,
+      "n_strata_used": 1
+     },
+     "perm_within_country": {
+      "chi2_obs": 41.01,
+      "p_perm_chi2": 0.17256548690261947,
+      "sharing_difference_obs": 0.1126,
+      "p_perm_sharing": 0.17256548690261947,
+      "nperm": 5000,
+      "n_permutable": 28,
+      "n_strata_used": 9
+     }
+    }
+   }
+  }
+ }
+}

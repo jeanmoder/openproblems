@@ -1,0 +1,20 @@
+141|1065|E|0|own|tour|kin_word|1065.2;1065.3|Two daughters travelling with their parents in 1795 have entries (no birth years).
+142|1495|A|0|own|tour|kin_word|1495.1|The two sons travelling with him were aged about 20 and 18.
+143|834|N|0|||none||The subject described as his father's son; he was nineteen.
+144|3522|N|0|||none||The subject described as his father's son; adult.
+145|1377|N|0|||none||A later gift by another man's son.
+146|1606|N|0|||none||The subject described as his father's son; adult.
+147|699|N|0|||none||The subject described as a banker's son; adult.
+148|2514|N|0|||none||The subject, aged about nineteen, described as his father's son.
+149|86|A|0|own|tour|kin_word|2702|The son abroad at the same time was about twenty-four and has an entry.
+150|4195|N|0|||none||The son was at sea on the way to the Indies.
+151|1307|A|0|other|tour|kin_word|3919.2|Lady Pomfret's daughter Sophia was about nineteen and has an entry.
+152|1630|E|0|own|resident|born_in_italy|1631|Son and heir born at Turin in 1732 has an entry.
+153|659|N|0|||none||A later journey by his son; a tutor's brother.
+154|5269|E|0|self|resident|kin_word|5269|The subject was born and brought up in Venice; he has an entry with birth year.
+155|4592|E|0|other|resident|kin_word|2356;898|Tutor to the Pretender's younger son, who has an entry.
+156|3165|N|0|||none||The subject, aged about nineteen, described as his father's son.
+157|4839|N|0|||none||His wife described as someone's daughter.
+158|301|A|0|own|tour|kin_word||Two brothers sent to Rome to study architecture as adults.
+159|1379|N|0|||none||A local inn-keeper's daughter; an adult nephew.
+160|2162|N|0|||none||An adult son in London; an adult's stated age.

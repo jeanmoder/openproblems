@@ -1,0 +1,21 @@
+tick_species,(not stated),Argentina,Australia,Bangladesh,Brazil,Cambodia,China,Colombia,Costa Rica,Democratic Republic of the Congo,Egypt,El Salvador,India,Indonesia,Iran,Italy,Kenya,Malawi,Malaysia,Mexico,Pakistan,Paraguay,Philippines,Portugal,Spain,Taiwan,Thailand,Tunisia,Turkey,USA,Viet Nam,Zimbabwe,TOTAL
+Amblyomma sculptum,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,1
+Anocenter nitens,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1
+Haemaphysalis cornigera,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,0,2
+Haemaphysalis lagrangei,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,0,2
+Haemaphysalis longicornis,2,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,3
+Hyalomma dromedarii,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,1
+Hyalomma lusitanicum,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,2
+Hyalomma marginatum,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2
+Ixodes persulcatus,0,0,0,0,0,0,3,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,3
+Ixodes trianguliceps,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1
+Rhipicephalus bursa,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2
+Rhipicephalus decoloratus,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,3,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,3
+Rhipicephalus evertsi,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2
+Rhipicephalus linnaei,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,3,0,4
+Rhipicephalus microplus,0,0,0,0,0,0,36,0,0,0,0,2,0,0,0,0,0,0,2,0,2,0,0,0,0,2,2,0,0,0,2,0,48
+Rhipicephalus sanguineus s.l.,7,3,1,4,4,0,11,4,1,0,2,0,9,1,0,0,0,3,4,1,0,0,2,3,0,10,3,0,1,1,0,0,75
+Rhipicephalus sanguineus s.s.,0,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,3,0,0,5
+Rhipicephalus sp.,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,1,0,0,0,1,0,0,0,0,0,0,0,3
+"tick, species not stated",2,0,0,0,0,0,4,0,0,1,0,0,0,0,2,0,0,0,0,0,5,0,0,0,0,0,0,0,0,0,5,2,21
+TOTAL,12,5,1,4,4,1,55,4,1,1,2,2,9,1,2,6,6,3,6,1,8,1,2,4,1,12,5,1,1,4,14,2,181

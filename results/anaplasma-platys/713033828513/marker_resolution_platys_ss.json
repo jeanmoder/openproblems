@@ -1,0 +1,151 @@
+{
+ "16S": {
+  "window_bp": 710,
+  "n_records": 95,
+  "n_haplotypes": 28,
+  "segregating_sites": 39,
+  "segregating_sites_per_100bp": 5.49,
+  "nucleotide_diversity_pi": 0.00325,
+  "haplotypes_per_100_records": 29.5,
+  "dominant_haplotype_by_host_group": {
+   "(unknown)": {
+    "haplotype": "H001",
+    "n": 8
+   },
+   "dog": {
+    "haplotype": "H001",
+    "n": 46
+   },
+   "tick": {
+    "haplotype": "H001",
+    "n": 6
+   }
+  },
+  "dominant_haplotype_pairwise": {
+   "(unknown) vs dog": {
+    "haplotypes": "H001 vs H001",
+    "differences": 0,
+    "percent_identity": 100.0
+   },
+   "(unknown) vs tick": {
+    "haplotypes": "H001 vs H001",
+    "differences": 0,
+    "percent_identity": 100.0
+   },
+   "dog vs tick": {
+    "haplotypes": "H001 vs H001",
+    "differences": 0,
+    "percent_identity": 100.0
+   }
+  }
+ },
+ "groEL": {
+  "window_bp": 420,
+  "n_records": 111,
+  "n_haplotypes": 14,
+  "segregating_sites": 76,
+  "segregating_sites_per_100bp": 18.1,
+  "nucleotide_diversity_pi": 0.04271,
+  "haplotypes_per_100_records": 12.6,
+  "dominant_haplotype_by_host_group": {
+   "(unknown)": {
+    "haplotype": "H001",
+    "n": 6
+   },
+   "cattle": {
+    "haplotype": "H003",
+    "n": 7
+   },
+   "dog": {
+    "haplotype": "H001",
+    "n": 60
+   },
+   "other carnivore": {
+    "haplotype": "H001",
+    "n": 5
+   },
+   "tick": {
+    "haplotype": "H001",
+    "n": 7
+   }
+  },
+  "dominant_haplotype_pairwise": {
+   "(unknown) vs cattle": {
+    "haplotypes": "H001 vs H003",
+    "differences": 58,
+    "percent_identity": 86.19
+   },
+   "(unknown) vs dog": {
+    "haplotypes": "H001 vs H001",
+    "differences": 0,
+    "percent_identity": 100.0
+   },
+   "(unknown) vs other carnivore": {
+    "haplotypes": "H001 vs H001",
+    "differences": 0,
+    "percent_identity": 100.0
+   },
+   "(unknown) vs tick": {
+    "haplotypes": "H001 vs H001",
+    "differences": 0,
+    "percent_identity": 100.0
+   },
+   "cattle vs dog": {
+    "haplotypes": "H003 vs H001",
+    "differences": 58,
+    "percent_identity": 86.19
+   },
+   "cattle vs other carnivore": {
+    "haplotypes": "H003 vs H001",
+    "differences": 58,
+    "percent_identity": 86.19
+   },
+   "cattle vs tick": {
+    "haplotypes": "H003 vs H001",
+    "differences": 58,
+    "percent_identity": 86.19
+   },
+   "dog vs other carnivore": {
+    "haplotypes": "H001 vs H001",
+    "differences": 0,
+    "percent_identity": 100.0
+   },
+   "dog vs tick": {
+    "haplotypes": "H001 vs H001",
+    "differences": 0,
+    "percent_identity": 100.0
+   },
+   "other carnivore vs tick": {
+    "haplotypes": "H001 vs H001",
+    "differences": 0,
+    "percent_identity": 100.0
+   }
+  }
+ },
+ "gltA": {
+  "window_bp": 460,
+  "n_records": 94,
+  "n_haplotypes": 15,
+  "segregating_sites": 156,
+  "segregating_sites_per_100bp": 33.91,
+  "nucleotide_diversity_pi": 0.06336,
+  "haplotypes_per_100_records": 16.0,
+  "dominant_haplotype_by_host_group": {
+   "cattle": {
+    "haplotype": "H008",
+    "n": 5
+   },
+   "dog": {
+    "haplotype": "H001",
+    "n": 43
+   }
+  },
+  "dominant_haplotype_pairwise": {
+   "cattle vs dog": {
+    "haplotypes": "H008 vs H001",
+    "differences": 119,
+    "percent_identity": 74.13
+   }
+  }
+ }
+}

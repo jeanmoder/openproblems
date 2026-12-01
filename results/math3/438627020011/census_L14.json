@@ -1,0 +1,138 @@
+[
+ {
+  "length": 2,
+  "even_ternary_words_up_to_renaming": 1,
+  "not_dihedral_shuffle_squares": 0,
+  "fraction": 0.0,
+  "first_examples": [],
+  "abelian_squares_among_them": 0,
+  "abelian_square_examples": [],
+  "seconds": 0.0
+ },
+ {
+  "length": 4,
+  "even_ternary_words_up_to_renaming": 4,
+  "not_dihedral_shuffle_squares": 0,
+  "fraction": 0.0,
+  "first_examples": [],
+  "abelian_squares_among_them": 0,
+  "abelian_square_examples": [],
+  "seconds": 0.0
+ },
+ {
+  "length": 6,
+  "even_ternary_words_up_to_renaming": 31,
+  "not_dihedral_shuffle_squares": 0,
+  "fraction": 0.0,
+  "first_examples": [],
+  "abelian_squares_among_them": 0,
+  "abelian_square_examples": [],
+  "seconds": 0.0
+ },
+ {
+  "length": 8,
+  "even_ternary_words_up_to_renaming": 274,
+  "not_dihedral_shuffle_squares": 8,
+  "fraction": 0.0292,
+  "first_examples": [
+   "00011022",
+   "00110220",
+   "00111221",
+   "00122111",
+   "01100022",
+   "01102200",
+   "01112210",
+   "01221110"
+  ],
+  "abelian_squares_among_them": 0,
+  "abelian_square_examples": [],
+  "seconds": 0.0
+ },
+ {
+  "length": 10,
+  "even_ternary_words_up_to_renaming": 2461,
+  "not_dihedral_shuffle_squares": 170,
+  "fraction": 0.06908,
+  "first_examples": [
+   "0000011022",
+   "0000110220",
+   "0000111221",
+   "0000122111",
+   "0001011221",
+   "0001022111",
+   "0001101221",
+   "0001102200",
+   "0001102222",
+   "0001110122",
+   "0001110212",
+   "0001110221"
+  ],
+  "abelian_squares_among_them": 18,
+  "abelian_square_examples": [
+   "0011201210",
+   "0012101120",
+   "0012102110",
+   "0012202120",
+   "0012220102"
+  ],
+  "seconds": 0.1
+ },
+ {
+  "length": 12,
+  "even_ternary_words_up_to_renaming": 22144,
+  "not_dihedral_shuffle_squares": 2176,
+  "fraction": 0.09827,
+  "first_examples": [
+   "000000011022",
+   "000000110220",
+   "000000111221",
+   "000000122111",
+   "000001011221",
+   "000001022111",
+   "000001100022",
+   "000001101221",
+   "000001102200",
+   "000001102222",
+   "000001110122",
+   "000001110212"
+  ],
+  "abelian_squares_among_them": 182,
+  "abelian_square_examples": [
+   "000112012100",
+   "000121011200",
+   "000121021100",
+   "000122021200",
+   "000122200102"
+  ],
+  "seconds": 3.1
+ },
+ {
+  "length": 14,
+  "even_ternary_words_up_to_renaming": 199291,
+  "not_dihedral_shuffle_squares": 24472,
+  "fraction": 0.1228,
+  "first_examples": [
+   "00000000011022",
+   "00000000110220",
+   "00000000111221",
+   "00000000122111",
+   "00000001011221",
+   "00000001022111",
+   "00000001100022",
+   "00000001101221",
+   "00000001102200",
+   "00000001102222",
+   "00000001110122",
+   "00000001110212"
+  ],
+  "abelian_squares_among_them": 1864,
+  "abelian_square_examples": [
+   "00001120001210",
+   "00001120121000",
+   "00001210001120",
+   "00001210002110",
+   "00001210112000"
+  ],
+  "seconds": 50.2
+ }
+]

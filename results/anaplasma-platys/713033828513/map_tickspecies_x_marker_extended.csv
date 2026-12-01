@@ -1,0 +1,26 @@
+tick_species,16S rRNA,groEL,gltA,23S rRNA,msp2/p44,rpoB,genome/multi-locus,unclassified,TOTAL
+Amblyomma cajennense,2,0,0,0,0,0,0,0,2
+Amblyomma oblongoguttatum,2,0,0,0,0,0,0,0,2
+Amblyomma sculptum,1,0,0,0,0,0,0,0,1
+Amblyomma sp.,1,0,0,0,0,0,0,0,1
+Anocenter nitens,0,1,0,0,0,0,0,0,1
+Haemaphysalis cornigera,2,0,0,0,0,0,0,0,2
+Haemaphysalis douglasi,0,0,1,0,0,0,0,0,1
+Haemaphysalis lagrangei,2,0,0,0,0,0,0,0,2
+Haemaphysalis longicornis,3,0,0,0,0,0,0,0,3
+Haemaphysalis megaspinosa,0,0,6,0,0,0,0,0,6
+Hyalomma dromedarii,1,0,0,0,0,0,0,0,1
+Hyalomma lusitanicum,1,1,0,0,0,0,0,0,2
+Hyalomma marginatum,0,2,0,0,0,0,0,0,2
+Ixodes persulcatus,3,0,1,0,0,0,0,0,4
+Ixodes trianguliceps,1,0,0,0,0,0,0,0,1
+Rhipicephalus bursa,0,2,0,0,0,0,0,0,2
+Rhipicephalus decoloratus,3,0,0,0,0,0,0,0,3
+Rhipicephalus evertsi,2,0,0,0,0,0,0,0,2
+Rhipicephalus linnaei,4,0,0,0,0,0,0,0,4
+Rhipicephalus microplus,32,19,14,1,0,0,0,0,66
+Rhipicephalus sanguineus s.l.,57,16,2,1,0,0,0,3,79
+Rhipicephalus sanguineus s.s.,2,3,0,0,0,0,0,0,5
+Rhipicephalus sp.,3,0,0,0,0,0,0,0,3
+"tick, species not stated",15,4,2,0,0,0,0,2,23
+TOTAL,137,48,26,2,0,0,0,5,218

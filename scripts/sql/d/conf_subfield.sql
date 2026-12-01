@@ -1,0 +1,2 @@
+select x.*, rs.name, rs.homepage from (select ts.subfield k, c.source id, count(*) n, sum(cites) cites, row_number() over (partition by ts.subfield order by count(*) desc) r
+  from (select * from academia.slim where source_type = 'conference' or type in ('conference-paper','conference-abstract')) c join academia.tsub ts on ts.topic = c.topic where source is not null and year >= 2023 group by 1,2) x join academia.ref_sources rs on rs.id = x.id where r <= 25

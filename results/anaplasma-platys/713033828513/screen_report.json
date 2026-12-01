@@ -1,0 +1,204 @@
+{
+ "panels": {
+  "16S": [
+   {
+    "accession": "LC269822",
+    "length": 1487
+   },
+   {
+    "accession": "KX447502",
+    "length": 1254
+   },
+   {
+    "accession": "OK560282",
+    "length": 1418
+   },
+   {
+    "accession": "KU586001",
+    "length": 1427
+   },
+   {
+    "accession": "MN401150",
+    "length": 1249
+   },
+   {
+    "accession": "MN401149",
+    "length": 1249
+   },
+   {
+    "accession": "KU585989",
+    "length": 1393
+   },
+   {
+    "accession": "OK560281",
+    "length": 1391
+   }
+  ],
+  "groEL": [
+   {
+    "accession": "AY077621",
+    "length": 1670
+   },
+   {
+    "accession": "EU516386",
+    "length": 1654
+   },
+   {
+    "accession": "KU585938",
+    "length": 1047
+   },
+   {
+    "accession": "KP027338",
+    "length": 455
+   },
+   {
+    "accession": "MN202020",
+    "length": 726
+   },
+   {
+    "accession": "KP027345",
+    "length": 455
+   },
+   {
+    "accession": "OQ435380",
+    "length": 430
+   },
+   {
+    "accession": "KU585939",
+    "length": 999
+   }
+  ],
+  "gltA": [
+   {
+    "accession": "AB058782",
+    "length": 1716
+   },
+   {
+    "accession": "PV539462",
+    "length": 1176
+   },
+   {
+    "accession": "MH716425",
+    "length": 587
+   },
+   {
+    "accession": "LC645232",
+    "length": 630
+   },
+   {
+    "accession": "LC664060",
+    "length": 609
+   },
+   {
+    "accession": "LC645235",
+    "length": 748
+   },
+   {
+    "accession": "KU586318",
+    "length": 822
+   },
+   {
+    "accession": "KU586316",
+    "length": 828
+   }
+  ]
+ },
+ "markers": {
+  "16S": {
+   "n_candidates": 1547,
+   "seconds": 65.6,
+   "n_ge_0995": 114,
+   "n_ge_099": 181,
+   "n_ge_098": 509,
+   "top_organisms_ge_099": {
+    "uncultured Anaplasma sp.": 73,
+    "Anaplasma sp.": 42,
+    "Candidatus Anaplasma camelii": 33,
+    "Candidatus Anaplasma boleense": 12,
+    "Candidatus Anaplasma cinensis": 10,
+    "Anaplasma phagocytophilum": 4,
+    "Anaplasma sp. AspGDr3": 1,
+    "Anaplasma sp. AspGDr4": 1,
+    "Anaplasma sp. AspGDr2": 1,
+    "Anaplasma sp. 'Omatjenne'": 1,
+    "Anaplasma sp. AspGDr1": 1,
+    "Anaplasma sp. AnDa465": 1,
+    "Candidatus Anaplasma capybara": 1
+   },
+   "median_identity_by_organism": {
+    "uncultured Anaplasma sp.": 0.9751,
+    "Anaplasma capra": 0.9648,
+    "Anaplasma phagocytophilum": 0.9848,
+    "Anaplasma bovis": 0.9663,
+    "Anaplasma marginale": 0.9749,
+    "Anaplasma sp.": 0.9788,
+    "Anaplasma ovis": 0.9696,
+    "Candidatus Anaplasma camelii": 0.999,
+    "Anaplasma centrale": 0.9698,
+    "Candidatus Anaplasma boleense": 0.9901,
+    "Candidatus Anaplasma cinensis": 0.9978,
+    "Candidatus Anaplasma capybara": 0.984,
+    "Anaplasma sp. (ex Haemaphysalis longicornis)": 0.9633,
+    "Candidatus Anaplasma testudinis": 0.9638,
+    "Anaplasma odocoilei": 0.9804
+   }
+  },
+  "groEL": {
+   "n_candidates": 3299,
+   "seconds": 66.6,
+   "n_ge_0995": 17,
+   "n_ge_099": 26,
+   "n_ge_098": 35,
+   "top_organisms_ge_099": {
+    "Candidatus Anaplasma cinensis": 14,
+    "uncultured Anaplasma sp.": 10,
+    "Anaplasma sp.": 2
+   },
+   "median_identity_by_organism": {
+    "Anaplasma phagocytophilum": 0.7906,
+    "uncultured Anaplasma sp.": 0.8067,
+    "Anaplasma marginale": 0.7888,
+    "Anaplasma bovis": 0.7818,
+    "Anaplasma capra": 0.7683,
+    "Anaplasma ovis": 0.7742,
+    "Anaplasma centrale": 0.7797,
+    "Anaplasma sp.": 0.818,
+    "Candidatus Anaplasma camelii": 0.8898,
+    "Candidatus Anaplasma turritanum": 0.9328,
+    "Candidatus Anaplasma cinensis": 0.9909,
+    "Candidatus Anaplasma boleense": 0.8082,
+    "Candidatus Anaplasma sp. T78678-1": 0.798,
+    "Anaplasma sp. (ex Haemaphysalis longicornis)": 0.7797,
+    "Candidatus Anaplasma mongolica": 0.7506
+   }
+  },
+  "gltA": {
+   "n_candidates": 1188,
+   "seconds": 21.1,
+   "n_ge_0995": 7,
+   "n_ge_099": 18,
+   "n_ge_098": 24,
+   "top_organisms_ge_099": {
+    "Candidatus Anaplasma cinensis": 17,
+    "Anaplasma sp.": 1
+   },
+   "median_identity_by_organism": {
+    "Anaplasma capra": 0.636,
+    "Anaplasma ovis": 0.5911,
+    "Anaplasma marginale": 0.6039,
+    "uncultured Anaplasma sp.": 0.6342,
+    "Anaplasma bovis": 0.6543,
+    "Candidatus Anaplasma turritanum": 0.8581,
+    "Anaplasma phagocytophilum": 0.6276,
+    "Anaplasma sp.": 0.7464,
+    "Candidatus Anaplasma cinensis": 0.9937,
+    "Candidatus Anaplasma boleense": 0.626,
+    "Anaplasma centrale": 0.6205,
+    "Anaplasma sp. (ex Haemaphysalis longicornis)": 0.6328,
+    "Candidatus Anaplasma camelii": 0.786,
+    "Candidatus Anaplasma shandongensis": 0.6255,
+    "Anaplasma sp. ZAM dog-181": 0.6965
+   }
+  }
+ }
+}

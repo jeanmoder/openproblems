@@ -1,0 +1,1 @@
+select slug, count(*) n_prob, count_if(stage = 'left open') n_open, count_if(desk) n_desk, count_if(usd > 0) n_funded, sum(usd) usd_p, count(distinct wid) papers, count_if(rep and first) n_rep from academia.v2_kw_prob group by 1

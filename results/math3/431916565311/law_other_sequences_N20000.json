@@ -1,0 +1,106 @@
+{
+ "N": 20000,
+ "results": {
+  "T11": {
+   "params": [
+    10,
+    4,
+    -56,
+    -8,
+    22
+   ],
+   "pairs_tested": 47864,
+   "failures": 0,
+   "failing_primes": [],
+   "primes_with_T(p)=T(1)_mod_p^2": [
+    2,
+    59,
+    5581
+   ]
+  },
+  "T14A": {
+   "params": [
+    3,
+    1,
+    47,
+    4,
+    14
+   ],
+   "pairs_tested": 47864,
+   "failures": 0,
+   "failing_primes": [],
+   "primes_with_T(p)=T(1)_mod_p^2": [
+    2,
+    17,
+    263
+   ]
+  },
+  "T14B": {
+   "params": [
+    11,
+    5,
+    -121,
+    -20,
+    98
+   ],
+   "pairs_tested": 47864,
+   "failures": 0,
+   "failing_primes": [],
+   "primes_with_T(p)=T(1)_mod_p^2": [
+    2,
+    7,
+    17,
+    263
+   ]
+  },
+  "T15A": {
+   "params": [
+    7,
+    3,
+    -29,
+    -4,
+    30
+   ],
+   "pairs_tested": 47864,
+   "failures": 0,
+   "failing_primes": [],
+   "primes_with_T(p)=T(1)_mod_p^2": [
+    2
+   ]
+  },
+  "T15B": {
+   "params": [
+    -17,
+    -9,
+    -389,
+    -76,
+    -750
+   ],
+   "pairs_tested": 47864,
+   "failures": 0,
+   "failing_primes": [],
+   "primes_with_T(p)=T(1)_mod_p^2": [
+    2,
+    5
+   ]
+  },
+  "T24": {
+   "params": [
+    4,
+    2,
+    16,
+    4,
+    -64
+   ],
+   "pairs_tested": 47864,
+   "failures": 0,
+   "failing_primes": [],
+   "primes_with_T(p)=T(1)_mod_p^2": [
+    2,
+    89,
+    179,
+    643
+   ]
+  }
+ }
+}

@@ -1,0 +1,20 @@
+1|116|E|0|own|tour|child_word|116.1;116.4;116.5|Two daughters, a baby granddaughter and a second granddaughter born at Florence in 1790 all have entries (116.4 has no birth year).
+2|445|U|1|own|resident|child_word||Envoy's wife was expecting a child in October 1704; where it was born is not stated; no entry for the child.
+3|927|N|0|||none||The hit is the surname Child in the heading.
+4|1206|N|0|||none||The boy is a local Genoese youth, not a traveller.
+5|1164|E|0|own|resident|child_word|2021.1;2021.2;2021.3|Three sons born in Florence 1776-79 have entries; they are the children sent to England in 1781.
+6|4907|N|0|||none||The girl is a local Sienese woman the subject wished to marry.
+7|5237|E|0|other|tour|child_word|4692.1;4692.2;4692.3;4692.4;4692.5;4692.6;4692.7;5236|Children of Rev. Edward Taylor at Naples in 1791 have entries; the subject's own son has an entry; a stillbirth at Venice in 1758 is not counted.
+8|795|E|0|other|resident|child_word|2021.1;2021.2;2021.3|Escorted Earl Cowper's children to England in 1781; they have entries.
+9|2987|E|0|own|resident|child_word|2987.1|Infant daughter buried at Leghorn in 1736 has an entry (its recorded birth year, c.1701, looks like the father's).
+10|1276|N|0|||none||Niece appears in a London portrait; other hits are unrelated people and picture subjects.
+11|5286|E|0|own|resident|child_word|5286.1;5286.2;5286.3;5286.4|Four children of the late Mr Young have entries; adults by 1794.
+12|2630|E|0|own|resident|child_word|881.3|Infant daughter of William Chambers left in the subject's care 1755-59 has an entry.
+13|1766|A|0|own|tour|kin_word|1772;1773|Painter aged 22 travelling with mother and adult brother, both with entries; boy and girl are picture subjects.
+14|1652|Y|1|own|resident|born_in_italy||Daughter born in Rome in November 1792 to the resident painter; no entry. (Later children born after 1800 not counted; the 17-year-old bride is a local.)
+15|1503|U|4|own|tour|child_word||A widower 'with four children'; the window does not say whether they were with him in Italy.
+16|1914|E|0|other|tour|child_word|4655.2;4655.3;4655.4;4656|Henry Swinburne's children left at Naples have entries.
+17|4760|N|0|||none||Former pupil has an entry and travelled as an adult; other hits are picture subjects and Italian families.
+18|3492|E|0|own|tour|child_word|3492.2;3492.3|Infant daughter and a son born at Leghorn in 1782 have entries (3492.2 has no birth year).
+19|5266|E|0|own|resident|child_word|5264;5266.2;5266.3;5267;5269|All five children born in Venice have entries.
+20|2341|E|0|own|resident|child_word|2341.2;2341.3;2341.4;2341.5;2341.6;5043.2;5043.3|All five children born in Rome have entries; Lady Webster's son also has one.

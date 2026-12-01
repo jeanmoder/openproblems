@@ -1,0 +1,1128 @@
+{
+ "n8_overfull_classes": 280,
+ "lists_coincide": true,
+ "n7_construction_classes": 0,
+ "examples": [
+  {
+   "code": 18631,
+   "pattern_along_transitive_order": "AzABABzB"
+  },
+  {
+   "code": 18637,
+   "pattern_along_transitive_order": "AzABACAC"
+  },
+  {
+   "code": 18662,
+   "pattern_along_transitive_order": "AzBzACzC"
+  },
+  {
+   "code": 18668,
+   "pattern_along_transitive_order": "AzBzABAC"
+  },
+  {
+   "code": 18883,
+   "pattern_along_transitive_order": "AzBCACzC"
+  },
+  {
+   "code": 18889,
+   "pattern_along_transitive_order": "AzBABCAC"
+  },
+  {
+   "code": 18914,
+   "pattern_along_transitive_order": "AzBzBCzC"
+  },
+  {
+   "code": 18920,
+   "pattern_along_transitive_order": "AzBzBABC"
+  },
+  {
+   "code": 20711,
+   "pattern_along_transitive_order": "ABABCBzB"
+  },
+  {
+   "code": 20717,
+   "pattern_along_transitive_order": "ABACACBC"
+  },
+  {
+   "code": 20963,
+   "pattern_along_transitive_order": "ABCBABzB"
+  },
+  {
+   "code": 20969,
+   "pattern_along_transitive_order": "ABACBCAC"
+  },
+  {
+   "code": 35139,
+   "pattern_along_transitive_order": "AzBABzBC"
+  },
+  {
+   "code": 35147,
+   "pattern_along_transitive_order": "AzBACzAC"
+  },
+  {
+   "code": 35148,
+   "pattern_along_transitive_order": "AzBCzBzC"
+  },
+  {
+   "code": 35160,
+   "pattern_along_transitive_order": "AzBCABAC"
+  },
+  {
+   "code": 35176,
+   "pattern_along_transitive_order": "AzBzCBAC"
+  },
+  {
+   "code": 35188,
+   "pattern_along_transitive_order": "AzBzCAzC"
+  },
+  {
+   "code": 35275,
+   "pattern_along_transitive_order": "AzBACAzC"
+  },
+  {
+   "code": 35289,
+   "pattern_along_transitive_order": "AzBABACA"
+  },
+  {
+   "code": 35306,
+   "pattern_along_transitive_order": "AzBzBAzC"
+  },
+  {
+   "code": 35320,
+   "pattern_along_transitive_order": "AzBzBABA"
+  },
+  {
+   "code": 35402,
+   "pattern_along_transitive_order": "AzBACzBC"
+  },
+  {
+   "code": 35406,
+   "pattern_along_transitive_order": "AzABACAB"
+  },
+  {
+   "code": 35411,
+   "pattern_along_transitive_order": "AzABzBAB"
+  },
+  {
+   "code": 35417,
+   "pattern_along_transitive_order": "AzBABzAC"
+  },
+  {
+   "code": 35428,
+   "pattern_along_transitive_order": "AzBzCABC"
+  },
+  {
+   "code": 35434,
+   "pattern_along_transitive_order": "AzBzCzAC"
+  },
+  {
+   "code": 35530,
+   "pattern_along_transitive_order": "AzBACBzC"
+  },
+  {
+   "code": 35532,
+   "pattern_along_transitive_order": "AzBACABC"
+  },
+  {
+   "code": 35537,
+   "pattern_along_transitive_order": "AzBCzCAC"
+  },
+  {
+   "code": 35545,
+   "pattern_along_transitive_order": "AzBAzBAC"
+  },
+  {
+   "code": 35558,
+   "pattern_along_transitive_order": "AzBzABzC"
+  },
+  {
+   "code": 35560,
+   "pattern_along_transitive_order": "AzBzCzBC"
+  },
+  {
+   "code": 36171,
+   "pattern_along_transitive_order": "AzBACzCA"
+  },
+  {
+   "code": 36179,
+   "pattern_along_transitive_order": "AzABzBAC"
+  },
+  {
+   "code": 36184,
+   "pattern_along_transitive_order": "AzBACBAC"
+  },
+  {
+   "code": 36188,
+   "pattern_along_transitive_order": "AzABzCzB"
+  },
+  {
+   "code": 36196,
+   "pattern_along_transitive_order": "AzBzCBzC"
+  },
+  {
+   "code": 36216,
+   "pattern_along_transitive_order": "AzBzCzBA"
+  },
+  {
+   "code": 36426,
+   "pattern_along_transitive_order": "AzBACzCB"
+  },
+  {
+   "code": 36440,
+   "pattern_along_transitive_order": "AzBABACB"
+  },
+  {
+   "code": 36454,
+   "pattern_along_transitive_order": "AzBzABAB"
+  },
+  {
+   "code": 36468,
+   "pattern_along_transitive_order": "AzBzCzAB"
+  },
+  {
+   "code": 37093,
+   "pattern_along_transitive_order": "ABAzACAC"
+  },
+  {
+   "code": 37605,
+   "pattern_along_transitive_order": "ABCACzBC"
+  },
+  {
+   "code": 37607,
+   "pattern_along_transitive_order": "ABCACBzC"
+  },
+  {
+   "code": 37608,
+   "pattern_along_transitive_order": "ABCACzAC"
+  },
+  {
+   "code": 37610,
+   "pattern_along_transitive_order": "ABCACAzC"
+  },
+  {
+   "code": 37621,
+   "pattern_along_transitive_order": "ABCACzCB"
+  },
+  {
+   "code": 37624,
+   "pattern_along_transitive_order": "ABCACzCA"
+  },
+  {
+   "code": 37732,
+   "pattern_along_transitive_order": "ABABzAzB"
+  },
+  {
+   "code": 37738,
+   "pattern_along_transitive_order": "ABCBACAC"
+  },
+  {
+   "code": 37864,
+   "pattern_along_transitive_order": "ABACABCB"
+  },
+  {
+   "code": 37995,
+   "pattern_along_transitive_order": "ABABzBCB"
+  },
+  {
+   "code": 38121,
+   "pattern_along_transitive_order": "ABCBzBAB"
+  },
+  {
+   "code": 38133,
+   "pattern_along_transitive_order": "ABzBACBC"
+  },
+  {
+   "code": 38500,
+   "pattern_along_transitive_order": "ABCACBAB"
+  },
+  {
+   "code": 38503,
+   "pattern_along_transitive_order": "ABABCACB"
+  },
+  {
+   "code": 38505,
+   "pattern_along_transitive_order": "ABAzBCAC"
+  },
+  {
+   "code": 38507,
+   "pattern_along_transitive_order": "ABzABCAC"
+  },
+  {
+   "code": 38516,
+   "pattern_along_transitive_order": "ABCABCAC"
+  },
+  {
+   "code": 38520,
+   "pattern_along_transitive_order": "ABABCACA"
+  },
+  {
+   "code": 38772,
+   "pattern_along_transitive_order": "ABCBzCzB"
+  },
+  {
+   "code": 43206,
+   "pattern_along_transitive_order": "AzBABCzB"
+  },
+  {
+   "code": 43212,
+   "pattern_along_transitive_order": "AzBCzCzB"
+  },
+  {
+   "code": 43250,
+   "pattern_along_transitive_order": "AzBzCzCA"
+  },
+  {
+   "code": 43256,
+   "pattern_along_transitive_order": "AzBzCABA"
+  },
+  {
+   "code": 43726,
+   "pattern_along_transitive_order": "AzABACzB"
+  },
+  {
+   "code": 43734,
+   "pattern_along_transitive_order": "AzABzBzC"
+  },
+  {
+   "code": 43752,
+   "pattern_along_transitive_order": "AzBzCzCB"
+  },
+  {
+   "code": 43760,
+   "pattern_along_transitive_order": "AzBzCBAB"
+  },
+  {
+   "code": 45538,
+   "pattern_along_transitive_order": "ABACACzA"
+  },
+  {
+   "code": 45552,
+   "pattern_along_transitive_order": "ABABzBzA"
+  },
+  {
+   "code": 46058,
+   "pattern_along_transitive_order": "ABACBCzB"
+  },
+  {
+   "code": 46072,
+   "pattern_along_transitive_order": "ABCBzBzC"
+  },
+  {
+   "code": 68945,
+   "pattern_along_transitive_order": "AzBCzCAB"
+  },
+  {
+   "code": 68952,
+   "pattern_along_transitive_order": "AzBCABAB"
+  },
+  {
+   "code": 68965,
+   "pattern_along_transitive_order": "AzBABAzB"
+  },
+  {
+   "code": 68972,
+   "pattern_along_transitive_order": "AzBAzCzB"
+  },
+  {
+   "code": 69995,
+   "pattern_along_transitive_order": "ABzBCzBC"
+  },
+  {
+   "code": 69996,
+   "pattern_along_transitive_order": "ABzCzAzB"
+  },
+  {
+   "code": 70003,
+   "pattern_along_transitive_order": "ABACAzAC"
+  },
+  {
+   "code": 70123,
+   "pattern_along_transitive_order": "ABzBCBzC"
+  },
+  {
+   "code": 70224,
+   "pattern_along_transitive_order": "ABACAzCB"
+  },
+  {
+   "code": 70226,
+   "pattern_along_transitive_order": "ABACzACB"
+  },
+  {
+   "code": 70233,
+   "pattern_along_transitive_order": "ABAzBzBC"
+  },
+  {
+   "code": 70235,
+   "pattern_along_transitive_order": "ABzABzBC"
+  },
+  {
+   "code": 70245,
+   "pattern_along_transitive_order": "ABCABzBC"
+  },
+  {
+   "code": 70247,
+   "pattern_along_transitive_order": "ABACBzBC"
+  },
+  {
+   "code": 70252,
+   "pattern_along_transitive_order": "ABACBACB"
+  },
+  {
+   "code": 70257,
+   "pattern_along_transitive_order": "ABACACBA"
+  },
+  {
+   "code": 70258,
+   "pattern_along_transitive_order": "ABAzCACB"
+  },
+  {
+   "code": 70264,
+   "pattern_along_transitive_order": "ABABzBCA"
+  },
+  {
+   "code": 70501,
+   "pattern_along_transitive_order": "ABzAzCzB"
+  },
+  {
+   "code": 70506,
+   "pattern_along_transitive_order": "ABACBzCB"
+  },
+  {
+   "code": 70747,
+   "pattern_along_transitive_order": "ABzBABCB"
+  },
+  {
+   "code": 70758,
+   "pattern_along_transitive_order": "ABAzACAB"
+  },
+  {
+   "code": 70762,
+   "pattern_along_transitive_order": "ABACBzAB"
+  },
+  {
+   "code": 70873,
+   "pattern_along_transitive_order": "ABzBCBAB"
+  },
+  {
+   "code": 70884,
+   "pattern_along_transitive_order": "ABCBzBAC"
+  },
+  {
+   "code": 70890,
+   "pattern_along_transitive_order": "ABACBAzB"
+  },
+  {
+   "code": 71275,
+   "pattern_along_transitive_order": "ABzBCzAC"
+  },
+  {
+   "code": 71403,
+   "pattern_along_transitive_order": "ABzBCAzC"
+  },
+  {
+   "code": 71405,
+   "pattern_along_transitive_order": "ABzBCBAC"
+  },
+  {
+   "code": 72043,
+   "pattern_along_transitive_order": "ABzBCzCB"
+  },
+  {
+   "code": 72170,
+   "pattern_along_transitive_order": "ABCzCBzB"
+  },
+  {
+   "code": 72179,
+   "pattern_along_transitive_order": "ABAzABzB"
+  },
+  {
+   "code": 72433,
+   "pattern_along_transitive_order": "ABACBzBA"
+  },
+  {
+   "code": 72434,
+   "pattern_along_transitive_order": "ABAzCBzB"
+  },
+  {
+   "code": 72440,
+   "pattern_along_transitive_order": "ABzBCzCA"
+  },
+  {
+   "code": 77003,
+   "pattern_along_transitive_order": "AzBAzCAC"
+  },
+  {
+   "code": 77012,
+   "pattern_along_transitive_order": "AzBCABzC"
+  },
+  {
+   "code": 77027,
+   "pattern_along_transitive_order": "AzBABzBA"
+  },
+  {
+   "code": 77032,
+   "pattern_along_transitive_order": "AzBCzBAC"
+  },
+  {
+   "code": 77036,
+   "pattern_along_transitive_order": "AzBAzBzC"
+  },
+  {
+   "code": 77048,
+   "pattern_along_transitive_order": "AzBACABA"
+  },
+  {
+   "code": 78060,
+   "pattern_along_transitive_order": "ABzCzBzA"
+  },
+  {
+   "code": 78549,
+   "pattern_along_transitive_order": "ABAzBCzB"
+  },
+  {
+   "code": 78551,
+   "pattern_along_transitive_order": "ABzABCzB"
+  },
+  {
+   "code": 78572,
+   "pattern_along_transitive_order": "ABCABCzB"
+  },
+  {
+   "code": 78580,
+   "pattern_along_transitive_order": "ABABCAzB"
+  },
+  {
+   "code": 78691,
+   "pattern_along_transitive_order": "ABzAzBzC"
+  },
+  {
+   "code": 78696,
+   "pattern_along_transitive_order": "ABCzBCzB"
+  },
+  {
+   "code": 78712,
+   "pattern_along_transitive_order": "ABAzACzB"
+  },
+  {
+   "code": 79192,
+   "pattern_along_transitive_order": "ABzBABzA"
+  },
+  {
+   "code": 79201,
+   "pattern_along_transitive_order": "ABACABzA"
+  },
+  {
+   "code": 79209,
+   "pattern_along_transitive_order": "ABCzACzB"
+  },
+  {
+   "code": 79331,
+   "pattern_along_transitive_order": "ABCBACzB"
+  },
+  {
+   "code": 79337,
+   "pattern_along_transitive_order": "ABCAzCzB"
+  },
+  {
+   "code": 79469,
+   "pattern_along_transitive_order": "ABzBACzA"
+  },
+  {
+   "code": 80500,
+   "pattern_along_transitive_order": "ABCzCAzB"
+  },
+  {
+   "code": 85062,
+   "pattern_along_transitive_order": "AzBACBAB"
+  },
+  {
+   "code": 85067,
+   "pattern_along_transitive_order": "AzBABzAB"
+  },
+  {
+   "code": 85074,
+   "pattern_along_transitive_order": "AzBCzBAB"
+  },
+  {
+   "code": 85078,
+   "pattern_along_transitive_order": "AzBACzBA"
+  },
+  {
+   "code": 85091,
+   "pattern_along_transitive_order": "AzBABzCA"
+  },
+  {
+   "code": 85098,
+   "pattern_along_transitive_order": "AzBAzCAB"
+  },
+  {
+   "code": 85191,
+   "pattern_along_transitive_order": "AzABzCAC"
+  },
+  {
+   "code": 85194,
+   "pattern_along_transitive_order": "AzBABzCB"
+  },
+  {
+   "code": 85203,
+   "pattern_along_transitive_order": "AzBAzBAB"
+  },
+  {
+   "code": 85206,
+   "pattern_along_transitive_order": "AzBACzAB"
+  },
+  {
+   "code": 85218,
+   "pattern_along_transitive_order": "AzBABCAB"
+  },
+  {
+   "code": 85226,
+   "pattern_along_transitive_order": "AzABzCAB"
+  },
+  {
+   "code": 86490,
+   "pattern_along_transitive_order": "ABzBAzAC"
+  },
+  {
+   "code": 86499,
+   "pattern_along_transitive_order": "ABzACzCB"
+  },
+  {
+   "code": 86512,
+   "pattern_along_transitive_order": "ABzBCABA"
+  },
+  {
+   "code": 86513,
+   "pattern_along_transitive_order": "ABzACBAB"
+  },
+  {
+   "code": 86608,
+   "pattern_along_transitive_order": "ABzABzAB"
+  },
+  {
+   "code": 86611,
+   "pattern_along_transitive_order": "ABzABzCB"
+  },
+  {
+   "code": 86612,
+   "pattern_along_transitive_order": "ABzABzBA"
+  },
+  {
+   "code": 86616,
+   "pattern_along_transitive_order": "ABzABAzB"
+  },
+  {
+   "code": 86634,
+   "pattern_along_transitive_order": "ABCzABzB"
+  },
+  {
+   "code": 86640,
+   "pattern_along_transitive_order": "ABzCBACA"
+  },
+  {
+   "code": 86641,
+   "pattern_along_transitive_order": "ABzCABCB"
+  },
+  {
+   "code": 86737,
+   "pattern_along_transitive_order": "ABzCBzAB"
+  },
+  {
+   "code": 86738,
+   "pattern_along_transitive_order": "ABzCBzCB"
+  },
+  {
+   "code": 86741,
+   "pattern_along_transitive_order": "ABzCBzBA"
+  },
+  {
+   "code": 86742,
+   "pattern_along_transitive_order": "ABzCBzBC"
+  },
+  {
+   "code": 86745,
+   "pattern_along_transitive_order": "ABzCBAzB"
+  },
+  {
+   "code": 86746,
+   "pattern_along_transitive_order": "ABzCBCzB"
+  },
+  {
+   "code": 86865,
+   "pattern_along_transitive_order": "ABzACABC"
+  },
+  {
+   "code": 86882,
+   "pattern_along_transitive_order": "ABzBABCA"
+  },
+  {
+   "code": 86883,
+   "pattern_along_transitive_order": "ABzABACB"
+  },
+  {
+   "code": 86885,
+   "pattern_along_transitive_order": "ABzACBzC"
+  },
+  {
+   "code": 87124,
+   "pattern_along_transitive_order": "ABzBzABA"
+  },
+  {
+   "code": 87127,
+   "pattern_along_transitive_order": "ABzBzABC"
+  },
+  {
+   "code": 87129,
+   "pattern_along_transitive_order": "ABzBAzAB"
+  },
+  {
+   "code": 87130,
+   "pattern_along_transitive_order": "ABzBCzAB"
+  },
+  {
+   "code": 87138,
+   "pattern_along_transitive_order": "ABzCACBA"
+  },
+  {
+   "code": 87139,
+   "pattern_along_transitive_order": "ABzCBCAB"
+  },
+  {
+   "code": 87145,
+   "pattern_along_transitive_order": "ABAzBzAB"
+  },
+  {
+   "code": 87146,
+   "pattern_along_transitive_order": "ABCzBzAB"
+  },
+  {
+   "code": 87253,
+   "pattern_along_transitive_order": "ABzBzCBA"
+  },
+  {
+   "code": 87254,
+   "pattern_along_transitive_order": "ABzBzCBC"
+  },
+  {
+   "code": 87256,
+   "pattern_along_transitive_order": "ABzBAzCB"
+  },
+  {
+   "code": 87272,
+   "pattern_along_transitive_order": "ABAzBzCB"
+  },
+  {
+   "code": 87275,
+   "pattern_along_transitive_order": "ABCzBzCB"
+  },
+  {
+   "code": 87385,
+   "pattern_along_transitive_order": "ABzBAzBA"
+  },
+  {
+   "code": 87386,
+   "pattern_along_transitive_order": "ABzBCzBA"
+  },
+  {
+   "code": 87401,
+   "pattern_along_transitive_order": "ABAzBzBA"
+  },
+  {
+   "code": 87402,
+   "pattern_along_transitive_order": "ABCzBzBA"
+  },
+  {
+   "code": 87512,
+   "pattern_along_transitive_order": "ABzBAzBC"
+  },
+  {
+   "code": 87525,
+   "pattern_along_transitive_order": "ABzCABzA"
+  },
+  {
+   "code": 87531,
+   "pattern_along_transitive_order": "ABCzBzBC"
+  },
+  {
+   "code": 87657,
+   "pattern_along_transitive_order": "ABAzBAzB"
+  },
+  {
+   "code": 87658,
+   "pattern_along_transitive_order": "ABCzBAzB"
+  },
+  {
+   "code": 87779,
+   "pattern_along_transitive_order": "ABzCAzAB"
+  },
+  {
+   "code": 88426,
+   "pattern_along_transitive_order": "ABzAzBAC"
+  },
+  {
+   "code": 88432,
+   "pattern_along_transitive_order": "ABzCzBCA"
+  },
+  {
+   "code": 88433,
+   "pattern_along_transitive_order": "ABzCzACB"
+  },
+  {
+   "code": 88817,
+   "pattern_along_transitive_order": "ABzAzCAB"
+  },
+  {
+   "code": 94438,
+   "pattern_along_transitive_order": "ABzBzCzA"
+  },
+  {
+   "code": 94452,
+   "pattern_along_transitive_order": "ABACzBzA"
+  },
+  {
+   "code": 94691,
+   "pattern_along_transitive_order": "ABzBzAzC"
+  },
+  {
+   "code": 94705,
+   "pattern_along_transitive_order": "ABACzAzB"
+  },
+  {
+   "code": 102746,
+   "pattern_along_transitive_order": "ABCzCACB"
+  },
+  {
+   "code": 102753,
+   "pattern_along_transitive_order": "ABACAzAB"
+  },
+  {
+   "code": 102761,
+   "pattern_along_transitive_order": "ABCzBCAC"
+  },
+  {
+   "code": 102889,
+   "pattern_along_transitive_order": "ABCBzCAC"
+  },
+  {
+   "code": 102993,
+   "pattern_along_transitive_order": "ABzAzBAB"
+  },
+  {
+   "code": 103016,
+   "pattern_along_transitive_order": "ABCzACAC"
+  },
+  {
+   "code": 103020,
+   "pattern_along_transitive_order": "ABACBCAB"
+  },
+  {
+   "code": 103123,
+   "pattern_along_transitive_order": "ABzCzBCB"
+  },
+  {
+   "code": 103144,
+   "pattern_along_transitive_order": "ABCAzCAC"
+  },
+  {
+   "code": 103514,
+   "pattern_along_transitive_order": "ABCABACB"
+  },
+  {
+   "code": 103642,
+   "pattern_along_transitive_order": "ABCACABC"
+  },
+  {
+   "code": 103777,
+   "pattern_along_transitive_order": "ABCzBzAC"
+  },
+  {
+   "code": 103779,
+   "pattern_along_transitive_order": "ABCzBzCA"
+  },
+  {
+   "code": 103788,
+   "pattern_along_transitive_order": "ABCAzBzC"
+  },
+  {
+   "code": 104160,
+   "pattern_along_transitive_order": "ABACAzBC"
+  },
+  {
+   "code": 104163,
+   "pattern_along_transitive_order": "ABACABCA"
+  },
+  {
+   "code": 104180,
+   "pattern_along_transitive_order": "ABzBCABC"
+  },
+  {
+   "code": 105080,
+   "pattern_along_transitive_order": "ABCzCACA"
+  },
+  {
+   "code": 146160,
+   "pattern_along_transitive_order": "ABCACABA"
+  },
+  {
+   "code": 146163,
+   "pattern_along_transitive_order": "ABzCBCAC"
+  },
+  {
+   "code": 152680,
+   "pattern_along_transitive_order": "ABzCAzCA"
+  },
+  {
+   "code": 152684,
+   "pattern_along_transitive_order": "ABACzBCB"
+  },
+  {
+   "code": 152809,
+   "pattern_along_transitive_order": "ABzCAzBA"
+  },
+  {
+   "code": 152810,
+   "pattern_along_transitive_order": "ABzBAzCA"
+  },
+  {
+   "code": 152816,
+   "pattern_along_transitive_order": "ABzCzACA"
+  },
+  {
+   "code": 152936,
+   "pattern_along_transitive_order": "ABzCAzAC"
+  },
+  {
+   "code": 153192,
+   "pattern_along_transitive_order": "ABzCACzA"
+  },
+  {
+   "code": 154089,
+   "pattern_along_transitive_order": "ABCACBAC"
+  },
+  {
+   "code": 154096,
+   "pattern_along_transitive_order": "ABCABACA"
+  },
+  {
+   "code": 154099,
+   "pattern_along_transitive_order": "ABzCACBC"
+  },
+  {
+   "code": 154353,
+   "pattern_along_transitive_order": "ABACAzBA"
+  },
+  {
+   "code": 154354,
+   "pattern_along_transitive_order": "ABACAzCA"
+  },
+  {
+   "code": 169320,
+   "pattern_along_transitive_order": "ABzAzCAC"
+  },
+  {
+   "code": 169572,
+   "pattern_along_transitive_order": "ABABzACB"
+  },
+  {
+   "code": 169573,
+   "pattern_along_transitive_order": "ABAzBACB"
+  },
+  {
+   "code": 169577,
+   "pattern_along_transitive_order": "ABzABzCA"
+  },
+  {
+   "code": 169578,
+   "pattern_along_transitive_order": "ABzACzBA"
+  },
+  {
+   "code": 169697,
+   "pattern_along_transitive_order": "ABzACABA"
+  },
+  {
+   "code": 169698,
+   "pattern_along_transitive_order": "ABzABACA"
+  },
+  {
+   "code": 169704,
+   "pattern_along_transitive_order": "ABzACzCA"
+  },
+  {
+   "code": 170091,
+   "pattern_along_transitive_order": "ABAzBACA"
+  },
+  {
+   "code": 170218,
+   "pattern_along_transitive_order": "ABAzCACA"
+  },
+  {
+   "code": 170736,
+   "pattern_along_transitive_order": "ABABzACA"
+  },
+  {
+   "code": 170739,
+   "pattern_along_transitive_order": "ABACzACA"
+  },
+  {
+   "code": 177764,
+   "pattern_along_transitive_order": "ABzACAzC"
+  },
+  {
+   "code": 177769,
+   "pattern_along_transitive_order": "ABzABzAC"
+  },
+  {
+   "code": 177770,
+   "pattern_along_transitive_order": "ABzACzAB"
+  },
+  {
+   "code": 177890,
+   "pattern_along_transitive_order": "ABACBzAC"
+  },
+  {
+   "code": 177891,
+   "pattern_along_transitive_order": "ABACBzCA"
+  },
+  {
+   "code": 177896,
+   "pattern_along_transitive_order": "ABzACzAC"
+  },
+  {
+   "code": 178545,
+   "pattern_along_transitive_order": "ABCABAzB"
+  },
+  {
+   "code": 178665,
+   "pattern_along_transitive_order": "ABAzCAzB"
+  },
+  {
+   "code": 178928,
+   "pattern_along_transitive_order": "ABCACzAB"
+  },
+  {
+   "code": 178929,
+   "pattern_along_transitive_order": "ABCACzBA"
+  },
+  {
+   "code": 186600,
+   "pattern_along_transitive_order": "ABAzBzCA"
+  },
+  {
+   "code": 186856,
+   "pattern_along_transitive_order": "ABAzBzAC"
+  },
+  {
+   "code": 594290,
+   "pattern_along_transitive_order": "ABCABzAB"
+  },
+  {
+   "code": 594791,
+   "pattern_along_transitive_order": "ABzACzBC"
+  },
+  {
+   "code": 594794,
+   "pattern_along_transitive_order": "ABCABzCB"
+  },
+  {
+   "code": 594801,
+   "pattern_along_transitive_order": "ABACzBCA"
+  },
+  {
+   "code": 596338,
+   "pattern_along_transitive_order": "ABCABzBA"
+  },
+  {
+   "code": 602708,
+   "pattern_along_transitive_order": "ABzACBAC"
+  },
+  {
+   "code": 602722,
+   "pattern_along_transitive_order": "ABzCABCA"
+  },
+  {
+   "code": 602723,
+   "pattern_along_transitive_order": "ABzCBACB"
+  },
+  {
+   "code": 603362,
+   "pattern_along_transitive_order": "ABzCBzCA"
+  },
+  {
+   "code": 603363,
+   "pattern_along_transitive_order": "ABzCAzCB"
+  },
+  {
+   "code": 603490,
+   "pattern_along_transitive_order": "ABzBACBA"
+  },
+  {
+   "code": 603491,
+   "pattern_along_transitive_order": "ABzABCAB"
+  },
+  {
+   "code": 669281,
+   "pattern_along_transitive_order": "ABCzACAB"
+  },
+  {
+   "code": 669285,
+   "pattern_along_transitive_order": "ABACBACA"
+  },
+  {
+   "code": 669296,
+   "pattern_along_transitive_order": "ABCABCAB"
+  },
+  {
+   "code": 669937,
+   "pattern_along_transitive_order": "ABCAzBAB"
+  },
+  {
+   "code": 686182,
+   "pattern_along_transitive_order": "ABCzBACA"
+  },
+  {
+   "code": 686195,
+   "pattern_along_transitive_order": "ABCBACAB"
+  },
+  {
+   "code": 686312,
+   "pattern_along_transitive_order": "ABCBzCAB"
+  },
+  {
+   "code": 1151188,
+   "pattern_along_transitive_order": "ABCAzCAB"
+  },
+  {
+   "code": 1151209,
+   "pattern_along_transitive_order": "ABCABzAC"
+  },
+  {
+   "code": 1151698,
+   "pattern_along_transitive_order": "ABzCBzAC"
+  },
+  {
+   "code": 1151699,
+   "pattern_along_transitive_order": "ABzCAzBC"
+  },
+  {
+   "code": 1151700,
+   "pattern_along_transitive_order": "ABCAzBAC"
+  },
+  {
+   "code": 1184873,
+   "pattern_along_transitive_order": "ABCABzCA"
+  },
+  {
+   "code": 1185138,
+   "pattern_along_transitive_order": "ABCzBCAB"
+  },
+  {
+   "code": 1201382,
+   "pattern_along_transitive_order": "ABCzBACB"
+  },
+  {
+   "code": 1209584,
+   "pattern_along_transitive_order": "ABAzBCAB"
+  }
+ ],
+ "note": "code = upper-triangle code of the lexicographically least relabelling (bit t of the code is 1 iff i -> j for the t-th pair (i<j) in row order); pattern: vertices 1..8 in transitive order, z = untouched, A/B/C = parts; all arcs between different parts are reversed"
+}

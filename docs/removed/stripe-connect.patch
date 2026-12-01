@@ -1,0 +1,512 @@
+Card payments through Stripe Connect: written, tested against a stand-in for Stripe, and taken out on 2026-11-30, before it was ever switched on.
+The site's owner chose payment links that solvers provide themselves instead. This file is what was removed, so that it is not lost:
+the first file of each pair (a/) is the code with Stripe, the second (b/) is the code without. To put it back, from the project folder:
+  patch -R -p1 < docs/removed/stripe-connect.patch
+which works only while these files have not changed much since. The design: whoever is to be paid opens a Stripe account of their own
+(a connected account with a full dashboard); a called promise is charged by card on that account (a direct charge, no fee), so the site's
+own Stripe account never holds money. Request shapes were checked against Stripe's documentation that day; it never met Stripe itself.
+
+--- a/lib/money.mjs
++++ b/lib/money.mjs
+@@ -18,7 +18,7 @@
+ //
+ // MONEY_MODE=demo (default): no money exists. Paying is a button, and every payment, award and ledger line is marked as simulated.
+ // MONEY_MODE=manual: money arrives by bank transfer against a reference and leaves by bank transfer; an admin records both. It needs FUND_LEGAL.
+-import { newId, stamp, secret, clean, refuse, Refused, change, dollars, hmac, safeEq } from './store.mjs';
++import { newId, stamp, secret, clean, refuse, Refused, change, dollars } from './store.mjs';
+ import { cleanPayee } from './accounts.mjs';
+ 
+ export const BOUNTY_KINDS = ['fund', 'commission'];
+@@ -29,7 +29,7 @@
+ const KIND_NAME = { fund: 'fund bounty', commission: 'commissioned case' };
+ 
+ export function money(S, ctx) {
+-  const { get, under, list, tx, update, Put, Update, Delete, next } = S, { cfg, isAdmin, needConfirmed, needAdmin, bump, mail, find, byUid } = ctx;
++  const { get, under, list, tx, update, Put, Update, Delete, next } = S, { cfg, isAdmin, needConfirmed, needAdmin, bump, mail, find } = ctx;
+   const demo = cfg.moneyMode === 'demo';
+   // promise: the site holds no money at all. a bounty is a public promise to pay whoever's result a panel accepts; when that happens the
+   // people who promised pay that person directly, and what is recorded here is that they did. no gift to a fund, no balance, no pool
+@@ -171,15 +171,6 @@
+     await callPledges(id);                              // any pledge a crash left uncalled
+     const due = (await pledgesOf(id)).filter((g) => g.status === 'called');
+     if (due.length && !force && Date.now() < b.call_due) return null;
+-    // a promise about to be recorded as lapsed may have a card page still open at Stripe. the page is closed first, so that it cannot be
+-    // paid afterwards; and if it turns out to have been paid already, the promise is honoured and this starts over with what is now true
+-    if (cfg.stripe) for (const g of due) {
+-      const p = g.payment ? await get('P#' + g.payment, 'M') : null;
+-      if (!p?.stripe_session || p.status !== 'pending') continue;
+-      let paid;
+-      try { paid = await endCheckout(p); } catch (e) { if (!(e instanceof Refused) || force) throw e; return null; }      // Stripe is not answering: nothing lapses until it does
+-      if (paid) return settle(id, { force });
+-    }
+     for (const g of due) {
+       const p = g.payment ? await get('P#' + g.payment, 'M') : null;
+       try {
+@@ -267,129 +258,7 @@
+     const { c } = await payeeOf(p), paid = isPayee(c, u);
+     if (!paid && !isAdmin(u)) refuse(403, 'the person whose result was accepted confirms that a pledge was paid, or an admin does');
+     return receive(p, { method: 'direct', bank: 'paid directly; receipt confirmed by ' + (paid ? 'the person paid' : 'an admin') + (clean(note, 120) ? ': ' + clean(note, 120) : '') });
+-  }
+-  // ---- cards, through Stripe, without the site touching the money. whoever is to be paid connects a Stripe account of their own. a
+-  // promise that is called is then paid by card straight into that account (what Stripe calls a direct charge: the person paid is the
+-  // merchant, the money settles to them, and disputes and refunds are theirs). the site's own Stripe account only makes the checkout
+-  // page and learns how it went. no fee is asked for, so nothing ever reaches the site's account ----
+-  const form = (o, pre = '') => Object.entries(o).flatMap(([k, v]) => { const key = pre ? `${pre}[${k}]` : k; return v == null ? [] : typeof v === 'object' ? form(v, key) : [`${encodeURIComponent(key)}=${encodeURIComponent(v)}`]; });
+-  // one call to Stripe. account: the connected account the call is made on. once: a key that makes a repeated call return the first answer
+-  async function stripeCall(method, path, params, account, once) {
+-    if (!cfg.stripe) refuse(503, 'card payments are not set up on this server');
+-    let r, j;
+-    try {
+-      r = await fetch(cfg.stripe.api + '/v1/' + path, { method, signal: AbortSignal.timeout(20000), body: params ? form(params).join('&') : undefined,
+-        headers: { Authorization: 'Bearer ' + cfg.stripe.key, ...(account ? { 'Stripe-Account': account } : {}), ...(once ? { 'Idempotency-Key': once } : {}), ...(params ? { 'Content-Type': 'application/x-www-form-urlencoded' } : {}) } });
+-      j = await r.json();
+-    } catch { refuse(502, 'Stripe is not answering. try again in a minute'); }
+-    if (!r.ok) refuse(502, 'Stripe did not accept that: ' + clean(j?.error?.message || 'status ' + r.status, 200));
+-    return j;
+-  }
+-  // an account that is its owner's in full: they deal with Stripe themselves, pay Stripe's fees themselves, and see everything in Stripe's
+-  // own dashboard. this is what Stripe used to call a Standard account, written in the terms it now asks for
+-  const OWN_ACCOUNT = { controller: { stripe_dashboard: { type: 'full' }, fees: { payer: 'account' }, losses: { payments: 'stripe' }, requirement_collection: 'stripe' } };
+-  const stripeState = (u) => (u.stripe_ok ? 'ready' : u.stripe_acct ? 'pending' : null);
+-  // the person who is to be paid opens a Stripe account of their own, on Stripe's pages. Stripe asks them what it needs to
+-  async function stripeConnect(u) {
+-    needConfirmed(u, 'connect a Stripe account');
+-    if (!promise) refuse(409, 'card payments between people are for a site that holds no money');
+-    if (u.kind === 'agent') refuse(403, 'an agent is not paid: the person who runs it is. connect Stripe on your own account');
+-    let acct = u.stripe_acct;
+-    if (!acct) {
+-      acct = (await stripeCall('POST', 'accounts', { ...OWN_ACCOUNT, metadata: { uid: u.uid } }, null, 'account-' + u.uid)).id;
+-      await update({ pk: u.pk, sk: 'P' }, ...change({ set: { stripe_acct: acct, stripe_ok: false }, when: [['pk', 'exists']] }));
+-    }
+-    const link = await stripeCall('POST', 'account_links', { account: acct, type: 'account_onboarding', refresh_url: cfg.publicUrl + '/account?stripe=again', return_url: cfg.publicUrl + '/account?stripe=back' });
+-    return { url: link.url };
+-  }
+-  const setReady = (u, ok) => (ok === !!u.stripe_ok ? null : update({ pk: u.pk, sk: 'P' }, ...change({ set: { stripe_ok: ok }, when: [['stripe_acct', '=', u.stripe_acct]] })));
+-  async function stripeStatus(u) {                       // ask Stripe whether the account can take payments yet
+-    if (!cfg.stripe || !u.stripe_acct) return { stripe: stripeState(u) };
+-    const ok = !!(await stripeCall('GET', 'accounts/' + u.stripe_acct)).charges_enabled;
+-    await setReady(u, ok);
+-    return { stripe: ok ? 'ready' : 'pending' };
+-  }
+-  async function stripeDisconnect(u) {                   // the site forgets the account. the account itself stays its owner's, at Stripe
+-    if (u.stripe_acct) await update({ pk: u.pk, sk: 'P' }, ...change({ remove: ['stripe_acct', 'stripe_ok'], when: [['pk', 'exists']] }));
+-    return { stripe: null };
+-  }
+-  // the Stripe account a called promise is paid into: that of the person whose solution was verified, or of the person who runs the agent that wrote it
+-  const stripeOwner = async (c) => { const w = c?.worker && cfg.stripe ? await get('U#' + (c.worker_owner || c.worker), 'P') : null; return w?.stripe_ok && w.stripe_acct ? { acct: w.stripe_acct, name: w.name } : null; };
+-  const stripeOf = async (c) => (await stripeOwner(c))?.acct || null;
+-  const cents = (p) => Math.round(p.amount * 100);
+-  async function stripeCheckout(u, id) {                  // whoever made the promise asks for a page to pay it by card
+-    const p = await get('P#' + id, 'M');
+-    if (!p) refuse(404, 'no such payment');
+-    if (p.by !== u.email) refuse(403, 'this payment is someone else’s');
+-    if (!promise || !p.pledge) refuse(409, 'only a promise that has been called is paid this way');
+-    if (p.status !== 'pending') refuse(409, `this payment is already ${p.status}`);
+-    const { b, c } = await payeeOf(p), acct = await stripeOf(c), now = Date.now();
+-    if (!b || b.status !== 'collecting') refuse(409, 'the call for promises on this bounty has closed');
+-    if (p.stripe_session) {                               // a checkout was started before. go on with it while it is open: there is never a second one beside it
+-      const old = await stripeCall('GET', 'checkout/sessions/' + p.stripe_session, null, p.stripe_acct);
+-      if (await stripePaid(p, old)) return { paid: true };
+-      if (old.status === 'complete') refuse(409, 'a card payment for this is being processed. look again in a few minutes');
+-      if (old.status === 'open' && old.url && p.stripe_acct === acct) return { url: old.url };
+-      if (old.status === 'open') await stripeCall('POST', `checkout/sessions/${p.stripe_session}/expire`, {}, p.stripe_acct);
+-    }
+-    if (!acct) refuse(409, 'the person to be paid has not connected a Stripe account. pay them directly, and say so here');
+-    // the page stops taking money when the call closes, so that a promise cannot be paid after it was recorded as lapsed
+-    const until = Math.min(now + 23 * 3600000, b.call_due || Infinity);
+-    if (until - now < 31 * 60000) refuse(409, 'the call closes too soon for a card payment to be sure to arrive in time. pay directly, and say so here');
+-    const n = (p.stripe_n || 0) + 1, about = clean(b.title || p.title || 'a verified solution', 100);
+-    const s = await stripeCall('POST', 'checkout/sessions', { mode: 'payment', payment_method_types: { 0: 'card' }, client_reference_id: p.id, metadata: { payment: p.id }, expires_at: Math.floor(until / 1000),
+-      line_items: { 0: { quantity: 1, price_data: { currency: 'usd', unit_amount: cents(p), product_data: { name: 'Bounty: ' + about } } } },
+-      payment_intent_data: { description: `openproblems bounty: ${about}`, metadata: { payment: p.id } },
+-      success_url: `${cfg.publicUrl}/work/pay/${p.id}?paid=1`, cancel_url: `${cfg.publicUrl}/work/pay/${p.id}` }, acct, `pay-${p.id}-${n}`);
+-    await update({ pk: p.pk, sk: 'M' }, ...change({ set: { stripe_session: s.id, stripe_acct: acct, stripe_n: n }, when: [['status', '=', 'pending']] }));
+-    return { url: s.url };
+-  }
+-  // a checkout that Stripe says was paid, in full, on the page this site made for this promise, honours the promise at once: nobody has to confirm it
+-  async function stripePaid(p, s) {
+-    if (!p || !promise || !p.pledge || !p.stripe_session || s?.id !== p.stripe_session || p.status === 'received') return false;
+-    if (s.payment_status !== 'paid' || s.amount_total !== cents(p) || String(s.currency).toLowerCase() !== 'usd') return false;
+-    if (p.status === 'pending') {
+-      try { await receive(p, { method: 'stripe', bank: `paid by card through Stripe, straight into the account of the person paid (${clean(s.id, 80)})` }); return true; }
+-      catch (e) { if (!(e instanceof Refused)) throw e; }
+-    }
+-    // the card was charged for a promise already recorded as lapsed. closing a call closes its card pages first, so this should not happen;
+-    // if it ever does, the money did move, and the record says so for the people involved to see
+-    if (!p.stripe_late) await update({ pk: p.pk, sk: 'M' }, ...change({ set: { stripe_late: Date.now() } }));
+-    return false;
+-  }
+-  // close the card page made for a promise, so that it can no longer be paid. true if it had in fact been paid, which then counts
+-  async function endCheckout(p) {
+-    let s = await stripeCall('GET', 'checkout/sessions/' + p.stripe_session, null, p.stripe_acct);
+-    if (s.status === 'open') s = await stripeCall('POST', `checkout/sessions/${p.stripe_session}/expire`, {}, p.stripe_acct);
+-    return stripePaid(p, s);
+-  }
+-  async function stripeCheck(u, id) {                    // whoever paid comes back from Stripe's page: ask Stripe how it went
+-    const p = await get('P#' + id, 'M');
+-    if (!p) refuse(404, 'no such payment');
+-    if (p.by !== u.email && !isAdmin(u)) refuse(403, 'this payment is someone else’s');
+-    if (p.status === 'received' || !p.stripe_session) return { paid: p.status === 'received' };
+-    return { paid: await stripePaid(p, await stripeCall('GET', 'checkout/sessions/' + p.stripe_session, null, p.stripe_acct)) };
+-  }
+-  // Stripe calls this itself when a checkout is paid or an account changes. the call is believed only if it carries Stripe's signature:
+-  // a hash of the time and the exact bytes sent, keyed with a secret only Stripe and this server hold, and no more than five minutes old
+-  async function stripeEvent(raw, signature) {
+-    if (!cfg.stripe?.hook) refuse(503, 'no webhook secret is set');
+-    const parts = String(signature || '').split(',').map((x) => x.trim().split('=')), t = parts.find((x) => x[0] === 't')?.[1] || '', want = hmac(cfg.stripe.hook, `${t}.${raw}`);
+-    if (!/^\d{1,12}$/.test(t) || Math.abs(Date.now() / 1000 - +t) > 300 || !parts.some((x) => x[0] === 'v1' && /^[0-9a-f]{64}$/.test(x[1] || '') && safeEq(x[1], want))) refuse(400, 'that is not signed by Stripe');
+-    let e; try { e = JSON.parse(raw); } catch { refuse(400, 'not an event'); }
+-    const o = e?.data?.object || {};
+-    if (e?.type === 'account.updated') {                 // an account became able to take payments, or stopped being
+-      const u = await byUid(String(o.metadata?.uid || ''));
+-      if (!u || u.stripe_acct !== o.id) return { ok: true, ignored: 'an account this site does not know' };
+-      await setReady(u, !!o.charges_enabled);
+-      return { ok: true, stripe: o.charges_enabled ? 'ready' : 'pending' };
+-    }
+-    if (!['checkout.session.completed', 'checkout.session.async_payment_succeeded'].includes(e?.type)) return { ok: true, ignored: clean(e?.type, 60) };
+-    const p = await get('P#' + clean(o.metadata?.payment || o.client_reference_id, 40), 'M');
+-    if (!p || (e.account && e.account !== p.stripe_acct)) return { ok: true, paid: false };
+-    return { ok: true, paid: await stripePaid(p, o) };
+   }
+-
+   async function received(admin, id, { bank } = {}) {  // an admin records that a transfer arrived
+     needAdmin(admin);
+     const p = await get('P#' + id, 'M');
+@@ -608,8 +477,7 @@
+     if (!p) return null;
+     const { c } = promise && p.pledge ? await payeeOf(p) : {}, paid = isPayee(c, u);
+     if (p.by !== u.email && !isAdmin(u) && !paid) refuse(403, 'this payment is someone else’s');
+-    const card = promise && p.pledge && p.status === 'pending' ? await stripeOwner(c) : null;             // whose Stripe account a card payment would go into, if they connected one
+-    return { ...showPayment(p), balance: (await get(u.pk, 'P'))?.credits || 0, mine: p.by === u.email, mode: cfg.moneyMode, can_confirm: promise && p.status === 'pending' && (paid || isAdmin(u)), card: !!card, card_to: card?.name || null, late: p.stripe_late || null,
++    return { ...showPayment(p), balance: (await get(u.pk, 'P'))?.credits || 0, mine: p.by === u.email, mode: cfg.moneyMode, can_confirm: promise && p.status === 'pending' && (paid || isAdmin(u)),
+       to: c ? { name: c.payee?.name || c.worker_name, type: c.payee?.type || 'individual', country: c.payee?.country || '', note: c.payee?.note || '', worker_name: c.worker_name, worker_uid: c.worker_uid || null, case: c.id } : null };
+   }
+   const awardView = async (id, viewer) => { const w = await get('W#' + id, 'M'); return w ? { ...showAward(w), mine: !!viewer && w.worker === viewer.email } : null; };
+@@ -645,7 +513,7 @@
+     return { ok: !off.length, lines: lines.length, taken_in: taken, held: inside, left: gone, off };
+   }
+   async function queue() {                               // what is waiting for an admin
+-    for (const b of await list('BOUNTY', { prefix: 'collecting#', max: 2000 })) if (Date.now() >= b.call_due) await settle(b.id).catch((e) => { if (!(e instanceof Refused)) throw e; });     // calls whose time has run out are closed before the admin looks
++    for (const b of await list('BOUNTY', { prefix: 'collecting#', max: 2000 })) if (Date.now() >= b.call_due) await settle(b.id);     // calls whose time has run out are closed before the admin looks
+     const [pay_, aw, rf, calls] = await Promise.all([list('PAYMENT', { prefix: 'pending#', max: 2000 }), list('AWARD', { prefix: 'awarded#', max: 2000 }), list('REFUND', { prefix: 'requested#', max: 2000 }), list('BOUNTY', { prefix: 'collecting#', max: 2000 })]);
+     return { calls: calls.map(showBounty), payments: pay_.filter((p) => p.method === 'invoice').map(showPayment), awards: aw.map(showAward), refunds: rf.map((r) => ({ id: r.id, by_name: r.by_name, amount: r.amount, created: r.created, demo: !!r.demo })), pool: (await get('FUND', 'POOL'))?.balance || 0 };
+   }
+@@ -656,5 +524,5 @@
+   const reopenItems = (b) => [Update({ pk: b.pk, sk: 'M' }, ...change({ set: { status: 'open', g1sk: 'open#' + b.created }, remove: ['case'], when: [['status', '=', 'claimed']] })), Update({ pk: 'T#' + b.target, sk: 'B#' + b.id }, ...change({ set: { status: 'open' } }))];
+ 
+   return { raw, showBounty, postBounty, addMoney, topup, give, pay, received, cancelPayment, closeBounty, allocate, grant, refundAsk, refundDone, awardItems, awardPaid, awardDeclined, setPayee, bounties, bountiesOf, bountyDetail, paymentView, awardView, awards, mine, fund, audit, queue,
+-    gave, funders, claimItems, reopenItems, pledge, unpledge, callItems, callPledges, settle, closeCall, pledgeRecord, confirmReceipt, removeBounty, stripeConnect, stripeStatus, stripeDisconnect, stripeCheckout, stripeCheck, stripeEvent };
++    gave, funders, claimItems, reopenItems, pledge, unpledge, callItems, callPledges, settle, closeCall, pledgeRecord, confirmReceipt, removeBounty };
+ }
+--- a/lib/store.mjs
++++ b/lib/store.mjs
+@@ -34,7 +34,6 @@
+ 
+ export const sha = (s) => crypto.createHash('sha256').update(s).digest('hex');
+ export const scrypt = (pw, salt) => new Promise((res, rej) => crypto.scrypt(pw, salt, 32, (e, k) => (e ? rej(e) : res(k.toString('hex')))));
+-export const hmac = (key, text) => crypto.createHmac('sha256', key).update(text).digest('hex');
+ export const safeEq = (a, b) => a.length === b.length && crypto.timingSafeEqual(Buffer.from(a), Buffer.from(b));
+ export const newId = () => Date.now().toString(36) + crypto.randomBytes(4).toString('hex');
+ export const secret = (n = 24) => crypto.randomBytes(n).toString('hex');
+--- a/lib/community.mjs
++++ b/lib/community.mjs
+@@ -29,9 +29,6 @@
+     asksPerDay: Math.max(1, +env.ASK_PER_DAY || 5),
+     solutionsPerDay: Math.max(1, +env.SOLUTIONS_PER_DAY || 10),                        // how many solutions one account may post in a day                                    // how many problems one account may submit in a day
+     callDays: Math.max(1, +env.CALL_DAYS || 14), callMs: +env.CALL_MS || Math.max(1, +env.CALL_DAYS || 14) * 86400000,        // how long a called pledge has to be paid. CALL_MS is for the tests
+-    // card payments through Stripe. the key is the site's own account's, used only to make checkout pages on the accounts of the people being paid.
+-    // the webhook secret lets Stripe tell the site that a checkout was paid. STRIPE_API points the calls elsewhere for the tests
+-    stripe: env.STRIPE_SECRET_KEY ? { key: env.STRIPE_SECRET_KEY, hook: env.STRIPE_WEBHOOK_SECRET || '', api: (env.STRIPE_API || 'https://api.stripe.com').replace(/\/+$/, '') } : null,
+     // who may sign in. google: only through Google, which vouches for the address; no password makes or opens an account. any: either way
+     signin: env.SIGNIN === 'google' ? 'google' : 'any',
+     // "continue with Google": a web client made in the Google Cloud console, with PUBLIC_URL/auth/google/callback as its redirect address. the two addresses can be pointed elsewhere for the tests
+@@ -43,7 +40,7 @@
+   const bump = (target, k, d) => { const f = flags.get(target) || { b: 0, c: 0, w: 0 }; f[k] = Math.max(0, (f[k] || 0) + d); flags.set(target, f); };
+   if (cfg.signin === 'google' && !cfg.google) throw new Error('SIGNIN=google needs GOOGLE_CLIENT_ID and GOOGLE_CLIENT_SECRET: without them nobody could sign in');
+   const A = accounts(S, { admins, mail, cfg, instOf });
+-  const ctx = { cfg, admins, mail, flags, bump, isAdmin: A.isAdmin, confirmed: A.confirmed, needConfirmed: A.needConfirmed, needAdmin: A.needAdmin, find: A.find, byUid: A.byUid };
++  const ctx = { cfg, admins, mail, flags, bump, isAdmin: A.isAdmin, confirmed: A.confirmed, needConfirmed: A.needConfirmed, needAdmin: A.needAdmin, find: A.find };
+   const So = await social(S, ctx), Q = await asks(S, ctx), Wk = await working(S, ctx), M = money(S, ctx), C = cases(S, ctx, M);
+   // what is hung on one thing, for its page: the posts, reviews, bounties and cases, and who says they are working on it
+   const LIVE = ['open', 'claimed', 'collecting'];
+--- a/lib/accounts.mjs
++++ b/lib/accounts.mjs
+@@ -43,7 +43,7 @@
+   const publicUser = (u) => u && { uid: u.uid, email: u.email, name: u.name, kind: u.kind, affiliation: u.affiliation || '', position: u.position || '', orcid: u.orcid || '', orcid_ok: !!u.orcid_ok, email_ok: confirmed(u),
+     credits: u.credits || 0, free: u.free || 0, admin: isAdmin(u), reviewer: !!u.reviewer, listed: !!u.listed, fields: u.fields || [], homepage: u.homepage || '', bio: u.bio || '', skills: u.skills || '', availability: u.availability || '',
+     payee: u.payee || null, org: u.org || '', org_kind: u.org_kind || '', person: u.person || null, person_name: u.person_name || null, created: u.created,
+-    roles: rolesOf(u), stripe: u.stripe_ok ? 'ready' : u.stripe_acct ? 'pending' : null, operator: u.operator || '', google: !!u.google, google_name: u.google_name || '', has_pw: !!u.hash, welcomed: !!u.welcomed, inst_ok: u.inst_ok ? { name: u.inst_ok.name, host: u.inst_ok.host, id: (u.inst_ok.ids || [])[0] || null } : null, owner_uid: u.owner_uid || null };
++    roles: rolesOf(u), operator: u.operator || '', google: !!u.google, google_name: u.google_name || '', has_pw: !!u.hash, welcomed: !!u.welcomed, inst_ok: u.inst_ok ? { name: u.inst_ok.name, host: u.inst_ok.host, id: (u.inst_ok.ids || [])[0] || null } : null, owner_uid: u.owner_uid || null };
+   // what everyone else sees: never the address
+   const card = (u) => u && { uid: u.uid, name: u.name, kind: u.kind, affiliation: u.affiliation || '', position: u.position || '', orcid: u.orcid || '', orcid_ok: !!u.orcid_ok, email_ok: confirmed(u), reviewer: !!u.reviewer, fields: u.fields || [],
+     homepage: u.homepage || '', bio: u.bio || '', skills: u.skills || '', availability: u.availability || '', org: u.org || '', org_kind: u.org_kind || '', person: u.person || null, person_name: u.person_name || null, since: u.created,
+--- a/server.mjs
++++ b/server.mjs
+@@ -177,7 +177,7 @@
+ 
+ // ---------------------------------------------------------------- the platform side
+ const community = await makeCommunity({ region: E.COMMUNITY_REGION || REGION, table: E.COMMUNITY_TABLE || 'openproblems', admins: ADMINS, env: E, publicUrl: `http://${HOST}:${PORT}${BASE}`, log, instOf });
+-const PLATFORM = { stripe: !!community.cfg.stripe && community.cfg.moneyMode === 'promise', signin: community.cfg.signin, google: !!community.cfg.google, working_status: WORKING_STATUS, money_mode: community.cfg.moneyMode, fund_legal: community.cfg.fundLegal || null, mail: community.mail.mode, mail_sends: community.mail.sends, orcid: !!community.cfg.orcid, terms: TERMS, quorum: community.cfg.quorum, lease_days: community.cfg.leaseDays,
++const PLATFORM = { signin: community.cfg.signin, google: !!community.cfg.google, working_status: WORKING_STATUS, money_mode: community.cfg.moneyMode, fund_legal: community.cfg.fundLegal || null, mail: community.mail.mode, mail_sends: community.mail.sends, orcid: !!community.cfg.orcid, terms: TERMS, quorum: community.cfg.quorum, lease_days: community.cfg.leaseDays,
+   min_bounty: community.cfg.minBounty, min_add: community.cfg.minAdd, account_kinds: KINDS, org_kinds: ORG_KINDS, bounty_kinds: BOUNTY_KINDS, bounty_status: BOUNTY_STATUS, request_kinds: REQUEST_KINDS, ask_relations: ASK_RELATION, asks_per_day: community.cfg.asksPerDay, call_days: community.cfg.callDays };
+ const seen = (rows) => (rows || []).filter((a) => !community.isHidden(a.id));      // people whose page was taken down at their request are left out of every list
+ // ---- results: work actually done on a listed problem, by an agent or a person. One folder each, results/<group>/<pid>/, holding result.json
+@@ -744,11 +744,6 @@
+   if (p[0] === 'bounty' && p[2] === 'remove') return ok(await community.removeBounty(signed(), id));
+   if (p[0] === 'payment' && p[2] === 'pay') return ok(await community.pay(signed(), id, { method: b.method, note: b.note }));
+   if (p[0] === 'payment' && p[2] === 'confirm') return ok(await community.confirmReceipt(signed(), id, { note: b.note }));
+-  if (p[0] === 'payment' && p[2] === 'checkout' && !p[3]) return ok(await community.stripeCheckout(signed(), id));
+-  if (p[0] === 'payment' && p[2] === 'checkout' && p[3] === 'check') return ok(await community.stripeCheck(signed(), id));
+-  if (p[0] === 'stripe' && p[1] === 'connect') return ok(await community.stripeConnect(signed()));
+-  if (p[0] === 'stripe' && p[1] === 'status') return ok(await community.stripeStatus(signed()));
+-  if (p[0] === 'stripe' && p[1] === 'disconnect') return ok(await community.stripeDisconnect(signed()));
+   if (p[0] === 'payment' && p[2] === 'cancel') return ok(await community.cancelPayment(signed(), id));
+   if (p[0] === 'topup') return ok(await community.topup(signed(), { amount: b.amount }));
+   if (p[0] === 'give') return ok(await community.give(signed(), { amount: b.amount, anonymous: b.anonymous === true, agree: b.agree }));
+@@ -834,13 +829,6 @@
+       else send(req, res, 405, { error: 'method not allowed' });
+       return log({ m: req.method, p: rel, s: res.statusCode, ms: Date.now() - started });
+     }
+-    if (rel === '/stripe/webhook' && req.method === 'POST') {
+-      const chunks = []; let size = 0;
+-      for await (const ch of req) { size += ch.length; if (size > 200000) throw new Refused(413, 'too large'); chunks.push(ch); }
+-      const said = await community.stripeEvent(Buffer.concat(chunks).toString('utf8'), req.headers['stripe-signature']);
+-      send(req, res, 200, said);
+-      return log({ m: 'POST', p: rel, s: 200, ms: Date.now() - started, stripe: said.paid ? 'paid' : said.stripe || said.ignored || 'nothing' });
+-    }
+     if (req.method !== 'GET' && req.method !== 'HEAD') { res.writeHead(405); return res.end(); }
+     // nothing here lives in a file or folder whose name starts with a dot. say so plainly, so that a request for /.env gets a 404 and not the page shell
+     if (/(^|\/)\.(?!well-known\/)/.test(rel)) { res.writeHead(404); return res.end('not found'); }
+--- a/deploy/common.sh
++++ b/deploy/common.sh
+@@ -31,7 +31,7 @@
+ # settings that are secrets and live in a .env file beside this folder's code, which is never uploaded as a file. this sends the ones the
+ # site knows about straight from that file to the machine's settings, through the connection and nowhere else: nothing is shown but names.
+ # the names may be written in either case in the .env
+-SECRET_KEYS="GOOGLE_CLIENT_ID GOOGLE_CLIENT_SECRET STRIPE_SECRET_KEY STRIPE_WEBHOOK_SECRET"
++SECRET_KEYS="GOOGLE_CLIENT_ID GOOGLE_CLIENT_SECRET"
+ secrets() {
+   [ -f .env ] || { echo "there is no .env in this folder"; return 1; }
+   python3 -c '
+--- a/deploy/env.example
++++ b/deploy/env.example
+@@ -52,8 +52,3 @@
+ # INDEXING=on
+ # the draft notes to authors that come with AI-triaged cases: shown to whoever holds the case and to admins, unless this is public
+ # DRAFT_NOTES=public
+-# card payments through Stripe, for promises that are called. the site's own Stripe account needs Connect switched on; the people being
+-# paid connect accounts of their own, and a card payment goes straight into theirs. add a Connect webhook at PUBLIC_URL/stripe/webhook for
+-# the event checkout.session.completed and put its signing secret here too. both travel with deploy/push.sh secrets
+-# STRIPE_SECRET_KEY=
+-# STRIPE_WEBHOOK_SECRET=
+--- a/public/app.js
++++ b/public/app.js
+@@ -65,7 +65,7 @@
+   if (m.status === 'fulfilled') {
+     Object.assign(platform, m.value.platform || {});
+     const foot = $('#foot'); if (foot && platform.money_mode === 'demo') foot.append(' · ', h('b', {}, 'prototype: no real money moves on this site'));
+-    if (foot && platform.money_mode === 'promise') { foot.append(' · ', h('b', {}, platform.stripe ? 'this site holds no money: a bounty is a promise, paid straight to the solver, by card through Stripe or directly' : 'this site holds no money: a bounty is a promise, paid directly')); BOUNTY_KIND.fund = 'bounty'; }
++    if (foot && platform.money_mode === 'promise') { foot.append(' · ', h('b', {}, 'this site holds no money: a bounty is a promise, paid directly')); BOUNTY_KIND.fund = 'bounty'; }
+     if (!(m.value.version >= EXPECTS)) say('the server is running older code than this page, so parts of it will fail. restart it: press Ctrl-C where it runs, then npm start.');
+   } else say('the server is not answering. start it with npm start.');
+   if (me.status === 'fulfilled' && me.value) me.value.user ? setSession(session.token, me.value.user) : setSession(null);
+--- a/public/pages/account.js
++++ b/public/pages/account.js
+@@ -75,9 +75,6 @@
+   const w = await api('me/work').catch((e) => { if (e.status === 401) return null; throw e; });
+   if (!w?.user) { setSession(null); return signIn(); }
+   const u = w.user, t = await tree(), m = w.money, back = query().get('orcid'), promise = platform.money_mode === 'promise';
+-  if (query().get('stripe')) history.replaceState({}, '', location.pathname);
+-  // a Stripe account that is not ready yet: ask Stripe whether it is now. this is also how the page learns it when someone comes back from Stripe
+-  if (platform.stripe && u.stripe === 'pending') u.stripe = (await post('stripe/status', {}).catch(() => ({ stripe: 'pending' }))).stripe;
+   setSession(session.token, u);
+   const mySolutions = w.cases.filter((c) => c.source === 'solution'), verifying = w.panels.filter((c) => c.source === 'solution');
+   w.cases = w.cases.filter((c) => c.source !== 'solution'); w.panels = w.panels.filter((c) => c.source !== 'solution');
+@@ -141,11 +138,6 @@
+           h('p', { class: 'note' }, platform.orcid ? 'typing an iD only declares it. verifying it sends you to orcid.org to sign in, and back here.' : 'typing an iD only declares it. verifying it at ORCID is not set up on this server yet.')],
+       listRow], 'save', save, (r) => { setSession(session.token, r.user); reload(); }),
+ 
+-    promise && platform.stripe && u.kind !== 'agent' ? [h('h3', {}, 'getting paid ', h('span', { class: 'muted' }, 'for a solution of yours, or of an agent you run, that collects a bounty')),
+-      u.stripe === 'ready' ? h('p', {}, tag('Stripe connected', 'k-ok'), ' people who promised a bounty can pay you by card, straight into your own Stripe account. this site takes nothing and holds nothing. ',
+-          h('button', { onclick: () => confirm('stop taking card payments here? your Stripe account itself stays yours.') && post('stripe/disconnect', {}).then(reload).catch((e) => alert(e.message)) }, 'disconnect'))
+-        : h('p', {}, h('button', { class: 'btn-y', onclick: () => post('stripe/connect', {}).then((r) => { location.href = r.url; }).catch((e) => alert(e.message)) }, u.stripe === 'pending' ? 'finish connecting Stripe' : 'connect Stripe: be paid by card'),
+-          h('span', { class: 'muted' }, ' optional. the account is yours, not this site’s, and Stripe asks you for what it needs. without it, people pay you directly, the way you tell them.'))] : null,
+     u.kind !== 'agent' ? agentsBlock(w.agents || [], reload) : null,
+     h('h3', {}, 'the account'),
+     platform.signin === 'google' ? null : h('details', {}, h('summary', {}, 'change your password'), form([old, fresh], 'change it', () => post('password', { old: old.value, pw: fresh.value }), (r) => { setSession(r.token, r.user); reload(); }), h('p', { class: 'note' }, 'this ends every other session of the account.')),
+--- a/public/pages/money.js
++++ b/public/pages/money.js
+@@ -95,9 +95,6 @@
+ 
+ // a promise that has been called, where the site holds no money: whom to pay, the pledger saying they have, and the person paid confirming it
+ function promisePay(p, id) {
+-  // back from Stripe's checkout: ask how it went, once, then show the page as it now stands
+-  if (query().get('paid')) { history.replaceState({}, '', location.pathname); if (p.status === 'pending') post(`payment/${id}/checkout/check`, {}).catch(() => {}).then(reload); }
+-  const card = () => post(`payment/${id}/checkout`, {}).then((r) => { if (r.url) location.href = r.url; else reload(); }).catch((e) => alert(e.message));
+   const t = p.to, note = h('input', { maxlength: 300, placeholder: 'how you paid, and a reference they will recognise (optional)' });
+   return [h('div', { class: 'crumbs' }, a('account', 'your account')), h('h2', {}, `${money(p.amount)} · a promise that is due`),
+     h('div', { class: 'out' }, tag(p.status === 'received' ? 'paid and confirmed' : p.status === 'pending' ? (p.declared ? 'said to be paid' : 'due') : 'lapsed', 'k-stage'), h('span', { class: 'muted' }, sep(['for ' + p.title, 'promised by ' + p.by_name, when(p.created)]))),
+@@ -106,13 +103,11 @@
+     t ? h('div', { class: 'letter' }, h('h3', {}, 'whom to pay'), h('dl', { class: 'kv' }, [['to', t.name + (t.type === 'institution' ? ', an institution, for the work of ' + t.worker_name : '')], ['country', t.country || 'not given'],
+       ['how', t.note || 'not given: ask them, by the way to reach them on their page'], ['who did the work', member(t.worker_name, t.worker_uid)], ['amount', money(p.amount)]].flatMap(([k, v]) => [h('dt', {}, k), h('dd', {}, v)]))) : null,
+     p.status === 'pending' ? [
+-      p.mine && p.card && !p.declared ? h('p', {}, h('button', { class: 'btn-y', onclick: card }, `pay ${money(p.amount)} by card`),
+-        h('span', { class: 'muted' }, ` through Stripe, straight into the Stripe account of ${p.card_to || 'the person paid'}. this site takes nothing and holds nothing. or pay another way, and say so below.`)) : null,
+       p.mine ? (p.declared ? h('p', {}, h('b', {}, `you said on ${when(p.declared)} that you paid`), p.declared_note ? ` (${p.declared_note})` : '', '. it counts once the person you paid, or an admin, confirms that it arrived.')
+         : form([note], 'I have paid it', () => post(`payment/${id}/pay`, { method: 'direct', note: note.value }), reload)) : null,
+       p.can_confirm ? h('p', {}, p.declared ? `${p.by_name} says it was paid on ${when(p.declared)}` + (p.declared_note ? ` (${p.declared_note}). ` : '. ') : `${p.by_name} has not said it is paid yet. `,
+         h('button', { class: 'go', onclick: () => act(`payment/${id}/confirm`) }, 'it arrived: confirm')) : null]
+-      : p.status === 'received' ? h('p', {}, tag('honoured', 'k-ok'), p.method === 'stripe' ? ` paid by card through Stripe on ${when(p.received)}, straight to the person paid.` : ` confirmed on ${when(p.received)}.`) : h('p', {}, 'this promise was not paid, and lapsed.', p.late ? [' ', h('b', {}, 'a card payment for it arrived after the call had closed. '), a('contact', 'write in'), ' so the record can be put right.'] : null)];
++      : p.status === 'received' ? h('p', {}, tag('honoured', 'k-ok'), ` confirmed on ${when(p.received)}.`) : h('p', {}, 'this promise was not paid, and lapsed.')];
+ }
+ 
+ export async function payPage(id) {
+--- a/tests/platform_live.py
++++ b/tests/platform_live.py
+@@ -1,59 +1,18 @@
+ # the site as it runs in public: Google is the only way in, the institution comes from the address, a page on the map is claimed only when
+ # the address and the name both match, an agent is made by the person who runs it, and a bounty is a promise that people pay each other
+-# directly, or by card straight into the Stripe account of the person paid. this file needs its own server on its own fresh table,
+-# started like the one in _api.py but with these settings added (the long CALL_MS is there because a card page is not made for a call
+-# that closes within the half hour):
+-#   SIGNIN=google MONEY_MODE=promise CALL_MS=7200000 STRIPE_SECRET_KEY=sk_test_standin STRIPE_WEBHOOK_SECRET=whsec_standin STRIPE_API=http://127.0.0.1:4851
+-import json, re, time, base64, threading, http.server, urllib.parse, urllib.request, urllib.error, hmac, hashlib
++# directly. this file needs its own server on its own fresh table, started like the one in _api.py but with two more settings:
++#   SIGNIN=google MONEY_MODE=promise
++import json, re, time, base64, threading, http.server, urllib.parse
+ from _api import *
+ 
+ said = {'claims': {}}
+ b64 = lambda d: base64.urlsafe_b64encode(json.dumps(d).encode()).rstrip(b'=').decode()
+-stripe = {'accounts': {}, 'sessions': {}, 'once': {}, 'calls': []}       # what the stand-in for Stripe holds, and every call it was sent
+ class Fake(http.server.BaseHTTPRequestHandler):          # stands in for Google's token address: it vouches for whatever said['claims'] holds
+-    def say(self, code, d):
+-        self.send_response(code); self.send_header('Content-Type', 'application/json'); self.end_headers(); self.wfile.write(json.dumps(d).encode())
+     def do_POST(self):
+-        body = self.rfile.read(int(self.headers.get('Content-Length') or 0)).decode()
+-        if self.path.startswith('/v1/'): return self.stripe('POST', dict(urllib.parse.parse_qsl(body)))
+-        good = 'code=good' in body
+-        self.say(200 if good else 400, {'id_token': b64({'alg': 'none'}) + '.' + b64(said['claims']) + '.x'} if good else {'error': 'invalid_grant'})
+-    def do_GET(self):
+-        if self.path.startswith('/v1/'): return self.stripe('GET', {})
+-        self.say(404, {})
+-    # stands in for Stripe too: accounts, the links that send their owners to Stripe, and checkout pages made on a connected account.
+-    # like Stripe, it finds a checkout only when asked on the account it was made on, and answers a repeated key with the first answer
+-    def stripe(self, method, f):
+-        path, acct, once = self.path[4:], self.headers.get('Stripe-Account'), self.headers.get('Idempotency-Key')
+-        stripe['calls'].append({'m': method, 'path': path, 'form': f, 'account': acct, 'once': once})
+-        if self.headers.get('Authorization') != 'Bearer sk_test_standin': return self.say(401, {'error': {'message': 'Invalid API Key provided'}})
+-        if once and (method, path, once) in stripe['once']: return self.say(200, stripe['once'][(method, path, once)])
+-        out, m = None, re.match(r'(accounts|checkout/sessions)/(\w+)(/expire)?$', path)
+-        if method == 'POST' and path == 'accounts':
+-            a = 'acct_%s%d' % (S, len(stripe['accounts']) + 1)
+-            out = stripe['accounts'][a] = {'id': a, 'type': 'standard', 'charges_enabled': False, 'metadata': {'uid': f.get('metadata[uid]')}}
+-        elif method == 'POST' and path == 'account_links' and f.get('account') in stripe['accounts'] and f.get('type') == 'account_onboarding' and f.get('return_url') and f.get('refresh_url'):
+-            out = {'url': 'https://connect.stripe.test/setup/' + f['account']}
+-        elif method == 'POST' and path == 'checkout/sessions' and stripe['accounts'].get(acct, {}).get('charges_enabled'):
+-            i = 'cs_test_%s%d' % (S, len(stripe['sessions']) + 1)
+-            out = stripe['sessions'][i] = {'id': i, 'url': 'https://checkout.stripe.test/c/pay/' + i, 'status': 'open', 'payment_status': 'unpaid', 'amount_total': int(f['line_items[0][price_data][unit_amount]']) * int(f['line_items[0][quantity]']),
+-                'currency': f['line_items[0][price_data][currency]'], 'client_reference_id': f.get('client_reference_id'), 'metadata': {'payment': f.get('metadata[payment]')}, 'on': acct, 'expires_at': int(f.get('expires_at') or 0)}
+-        elif m and m.group(1) == 'accounts' and method == 'GET': out = stripe['accounts'].get(m.group(2))
+-        elif m and m.group(1) == 'checkout/sessions' and stripe['sessions'].get(m.group(2), {}).get('on') == acct:
+-            out = stripe['sessions'][m.group(2)]
+-            if m.group(3) and method == 'POST': out.update(status='expired', url=None)
+-        if out is None: return self.say(400, {'error': {'message': 'No such thing, or not on this account: ' + path}})
+-        if once: stripe['once'][(method, path, once)] = out
+-        self.say(200, out)
++        good = 'code=good' in self.rfile.read(int(self.headers.get('Content-Length') or 0)).decode()
++        self.send_response(200 if good else 400); self.send_header('Content-Type', 'application/json'); self.end_headers()
++        self.wfile.write(json.dumps({'id_token': b64({'alg': 'none'}) + '.' + b64(said['claims']) + '.x'} if good else {'error': 'invalid_grant'}).encode())
+     def log_message(self, *a): pass
+-def hook(event, secret='whsec_standin', t=None, sig=None):   # call the site the way Stripe does: the exact bytes, and a signature over the time and those bytes
+-    raw, t = json.dumps(event).encode(), t or int(time.time())
+-    v1 = sig or hmac.new(secret.encode(), b'%d.' % t + raw, hashlib.sha256).hexdigest()
+-    req = urllib.request.Request('http://%s:%d/stripe/webhook' % (HOST, PORT), data=raw, headers={'Content-Type': 'application/json', 'Stripe-Signature': 't=%d,v1=%s' % (t, v1)})
+-    try: return 200, json.load(urllib.request.urlopen(req, timeout=60))
+-    except urllib.error.HTTPError as e:
+-        try: return e.code, json.load(e)
+-        except Exception: return e.code, {}
+ threading.Thread(target=http.server.HTTPServer(('127.0.0.1', 4851), Fake).serve_forever, daemon=True).start()
+ n = [0]
+ def google(email, name, kind='scholar'):                 # sign in "with Google" as this address and this name; returns a session token
+@@ -225,80 +184,4 @@
+ c, r = call('profile', {'roles': ['scholar', 'sponsor', 'wizard']}, sp); check('an account can be more than one thing', c == 200 and r['user']['roles'] == ['scholar', 'sponsor'] and r['user']['kind'] == 'scholar', r.get('user', r))
+ c, r = call('profile', {'roles': []}, sp); check('but has to be at least one', c == 400, r)
+ c, r = call('member/' + me(sp)['uid']); check('the roles show on the public page', r['roles'] == ['scholar', 'sponsor'], r.get('roles'))
+-
+-# ---- cards: whoever is to be paid connects a Stripe account of their own, and a called promise is paid straight into it
+-c, r = call('meta'); check('this server can pass card payments between people', r['platform']['stripe'] is True, r['platform'])
+-KT = 'problem:%d' % problem(15)
+-c, r = call('bounty', {'target': KT, 'title': 'A table that settles it', 'criteria': 'a script that reproduces the table', 'amount': 250, 'kind': 'fund', 'pledge': True, 'agree': True}, sp); kbid = r['bounty']['id']
+-call('bounty/%s/pledge' % kbid, {'amount': 150, 'agree': True}, dn); call('bounty/%s/pledge' % kbid, {'amount': 50, 'agree': True}, r1)
+-c, r = call('solution', {**SOL, 'target': KT, 'title': 'The table, reproduced by an agent', 'claims': kbid, 'payee': {'type': 'individual', 'name': who['name'], 'country': 'FR', 'note': 'by card, or write to me'}}, abot); ksid = r.get('id')
+-for v in (sub, r2): call('case/%s/verify' % ksid, {}, v); c, r = call('case/%s/vote' % ksid, VOTE, v)
+-check('an agent’s solution is verified and collects the bounty it claims', c == 200 and r['status'] == 'accepted' and r['bounty'] == kbid, r)
+-k_sp, k_dn, k_r1 = [call('bounty/' + kbid, token=t)[1]['my_pledge']['payment'] for t in (sp, dn, r1)]
+-c, r = call('payment/' + k_sp, token=sp); check('while nobody connected Stripe there is no card to pay by', r['card'] is False, r.get('card'))
+-c, r = call('payment/%s/checkout' % k_sp, {}, sp); check('and asking for a card page says to pay directly', c == 409 and 'directly' in r['error'], r)
+-c, r = call('stripe/connect', {}, abot); check('an agent connects no Stripe account: the person who runs it is the one paid', c == 403, r)
+-c, r = call('stripe/connect', {}); check('nor does anyone not signed in', c == 401, r)
+-c, r = call('stripe/connect', {}, own); check('the person to be paid is sent to Stripe to open an account of their own', c == 200 and r['url'].startswith('https://connect.stripe.test/setup/acct_'), r)
+-acct = r['url'].rsplit('/', 1)[1]; made = [x for x in stripe['calls'] if x['path'] == 'accounts' and x['m'] == 'POST'][-1]['form']
+-check('the account is theirs in full: they deal with Stripe, pay its fees and see its dashboard', (made.get('controller[stripe_dashboard][type]'), made.get('controller[fees][payer]'), made.get('controller[losses][payments]'), made.get('controller[requirement_collection]')) == ('full', 'account', 'stripe', 'stripe') and 'type' not in made, made)
+-check('until Stripe says it can take payments, it is not ready', me(own)['stripe'] == 'pending' and call('payment/' + k_sp, token=sp)[1]['card'] is False, me(own).get('stripe'))
+-c, r = call('stripe/connect', {}, own); check('going back to finish uses the same account', c == 200 and r['url'].endswith(acct) and len(stripe['accounts']) == 1, r)
+-stripe['accounts'][acct]['charges_enabled'] = True
+-c, r = call('stripe/status', {}, own); check('Stripe says the account can take payments', c == 200 and r['stripe'] == 'ready' and me(own)['stripe'] == 'ready', r)
+-c, r = call('member/' + me(own)['uid']); check('none of this shows on their public page', 'stripe' not in json.dumps(r), [k for k in r if 'stripe' in k])
+-c, r = call('payment/' + k_sp, token=sp); check('now the promise can be paid by card, into the account of the person who runs the agent', r['card'] is True and r['card_to'] == who['name'], (r.get('card'), r.get('card_to')))
+-c, r = call('payment/%s/checkout' % k_sp, {}, dn); check('only whoever made the promise can pay it', c == 403, r)
+-c, r = call('payment/%s/checkout' % k_sp, {}, sp); url = r.get('url'); made = [x for x in stripe['calls'] if x['path'] == 'checkout/sessions' and x['m'] == 'POST'][-1]
+-check('they get a Stripe page that charges the amount promised, on the payee’s own account', c == 200 and url and made['account'] == acct and made['form']['line_items[0][price_data][unit_amount]'] == '25000' and made['form']['line_items[0][price_data][currency]'] == 'usd' and made['form']['mode'] == 'payment', made)
+-check('and asks no fee for the site, and routes nothing through it', not any(w in k for k in made['form'] for w in ('application_fee', 'transfer_data', 'on_behalf_of')), list(made['form']))
+-c, r = call('payment/%s/checkout' % k_sp, {}, sp); check('asking again goes on with the same page: there is never a second one beside it', r.get('url') == url and len(stripe['sessions']) == 1, r)
+-sess = stripe['sessions'][url.rsplit('/', 1)[1]]; paid = {**sess, 'status': 'complete', 'payment_status': 'paid'}
+-event = lambda s, **over: {'id': 'evt_test', 'type': 'checkout.session.completed', 'account': acct, 'data': {'object': {**s, **over}}}
+-c, r = hook(event(paid), sig='0' * 64); check('a call that Stripe did not sign is refused', c == 400, r)
+-c, r = hook(event(paid), secret='whsec_other'); check('as is one signed with another secret', c == 400, r)
+-c, r = hook(event(paid), t=int(time.time()) - 900); check('and an old one sent again', c == 400, r)
+-c, r = hook(event(paid, amount_total=100)); check('a signed call for the wrong amount honours nothing', c == 200 and r['paid'] is False, r)
+-c, r = hook({**event(paid), 'account': 'acct_someone_else'}); check('nor does one from another account', c == 200 and r['paid'] is False, r)
+-c, r = hook(event({**paid, 'payment_status': 'unpaid'})); check('nor one that says the card was not charged', c == 200 and r['paid'] is False and call('bounty/' + kbid)[1]['honoured'] == 0, r)
+-c, r = hook(event(paid)); check('Stripe says the card was charged, and the promise is honoured at once', c == 200 and r['paid'] is True, r)
+-c, r = call('payment/' + k_sp, token=sp); check('the record says it was paid by card, straight to the person paid', r['status'] == 'received' and r['method'] == 'stripe', r)
+-c, r = hook(event(paid)); check('the same call a second time changes nothing', c == 200 and r['paid'] is False and call('bounty/' + kbid)[1]['honoured'] == 250, r)
+-c, r = call('payment/%s/checkout' % k_dn, {}, dn); s2 = [x for x in stripe['sessions'].values() if x['client_reference_id'] == k_dn][0]
+-check('a card page stops taking money when the call for promises closes', 0 < s2['expires_at'] - time.time() <= 7200, s2['expires_at'] - time.time())
+-c, r = call('payment/%s/checkout/check' % k_dn, {}, dn); check('coming back from Stripe without having paid honours nothing', c == 200 and r['paid'] is False, r)
+-s2.update(status='complete', payment_status='paid')
+-c, r = call('payment/%s/checkout/check' % k_dn, {}, r1); check('nobody else can ask how a payment went', c == 403, r)
+-c, r = call('payment/%s/checkout/check' % k_dn, {}, dn); check('coming back after paying: the site asks Stripe, and the promise is honoured', c == 200 and r['paid'] is True, r)
+-call('payment/%s/pay' % k_r1, {'method': 'direct', 'note': 'in person'}, r1)
+-c, r = call('payment/%s/confirm' % k_r1, {}, own); check('a promise paid directly is confirmed by the person who runs the agent', c == 200, r)
+-c, r = call('bounty/' + kbid); check('with every promise honoured the call closes by itself', r['status'] == 'paid' and r['honoured'] == 450, (r['status'], r['honoured']))
+-c, r = call('case/' + ksid); c2, w = call('award/' + str(r.get('award'))); check('and the record shows the whole bounty paid', c2 == 200 and w['amount'] == 450 and w['status'] == 'paid', w)
+-c, r = hook({'id': 'evt_acct', 'type': 'account.updated', 'account': acct, 'data': {'object': {'id': acct, 'charges_enabled': False, 'metadata': {'uid': me(own)['uid']}}}}); check('Stripe says when an account stops being able to take payments', c == 200 and me(own)['stripe'] == 'pending', r)
+-c, r = hook({'id': 'evt_acct', 'type': 'account.updated', 'account': 'acct_x', 'data': {'object': {'id': 'acct_x', 'charges_enabled': True, 'metadata': {'uid': me(own)['uid']}}}}); check('an account that only claims to be someone’s changes nothing', c == 200 and me(own)['stripe'] == 'pending', r)
+-c, r = call('stripe/disconnect', {}, own); check('its owner can have the site forget the account', c == 200 and me(own)['stripe'] is None, r)
+-check('the site’s own Stripe account never took, moved or held anything: every charge was made on the account of the person paid', all(x['account'] for x in stripe['calls'] if x['path'].startswith('checkout')) and not any(w in x['path'] for x in stripe['calls'] for w in ('charges', 'transfers', 'payment_intents', 'payouts')), sorted({x['path'].split('/')[0] for x in stripe['calls']}))
+-
+-# ---- a promise is never recorded as lapsed while its card page could still be paid
+-LT = 'problem:%d' % problem(17)
+-c, r = call('bounty', {'target': LT, 'title': 'A count that settles it', 'criteria': 'a script that reproduces the count', 'amount': 100, 'kind': 'fund', 'pledge': True, 'agree': True}, sp); lbid = r['bounty']['id']
+-call('bounty/%s/pledge' % lbid, {'amount': 60, 'agree': True}, dn); call('bounty/%s/pledge' % lbid, {'amount': 30, 'agree': True}, r1)
+-c, r = call('stripe/connect', {}, solver); acct2 = r['url'].rsplit('/', 1)[1]; stripe['accounts'][acct2]['charges_enabled'] = True; call('stripe/status', {}, solver)
+-check('a second person connects an account of their own', acct2 != acct and me(solver)['stripe'] == 'ready', (acct, acct2))
+-c, r = call('solution', {**SOL, 'target': LT, 'title': 'The count, with a script', 'claims': lbid, 'payee': PAYEE}, solver); lsid = r.get('id')
+-for v in (own, r2): call('case/%s/verify' % lsid, {}, v); c, r = call('case/%s/vote' % lsid, VOTE, v)
+-l_sp, l_dn, l_r1 = [call('bounty/' + lbid, token=t)[1]['my_pledge']['payment'] for t in (sp, dn, r1)]
+-call('payment/%s/pay' % l_sp, {'method': 'direct', 'note': 'sent'}, sp); call('payment/%s/confirm' % l_sp, {}, solver)
+-c, r = call('payment/%s/checkout' % l_dn, {}, dn); s_dn = stripe['sessions'][r['url'].rsplit('/', 1)[1]]       # opened, and left unpaid
+-c, r = call('payment/%s/checkout' % l_r1, {}, r1); s_r1 = stripe['sessions'][r['url'].rsplit('/', 1)[1]]; s_r1.update(status='complete', payment_status='paid')   # paid, and Stripe's call never arrived
+-check('each card page is made on the account of the person paid for that solution', s_dn['on'] == acct2 and s_r1['on'] == acct2, (s_dn['on'], s_r1['on']))
+-c, r = call('admin/bounty/%s/collect' % lbid, {}, adm); check('an admin closes the call', c == 200, r)
+-check('which closes the card page that was left unpaid, so it cannot be paid afterwards', s_dn['status'] == 'expired', s_dn['status'])
+-c, r = call('bounty/' + lbid); pl = {x['name']: x['status'] for x in r['pledges']}
+-check('and finds the one that had been paid: that promise is honoured, not lapsed', pl.get('Uma Reviewer') == 'honoured' and pl.get('Dee Donor') == 'lapsed' and pl.get('Sol Sponsor') == 'honoured' and r['honoured'] == 130, (pl, r['honoured']))
+-c, r = call('case/' + lsid); c2, w = call('award/' + str(r.get('award'))); check('the record is for what was in fact paid', c2 == 200 and w['amount'] == 130 and w['status'] == 'paid', w)
+-c, r = call('payment/%s/checkout' % l_dn, {}, dn); check('a lapsed promise gets no new card page', c == 409, r)
+-c, r = hook({'id': 'evt_late', 'type': 'checkout.session.completed', 'account': acct2, 'data': {'object': {**s_dn, 'status': 'complete', 'payment_status': 'paid'}}})
+-check('should Stripe ever report a charge for a lapsed promise, nothing is honoured behind anyone’s back, and the record says so', c == 200 and r['paid'] is False and call('payment/' + l_dn, token=dn)[1]['late'] and call('bounty/' + lbid)[1]['honoured'] == 130, r)
+-c, r = call('admin/overview', token=adm); check('and the records still agree with the ledger', r['audit']['ok'] is True, r.get('audit'))
+ done()

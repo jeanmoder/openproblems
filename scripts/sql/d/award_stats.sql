@@ -1,0 +1,1 @@
+select topic, count(*) awards, count_if(end_date >= current_date) active, sum(amount) filter (where currency = 'USD' and end_date >= current_date) active_usd from academia.awards where topic is not null group by 1

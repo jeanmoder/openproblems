@@ -1,0 +1,162 @@
+rule_type,genbank_text_or_pattern,host_species,host_group,comment
+exact /host or /isolation_source text,aedes albopictus,Aedes albopictus,other,
+exact /host or /isolation_source text,aepyceros melampus,Aepyceros melampus,wild ruminant,
+exact /host or /isolation_source text,anopheles sinensis,Anopheles sinensis,other,
+exact /host or /isolation_source text,armigeres subalbatus,Armigeres subalbatus,other,
+exact /host or /isolation_source text,beef cattle,Bos sp. (unspecified cattle),cattle,
+exact /host or /isolation_source text,biting fly,unidentified biting fly,other,
+exact /host or /isolation_source text,blood of a dog with clinical ehrlichiosis,Canis lupus familiaris,dog,
+exact /host or /isolation_source text,bos indicus,Bos indicus,cattle,
+exact /host or /isolation_source text,bos taurus,Bos taurus,cattle,
+exact /host or /isolation_source text,bos taurus taurus,Bos taurus,cattle,
+exact /host or /isolation_source text,bovine,Bos sp. (unspecified cattle),cattle,
+exact /host or /isolation_source text,bubalus bubalis,Bubalus bubalis,cattle,
+exact /host or /isolation_source text,bubalus bubalis (swamp buffalo),Bubalus bubalis,cattle,
+exact /host or /isolation_source text,buffalo,Bubalus bubalis,cattle,
+exact /host or /isolation_source text,camel,Camelus dromedarius,camel,
+exact /host or /isolation_source text,camelus dromedarius,Camelus dromedarius,camel,
+exact /host or /isolation_source text,camelus sp.,Camelus sp.,camel,
+exact /host or /isolation_source text,canine,Canis lupus familiaris,dog,
+exact /host or /isolation_source text,canine blood,Canis lupus familiaris,dog,
+exact /host or /isolation_source text,canines,Canis lupus familiaris,dog,
+exact /host or /isolation_source text,canis familiaris,Canis lupus familiaris,dog,
+exact /host or /isolation_source text,canis familiaris (dog),Canis lupus familiaris,dog,
+exact /host or /isolation_source text,canis familiaris (domestic dog),Canis lupus familiaris,dog,
+exact /host or /isolation_source text,canis lupus familiaris,Canis lupus familiaris,dog,
+exact /host or /isolation_source text,canis lupus familiaris (dog),Canis lupus familiaris,dog,
+exact /host or /isolation_source text,capra hircus,Capra hircus,sheep/goat,
+exact /host or /isolation_source text,cat,Felis catus,other carnivore,
+exact /host or /isolation_source text,cattle,Bos sp. (unspecified cattle),cattle,
+exact /host or /isolation_source text,cattle blood,Bos sp. (unspecified cattle),cattle,
+exact /host or /isolation_source text,cattle; indigenous,Bos sp. (unspecified cattle),cattle,
+exact /host or /isolation_source text,cerdocyon thous,Cerdocyon thous,other carnivore,
+exact /host or /isolation_source text,cervus elaphus,Cervus elaphus,wild ruminant,
+exact /host or /isolation_source text,cervus elaphus (red deer),Cervus elaphus,wild ruminant,
+exact /host or /isolation_source text,clinical dog blood,Canis lupus familiaris,dog,
+exact /host or /isolation_source text,cow,Bos sp. (unspecified cattle),cattle,
+exact /host or /isolation_source text,culex tritaeniorhynchus,Culex tritaeniorhynchus,other,
+exact /host or /isolation_source text,dasypus,Dasypus sp.,other,
+exact /host or /isolation_source text,dasypus novemcinctus,Dasypus novemcinctus,other,
+exact /host or /isolation_source text,dog,Canis lupus familiaris,dog,
+exact /host or /isolation_source text,dog blood,Canis lupus familiaris,dog,
+exact /host or /isolation_source text,dog with clinical ehrlichiosis,Canis lupus familiaris,dog,
+exact /host or /isolation_source text,dog-blood,Canis lupus familiaris,dog,
+exact /host or /isolation_source text,dog; owned,Canis lupus familiaris,dog,
+exact /host or /isolation_source text,dogs,Canis lupus familiaris,dog,
+exact /host or /isolation_source text,domestic cat,Felis catus,other carnivore,
+exact /host or /isolation_source text,domestic dog,Canis lupus familiaris,dog,
+exact /host or /isolation_source text,domestic dog (canis lupus familiaris),Canis lupus familiaris,dog,
+exact /host or /isolation_source text,felis catus,Felis catus,other carnivore,
+exact /host or /isolation_source text,goat,Capra hircus,sheep/goat,
+exact /host or /isolation_source text,homo sapiens,Homo sapiens,human,
+exact /host or /isolation_source text,horse,Equus caballus,other,
+exact /host or /isolation_source text,horse blood,Equus caballus,other,
+exact /host or /isolation_source text,horse jugular vein blood,Equus caballus,other,
+exact /host or /isolation_source text,human,Homo sapiens,human,
+exact /host or /isolation_source text,myodes glareolus,Myodes glareolus,other,
+exact /host or /isolation_source text,ovis aries,Ovis aries,sheep/goat,
+exact /host or /isolation_source text,red deer blood,Cervus elaphus,wild ruminant,
+exact /host or /isolation_source text,sable antelope,Hippotragus niger,wild ruminant,
+exact /host or /isolation_source text,sable antelope blood,Hippotragus niger,wild ruminant,
+exact /host or /isolation_source text,sheep,Ovis aries,sheep/goat,
+exact /host or /isolation_source text,spanish ibex,Capra pyrenaica,wild ruminant,
+exact /host or /isolation_source text,stray dog,Canis lupus familiaris,dog,
+exact /host or /isolation_source text,sus scrofa,Sus scrofa,other,
+exact /host or /isolation_source text,syncerus caffer,Syncerus caffer,wild ruminant,
+exact /host or /isolation_source text,tabanus megalops,Tabanus megalops,other,
+exact /host or /isolation_source text,vulpes vulpes,Vulpes vulpes,other carnivore,
+exact /host or /isolation_source text,vulpes vulpes (red fox),Vulpes vulpes,other carnivore,
+exact /host or /isolation_source text,white tailed deer,Odocoileus virginianus,wild ruminant,
+regex fallback (dog_substr),\b(dog|canine|canis)\b,Canis lupus familiaris,dog,applied only when no exact match
+regex fallback (cat_substr),\b(cat|felis catus)\b,Felis catus,other carnivore,applied only when no exact match
+regex fallback (fox_substr),\b(fox|vulpes)\b,Vulpes sp.,other carnivore,applied only when no exact match
+regex fallback (hyena_substr),\b(hyena|hyaena|crocuta|parahyaena)\b,Hyaenidae sp.,other carnivore,applied only when no exact match
+regex fallback (cattle_substr),\b(cattle|bovine|bos |cow|calf|calves|buffalo|bubalus)\b,Bos sp. (unspecified cattle),cattle,applied only when no exact match
+regex fallback (sheepgoat_substr),\b(sheep|ovis|goat|capra hircus|caprine|ovine)\b,Ovis/Capra sp.,sheep/goat,applied only when no exact match
+regex fallback (camel_substr),\b(camel|camelus)\b,Camelus dromedarius,camel,applied only when no exact match
+regex fallback (wildrum_substr),\b(deer|cervus|antelope|gazelle|impala|kudu|syncerus|ibex|nanger|tragelaphus|hippotragus)\b,wild ruminant sp.,wild ruminant,applied only when no exact match
+regex fallback (human_substr),\b(human|homo sapiens|patient|veterinarian)\b,Homo sapiens,human,applied only when no exact match
+regex fallback (horse_substr),\b(horse|equus|donkey|equine)\b,Equus sp.,other,applied only when no exact match
+non-informative text,blod,,,treated as host not stated
+non-informative text,blood,,,treated as host not stated
+non-informative text,blood sample,,,treated as host not stated
+non-informative text,cultivated land,,,treated as host not stated
+non-informative text,dairy animal,,,treated as host not stated
+non-informative text,dna,,,treated as host not stated
+non-informative text,domestic animal,,,treated as host not stated
+non-informative text,dried bloodspot,,,treated as host not stated
+non-informative text,edta blood,,,treated as host not stated
+non-informative text,el-gharbia,,,treated as host not stated
+non-informative text,infected blood,,,treated as host not stated
+non-informative text,"jalingo, nigeria",,,treated as host not stated
+non-informative text,lanwr,,,treated as host not stated
+non-informative text,lesion,,,treated as host not stated
+non-informative text,natural / free-living,,,treated as host not stated
+non-informative text,periferal blood,,,treated as host not stated
+non-informative text,riyadh and eastern region,,,treated as host not stated
+non-informative text,spleen,,,treated as host not stated
+non-informative text,total tick specimen,,,treated as host not stated
+non-informative text,whole blood,,,treated as host not stated
+tick species text,amblyomma sculptum,Amblyomma sculptum,tick,sample is a tick; species recorded in tick_species
+tick species text,anocenter nitens,Anocenter nitens,tick,sample is a tick; species recorded in tick_species
+tick species text,boophilus microplus,Rhipicephalus microplus,tick,sample is a tick; species recorded in tick_species
+tick species text,brown dog tick,Rhipicephalus sanguineus s.l.,tick,sample is a tick; species recorded in tick_species
+tick species text,dog tick,Rhipicephalus sanguineus s.l.,tick,sample is a tick; species recorded in tick_species
+tick species text,haemaphysalis cornigera,Haemaphysalis cornigera,tick,sample is a tick; species recorded in tick_species
+tick species text,haemaphysalis lagrangei,Haemaphysalis lagrangei,tick,sample is a tick; species recorded in tick_species
+tick species text,haemaphysalis leachi,Haemaphysalis leachi,tick,sample is a tick; species recorded in tick_species
+tick species text,haemaphysalis longicornis,Haemaphysalis longicornis,tick,sample is a tick; species recorded in tick_species
+tick species text,hyalomma dromedarii,Hyalomma dromedarii,tick,sample is a tick; species recorded in tick_species
+tick species text,hyalomma excavatum,Hyalomma excavatum,tick,sample is a tick; species recorded in tick_species
+tick species text,hyalomma lusitanicum,Hyalomma lusitanicum,tick,sample is a tick; species recorded in tick_species
+tick species text,hyalomma marginatum marginatum,Hyalomma marginatum,tick,sample is a tick; species recorded in tick_species
+tick species text,ixodes persulcatus,Ixodes persulcatus,tick,sample is a tick; species recorded in tick_species
+tick species text,ixodes trianguliceps,Ixodes trianguliceps,tick,sample is a tick; species recorded in tick_species
+tick species text,r. microplus,Rhipicephalus microplus,tick,sample is a tick; species recorded in tick_species
+tick species text,rhipcephalus sanguineus sensu stricto,Rhipicephalus sanguineus s.s.,tick,sample is a tick; species recorded in tick_species
+tick species text,rhipicephalus bursa,Rhipicephalus bursa,tick,sample is a tick; species recorded in tick_species
+tick species text,rhipicephalus decoloratus,Rhipicephalus decoloratus,tick,sample is a tick; species recorded in tick_species
+tick species text,rhipicephalus decoloratus (tick),Rhipicephalus decoloratus,tick,sample is a tick; species recorded in tick_species
+tick species text,rhipicephalus evertsi,Rhipicephalus evertsi,tick,sample is a tick; species recorded in tick_species
+tick species text,rhipicephalus linnaei,Rhipicephalus linnaei,tick,sample is a tick; species recorded in tick_species
+tick species text,rhipicephalus microplus,Rhipicephalus microplus,tick,sample is a tick; species recorded in tick_species
+tick species text,rhipicephalus microplus (tick),Rhipicephalus microplus,tick,sample is a tick; species recorded in tick_species
+tick species text,rhipicephalus sanguineus,Rhipicephalus sanguineus s.l.,tick,sample is a tick; species recorded in tick_species
+tick species text,rhipicephalus sanguineus (tick),Rhipicephalus sanguineus s.l.,tick,sample is a tick; species recorded in tick_species
+tick species text,rhipicephalus sanguineus s.l.,Rhipicephalus sanguineus s.l.,tick,sample is a tick; species recorded in tick_species
+tick species text,rhipicephalus sanguineus sensu lato,Rhipicephalus sanguineus s.l.,tick,sample is a tick; species recorded in tick_species
+tick species text,rhipicephalus sanguineus sensu stricto,Rhipicephalus sanguineus s.s.,tick,sample is a tick; species recorded in tick_species
+tick species text,rhipicephalus sanguineus ticks,Rhipicephalus sanguineus s.l.,tick,sample is a tick; species recorded in tick_species
+tick species text,rhipicephalus sp.,Rhipicephalus sp.,tick,sample is a tick; species recorded in tick_species
+tick species text,rhipicephalus sp. (tick),Rhipicephalus sp.,tick,sample is a tick; species recorded in tick_species
+tick species text,rhipicephalus turanicus,Rhipicephalus turanicus,tick,sample is a tick; species recorded in tick_species
+tick species text,rhipisephalus microplus,Rhipicephalus microplus,tick,sample is a tick; species recorded in tick_species
+tick species text,rhipisephalus microplus (tick),Rhipicephalus microplus,tick,sample is a tick; species recorded in tick_species
+tick species text,tick,"tick, species not stated",tick,sample is a tick; species recorded in tick_species
+tick species text,tick body,"tick, species not stated",tick,sample is a tick; species recorded in tick_species
+tick species text,ticks,"tick, species not stated",tick,sample is a tick; species recorded in tick_species
+tick species text,total tick,"tick, species not stated",tick,sample is a tick; species recorded in tick_species
+tick species text,whole tick specimen,"tick, species not stated",tick,sample is a tick; species recorded in tick_species
+non-tick arthropod keyword,anopheles,,other,"mosquito / fly / flea / louse: counted as 'other', not 'tick'"
+non-tick arthropod keyword,armigeres,,other,"mosquito / fly / flea / louse: counted as 'other', not 'tick'"
+non-tick arthropod keyword,culex,,other,"mosquito / fly / flea / louse: counted as 'other', not 'tick'"
+non-tick arthropod keyword,aedes,,other,"mosquito / fly / flea / louse: counted as 'other', not 'tick'"
+non-tick arthropod keyword,tabanus,,other,"mosquito / fly / flea / louse: counted as 'other', not 'tick'"
+non-tick arthropod keyword,mosquito,,other,"mosquito / fly / flea / louse: counted as 'other', not 'tick'"
+non-tick arthropod keyword,flea,,other,"mosquito / fly / flea / louse: counted as 'other', not 'tick'"
+non-tick arthropod keyword,pulex,,other,"mosquito / fly / flea / louse: counted as 'other', not 'tick'"
+non-tick arthropod keyword,ctenocephalides,,other,"mosquito / fly / flea / louse: counted as 'other', not 'tick'"
+non-tick arthropod keyword,louse,,other,"mosquito / fly / flea / louse: counted as 'other', not 'tick'"
+non-tick arthropod keyword,lice,,other,"mosquito / fly / flea / louse: counted as 'other', not 'tick'"
+non-tick arthropod keyword,biting fly,,other,"mosquito / fly / flea / louse: counted as 'other', not 'tick'"
+organism is not an Anaplasma,rhipicephalus,,,record is the host's or vector's own gene; excluded from all counts
+organism is not an Anaplasma,haemaphysalis,,,record is the host's or vector's own gene; excluded from all counts
+organism is not an Anaplasma,hyalomma,,,record is the host's or vector's own gene; excluded from all counts
+organism is not an Anaplasma,ixodes,,,record is the host's or vector's own gene; excluded from all counts
+organism is not an Anaplasma,amblyomma,,,record is the host's or vector's own gene; excluded from all counts
+organism is not an Anaplasma,dermacentor,,,record is the host's or vector's own gene; excluded from all counts
+organism is not an Anaplasma,boophilus,,,record is the host's or vector's own gene; excluded from all counts
+organism is not an Anaplasma,canis,,,record is the host's or vector's own gene; excluded from all counts
+organism is not an Anaplasma,bos ,,,record is the host's or vector's own gene; excluded from all counts
+organism is not an Anaplasma,bubalus,,,record is the host's or vector's own gene; excluded from all counts
+organism is not an Anaplasma,homo sapiens,,,record is the host's or vector's own gene; excluded from all counts

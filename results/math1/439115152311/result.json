@@ -1,0 +1,60 @@
+{
+  "pid": 439115152311,
+  "status": "already solved elsewhere",
+  "headline": "True, and implied by a 2025 theorem: Theorem A of arXiv:2508.03851 (almost simple groups have no two non-trivial classes of coprime sizes) makes the conjugacy class graph of S_n complete for n >= 5, hence non-planar; that paper does not state this. Added here: an elementary proof (the cycle types (3), (4), (5), (3,2) and (4,2) [(2) when n = 5] give five classes of even size, i.e. a K5), the 'if and only if' (planar for n <= 4), machine checks, and a counterexample (S_5 x S_7, class sizes 10 and 21) to the same authors' later conjecture that the graph of S_n x S_m is complete for n, m >= 5.",
+  "numbers": {
+    "witness_class_sizes_n5": [
+      20,
+      30,
+      24,
+      20,
+      10
+    ],
+    "witness_checked_for_n": "5..400",
+    "lemma1_cycle_types_checked_n_le_30": 25447,
+    "networkx_planarity_n": {
+      "3": true,
+      "4": true,
+      "5..12": false
+    },
+    "graph_complete_for_n": "5..30 (computed)",
+    "vertices_edges_n30": [
+      5603,
+      15694003
+    ],
+    "definition_check_Dn_nonplanar": "n = 8 and n >= 11 (n <= 24 checked)",
+    "definition_check_Q4n_nonplanar": "n = 4 and n >= 6 (n <= 24 checked)",
+    "byproduct_S5xS7_coprime_class_sizes": [
+      10,
+      21
+    ],
+    "verify_seconds": 0.7
+  },
+  "sources": [
+    "https://doi.org/10.37256/cm.5120243875 (source paper; abstract via https://api.crossref.org/works/10.37256/cm.5120243875; PDF returned HTTP 403)",
+    "https://arxiv.org/abs/2508.03851 (Camina et al., Theorem A: almost simple groups have no two non-trivial classes of coprime sizes)",
+    "https://doi.org/10.56827/SEAJMMS.2025.2103.14 (follow-up by the same authors; product conjecture refuted as a by-product)",
+    "https://doi.org/10.37394/23206.2024.23.48 (citing work, abstract only)",
+    "https://doi.org/10.37905/jjom.v7i2.32926 (citing work, abstract only)"
+  ],
+  "limits": [
+    "Body of the source paper not read (publisher returned HTTP 403); definition and conjecture taken from the abstract and validated by reproducing its D_n and Q_4n statements.",
+    "The earlier settlement is implicit: arXiv:2508.03851 does not mention S_n or planarity; its proof uses the classification of finite simple groups. Completeness for all n >= 5 is cited, not proved here; computed for n <= 30.",
+    "GitHub hits were judged by title only.",
+    "Not reviewed by a specialist."
+  ],
+  "title": "The conjugacy class graph of the symmetric group S_n is non-planar exactly when n ≥ 5",
+  "checked": "The agent's verify.py passes. Checked again in a second pass: the elementary proof was read and is correct; the graphs were rebuilt from scratch for n = 3 to 9 with independent code (planar for 3 and 4, complete and non-planar from 5); the by-product (classes of sizes 10 and 21 in S_5 × S_7) was recomputed. The 2025 preprint was not opened by the second pass.",
+  "date": "2026-11-27",
+  "by": "AI agent",
+  "adds": "A ten-line proof that needs no classification of finite simple groups, and the exact threshold. A second conjecture by the same authors (the class graph of S_n × S_m is complete for n, m ≥ 5) is false: S_5 × S_7 has classes of coprime sizes 10 and 21.",
+  "earlier": [
+    {
+      "date": "2025-08",
+      "who": "Camina, Maróti, Pacifici, Parker, Rekvényi, Saunders, Sotomayor, Tracey, van Beek",
+      "where": "arXiv:2508.03851, Theorem A",
+      "what": "Almost simple groups have no two non-trivial classes of coprime sizes, which makes the graph complete for n ≥ 5; the paper does not mention this conjecture",
+      "url": "https://arxiv.org/abs/2508.03851"
+    }
+  ]
+}

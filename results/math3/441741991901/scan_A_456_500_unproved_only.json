@@ -1,0 +1,1 @@
+{"region": "A", "from": 456, "to": 500, "mode": "unproved_only", "pairs_nk_examined": 3490, "polynomial_triples_checked": 6175, "min_coefficient_found": 0, "max_degree": 60960, "negative": [], "seconds": 746.9}

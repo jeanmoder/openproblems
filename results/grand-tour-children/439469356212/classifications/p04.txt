@@ -1,0 +1,20 @@
+61|1730|N|0|||none||The stated age (eighteen) is the subject's own; no accompanying minor.
+62|1937|N|0|||none||Stated ages are those of adults.
+63|654|E|0|self|tour|age_stated|654;654.1;654.2;401.1;401.2;401.3|The subject set out at sixteen and has an entry with birth year; twin daughters born at Florence in 1794 and the Hill sisters all have entries.
+64|1946|N|0|||none||The age of thirteen refers to an event in England before the tour.
+65|2574|E|0|own|tour|age_stated|2574.2|Fourteen-year-old daughter has an entry with birth year.
+66|3185|N|0|||none||The thirteen-year-old bride stayed behind; the subject travelled at twenty.
+67|2057|E|0|own|tour|age_stated|4932|Fourteen-year-old daughter has an entry with birth year.
+68|423|N|0|||none||Children are listed as at 1731, in England.
+69|4656|E|0|self|tour|kin_word|4656|The subject was in Italy with his parents as a small child; he has an entry with birth year.
+70|5257|E|0|own|resident|age_stated|5257.2;5257.3|Eight-year-old son and a son born at Florence in 1794 have entries.
+71|334|N|0|||none||The eleven-year-old was in England; the youth at Venice is a local.
+72|3799|E|0|self|tour|age_stated|3799;2363|The subject left for the Continent at seventeen (the travel table starts at his arrival in Italy two years later); his son has an entry.
+73|1701|N|0|||none||'Family' is lineage.
+74|5278|E|0|own|tour|family_word|5278.2|Family consisted of husband, wife and one daughter, who has an entry (no birth year).
+75|5267|E|0|own|resident|kin_word|5262;5263;5267.2;5267.4;5267.5|All five daughters have entries (three without birth years).
+76|698|E|0|other|tour|family_word|1932;1932.1;1932.2;1933|The Gibbes family met in Florence all have entries.
+77|1283|E|0|own|tour|kin_word|1283.2|The son taken to Italy in 1750 has an entry (no birth year); 'at least one' son is the source's wording.
+78|87|U|1|own|tour|family_word|87.1|Travelling in 1796 'with his wife and family'; who the family were is not stated; only the wife has an entry.
+79|5213|N|0|||none||Adult patron's son with an entry; the other hit is a picture title.
+80|2754|N|0|||none||Picture titles and an Italian painter's pupil.

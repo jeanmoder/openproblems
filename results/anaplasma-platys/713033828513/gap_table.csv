@@ -1,0 +1,88 @@
+kind,review_label,normalised,country,status,n_sequences_any_marker,n_16S,n_groEL,n_gltA,markers_missing,accessions
+vertebrate host,Domestic dog,dog,Egypt,has sequence,8,6,0,0,groEL;gltA,LC632659;MN625936;MN626395;MZ068099;OL742715;QB266769;QB266770;QB266771
+vertebrate host,Domestic dog,dog,Algeria,has sequence,2,0,0,0,16S rRNA;groEL;gltA,KM021427;KM021428
+vertebrate host,Domestic dog,dog,Angola,has sequence,5,5,0,0,groEL;gltA,KX082895;KX082896;KX082897;KX082898;KX082899
+vertebrate host,Domestic dog,dog,Ghana,NO SEQUENCE,0,0,0,0,16S rRNA;groEL;gltA,
+vertebrate host,Domestic dog,dog,Senegal,has sequence,1,0,0,0,16S rRNA;groEL;gltA,MN284923
+vertebrate host,Domestic dog,dog,Zambia,has sequence,10,3,2,5,,LC269820;LC269821;LC269822;LC269824;LC269825;LC269826;LC269827;LC373037;LC373039;LC373040
+vertebrate host,Domestic dog,dog,South Africa,has sequence,10,9,0,1,groEL,MK804081;MK814413;MK814414;MK814415;MK814416;MK814417;MK814418;MK814419;MK814420;MK814421
+vertebrate host,Domestic dog,dog,Cape Verde,has sequence,7,7,0,0,groEL;gltA,GQ395383;GQ395384;GQ395385;PP940137;PQ067363;PQ067364;PQ067365
+vertebrate host,Domestic dog,dog,Malawi,has sequence,2,0,1,1,16S rRNA,LC556382;LC556384
+vertebrate host,Domestic dog,dog,Nigeria,NO SEQUENCE,0,0,0,0,16S rRNA;groEL;gltA,
+vertebrate host,Domestic dog,dog,Cote d'Ivoire,NO SEQUENCE,0,0,0,0,16S rRNA;groEL;gltA,
+vertebrate host,Domestic dog,dog,Kenya,NO SEQUENCE,0,0,0,0,16S rRNA;groEL;gltA,
+vertebrate host,Domestic dog,dog,Uganda,NO SEQUENCE,0,0,0,0,16S rRNA;groEL;gltA,
+vertebrate host,Domestic dog,dog,Sudan,NO SEQUENCE,0,0,0,0,16S rRNA;groEL;gltA,
+vertebrate host,Domestic dog,dog,Democratic Republic of the Congo,NO SEQUENCE,0,0,0,0,16S rRNA;groEL;gltA,
+vertebrate host,Domestic dog,dog,Tunisia,has sequence,11,10,1,0,gltA,EU781696;EU781697;EU781698;EU781699;EU781700;EU781701;EU781702;EU781703;EU781704;EU781705;MT576978
+vertebrate host,Domestic dog,dog,Chad,NO SEQUENCE,0,0,0,0,16S rRNA;groEL;gltA,
+vertebrate host,Domestic dog,dog,Gabon,NO SEQUENCE,0,0,0,0,16S rRNA;groEL;gltA,
+vertebrate host,Domestic dog,dog,Ethiopia,has sequence,6,0,6,0,16S rRNA;gltA,OQ319093;OQ319102;OQ319105;OQ319106;OQ319107;OQ319113
+vertebrate host,Domestic dog,dog,Mauritius,NO SEQUENCE,0,0,0,0,16S rRNA;groEL;gltA,
+vertebrate host,Human,human,South Africa,NO SEQUENCE,0,0,0,0,16S rRNA;groEL;gltA,
+vertebrate host,Cattle,cattle,Cameroon,NO SEQUENCE,0,0,0,0,16S rRNA;groEL;gltA,
+vertebrate host,Cattle,cattle,Angola,NO SEQUENCE,0,0,0,0,16S rRNA;groEL;gltA,
+vertebrate host,Cattle,cattle,Kenya,has sequence,25,25,0,0,groEL;gltA,MT163376;MT163377;MT163378;MT163379;MT163380;MT163381;MT163382;MT163383;MT163384;MT163385;MT163386;MT163387
+vertebrate host,Cattle,cattle,Morocco,NO SEQUENCE,0,0,0,0,16S rRNA;groEL;gltA,
+vertebrate host,Cattle,cattle,Zambia,NO SEQUENCE,0,0,0,0,16S rRNA;groEL;gltA,
+vertebrate host,Cattle,cattle,Nigeria,has sequence,21,16,5,0,gltA,KJ095112;KJ095113;OK663642;OK663643;OK663644;OK663645;OK668839;OK668840;OK668841;OK668842;OK668843;OK668844
+vertebrate host,Cattle,cattle,Mozambique,has sequence,1,0,1,0,16S rRNA;gltA,MG763748
+vertebrate host,Cattle,cattle,Egypt,has sequence,8,1,7,0,gltA,MN202017;MN202018;MN202019;MN202020;MN202021;MN202022;MN202023;OL721670
+vertebrate host,Cattle,cattle,Algeria,has sequence,2,1,0,0,groEL;gltA,KM021419;KM401447
+vertebrate host,Cattle,cattle,Senegal,has sequence,7,0,3,3,16S rRNA,MN284927;OP573278;OP573279;OP573280;OP654651;OP654652;OP654653
+vertebrate host,Cattle,cattle,South Africa,has sequence,6,6,0,0,groEL;gltA,MK814448;MK814449;PX658371;PX658387;PX658390;PX658392
+vertebrate host,Cattle,cattle,Uganda,NO SEQUENCE,0,0,0,0,16S rRNA;groEL;gltA,
+vertebrate host,Cattle,cattle,Tunisia,has sequence,2,0,2,0,16S rRNA;gltA,KX650588;KX650589
+vertebrate host,Sheep,sheep/goat,Senegal,has sequence,86,0,43,41,16S rRNA,MN284925;MN284926;OP573281;OP573282;OP573283;OP573284;OP573285;OP573286;OP573287;OP573288;OP573289;OP573290
+vertebrate host,Sheep,sheep/goat,Egypt,NO SEQUENCE,0,0,0,0,16S rRNA;groEL;gltA,
+vertebrate host,Sheep,sheep/goat,Kenya,has sequence,1,1,0,0,groEL;gltA,KU569704
+vertebrate host,Sheep,sheep/goat,Tunisia,has sequence,33,0,33,0,16S rRNA;gltA,KX650590;KX650591;KX650592;KX650593;KX650594;KX650595;KX650596;KX650597;KX650598;KX650599;KX650600;KX650601
+vertebrate host,Sheep,sheep/goat,South Africa,NO SEQUENCE,0,0,0,0,16S rRNA;groEL;gltA,
+vertebrate host,Goat,sheep/goat,Kenya,has sequence,1,1,0,0,groEL;gltA,KU569704
+vertebrate host,Goat,sheep/goat,Senegal,has sequence,86,0,43,41,16S rRNA,MN284925;MN284926;OP573281;OP573282;OP573283;OP573284;OP573285;OP573286;OP573287;OP573288;OP573289;OP573290
+vertebrate host,Goat,sheep/goat,Tunisia,has sequence,33,0,33,0,16S rRNA;gltA,KX650590;KX650591;KX650592;KX650593;KX650594;KX650595;KX650596;KX650597;KX650598;KX650599;KX650600;KX650601
+vertebrate host,Camel,camel,Egypt,has sequence,25,0,11,11,16S rRNA,LC592667;LC592668;LC592669;LC592670;LC592671;LC592672;LC592673;LC592674;LC592675;LC592676;LC592677;LC592678
+vertebrate host,Camel,camel,Algeria,NO SEQUENCE,0,0,0,0,16S rRNA;groEL;gltA,
+vertebrate host,Camel,camel,Nigeria,has sequence,2,2,0,0,groEL;gltA,KJ832066;KJ832067
+vertebrate host,Camel,camel,Tunisia,has sequence,60,17,39,4,,MH510072;MH510073;MH510074;MH510075;MH510076;MH510077;MH510078;MH510079;MH510080;MH510081;MH510082;MH510083
+vertebrate host,Sable antelope,wild ruminant,Zambia,has sequence,2,2,0,0,groEL;gltA,LC705267;LC705268
+vertebrate host,Grant's gazelle,wild ruminant,Kenya,NO SEQUENCE,0,0,0,0,16S rRNA;groEL;gltA,
+vertebrate host,Impala,wild ruminant,South Africa,has sequence,9,9,0,0,groEL;gltA,OQ909452;OQ909453;OQ909454;OQ909458;OQ909459;OQ909468;OQ909471;OQ909474;OQ909486
+vertebrate host,African buffalo,wild ruminant,Mozambique,NO SEQUENCE,0,0,0,0,16S rRNA;groEL;gltA,
+vertebrate host,African buffalo,wild ruminant,Egypt,NO SEQUENCE,0,0,0,0,16S rRNA;groEL;gltA,
+vertebrate host,African buffalo,wild ruminant,South Africa,has sequence,9,9,0,0,groEL;gltA,OQ909452;OQ909453;OQ909454;OQ909458;OQ909459;OQ909468;OQ909471;OQ909474;OQ909486
+vertebrate host,Kudu,wild ruminant,South Africa,has sequence,9,9,0,0,groEL;gltA,OQ909452;OQ909453;OQ909454;OQ909458;OQ909459;OQ909468;OQ909471;OQ909474;OQ909486
+vertebrate host,Zebra,other,South Africa,NO SEQUENCE,0,0,0,0,16S rRNA;groEL;gltA,
+vertebrate host,Warthog,other,South Africa,NO SEQUENCE,0,0,0,0,16S rRNA;groEL;gltA,
+vertebrate host,Elephant,other,South Africa,NO SEQUENCE,0,0,0,0,16S rRNA;groEL;gltA,
+vertebrate host,Lion,other carnivore,South Africa,NO SEQUENCE,0,0,0,0,16S rRNA;groEL;gltA,
+vertebrate host,Leopard,other carnivore,South Africa,NO SEQUENCE,0,0,0,0,16S rRNA;groEL;gltA,
+vertebrate host,Bat-eared fox,other carnivore,Namibia,NO SEQUENCE,0,0,0,0,16S rRNA;groEL;gltA,
+vertebrate host,Brown hyena,other carnivore,Namibia,NO SEQUENCE,0,0,0,0,16S rRNA;groEL;gltA,
+vertebrate host,Spotted hyena,other carnivore,Namibia,NO SEQUENCE,0,0,0,0,16S rRNA;groEL;gltA,
+vector,R. sanguineus s.l. (from Dog),Rhipicephalus sanguineus s.l.,Tunisia,NO SEQUENCE,0,0,0,0,16S rRNA;groEL;gltA,
+vector,R. sanguineus s.l. (from Cattle),Rhipicephalus sanguineus s.l.,Cameroon,NO SEQUENCE,0,0,0,0,16S rRNA;groEL;gltA,
+vector,R. sanguineus s.l. (from Dog),Rhipicephalus sanguineus s.l.,Democratic Republic of the Congo,NO SEQUENCE for this species (country has 1 tick records with species not stated),0,0,0,0,16S rRNA;groEL;gltA,
+vector,R. sanguineus s.l. (from Dog),Rhipicephalus sanguineus s.l.,Malawi,has sequence,3,0,0,0,16S rRNA;groEL;gltA,OQ786049;OQ786050;OQ786051
+vector,R. sanguineus s.l. (from Dog),Rhipicephalus sanguineus s.l.,South Africa,has sequence,2,2,0,0,groEL;gltA,PQ508361;PX591181
+vector,R. sanguineus s.l. (from Dog),Rhipicephalus sanguineus s.l.,Morocco,NO SEQUENCE,0,0,0,0,16S rRNA;groEL;gltA,
+vector,R. sanguineus s.l. (from Dog),Rhipicephalus sanguineus s.l.,Cote d'Ivoire,NO SEQUENCE,0,0,0,0,16S rRNA;groEL;gltA,
+vector,R. sanguineus s.l. (from Dog),Rhipicephalus sanguineus s.l.,Algeria,NO SEQUENCE,0,0,0,0,16S rRNA;groEL;gltA,
+vector,R. annulatus (from Cattle),Rhipicephalus annulatus,Egypt,NO SEQUENCE,0,0,0,0,16S rRNA;groEL;gltA,
+vector,R. annulatus (from Cattle),Rhipicephalus annulatus,Algeria,NO SEQUENCE,0,0,0,0,16S rRNA;groEL;gltA,
+vector,R. annulatus (from Donkey),Rhipicephalus annulatus,Egypt,NO SEQUENCE,0,0,0,0,16S rRNA;groEL;gltA,
+vector,R. pulchellus (from Livestock),Rhipicephalus pulchellus,Kenya,NO SEQUENCE,0,0,0,0,16S rRNA;groEL;gltA,
+vector,R. pravus (from Livestock),Rhipicephalus pravus,Kenya,NO SEQUENCE,0,0,0,0,16S rRNA;groEL;gltA,
+vector,R. evertsi evertsi (from Livestock),Rhipicephalus evertsi,Kenya,has sequence,2,2,0,0,groEL;gltA,OL451873;OL451874
+vector,R. microplus (from Cattle),Rhipicephalus microplus,Guinea,NO SEQUENCE,0,0,0,0,16S rRNA;groEL;gltA,
+vector,R. microplus (from Cattle),Rhipicephalus microplus,Cameroon,NO SEQUENCE,0,0,0,0,16S rRNA;groEL;gltA,
+vector,R. camicasi (from Dog),Rhipicephalus camicasi,Kenya,NO SEQUENCE,0,0,0,0,16S rRNA;groEL;gltA,
+vector,R. humeralis (from Dog),Rhipicephalus humeralis,Cote d'Ivoire,NO SEQUENCE,0,0,0,0,16S rRNA;groEL;gltA,
+vector,R. simus (from Dog),Rhipicephalus simus,Cote d'Ivoire,NO SEQUENCE,0,0,0,0,16S rRNA;groEL;gltA,
+vector,Hae. leachi (from Dog),Haemaphysalis leachi,Uganda,NO SEQUENCE,0,0,0,0,16S rRNA;groEL;gltA,
+vector,Hae. leachi (from Dog),Haemaphysalis leachi,Cote d'Ivoire,NO SEQUENCE,0,0,0,0,16S rRNA;groEL;gltA,
+vector,Hy. excavatum (from Cattle),Hyalomma excavatum,Egypt,NO SEQUENCE,0,0,0,0,16S rRNA;groEL;gltA,
+vector,Hy. dromedarii (from Camel),Hyalomma dromedarii,Algeria,NO SEQUENCE,0,0,0,0,16S rRNA;groEL;gltA,
+vector,C. felis felis (flea) (from Environment),Ctenocephalides felis felis,Ethiopia,NO SEQUENCE,0,0,0,0,16S rRNA;groEL;gltA,
+vector,P. irritans (flea) (from Environment),Pulex irritans,Ethiopia,NO SEQUENCE,0,0,0,0,16S rRNA;groEL;gltA,
+vector,C. felis canis (flea) (from Environment),Ctenocephalides felis canis,Ethiopia,NO SEQUENCE,0,0,0,0,16S rRNA;groEL;gltA,

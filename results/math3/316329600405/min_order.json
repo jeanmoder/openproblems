@@ -1,0 +1,5375 @@
+{
+ "class_counts": {
+  "1": 1,
+  "2": 1,
+  "3": 2,
+  "4": 4,
+  "5": 12,
+  "6": 56,
+  "7": 456
+ },
+ "max_inv_by_order_n_le_6": {
+  "1": 0,
+  "2": 0,
+  "3": 1,
+  "4": 1,
+  "5": 2,
+  "6": 2
+ },
+ "n7_classes_inv_ge_3": 22,
+ "n8_labelled_examined": 58368,
+ "n8_labelled_inv_ge_3": 24464,
+ "n8_classes_inv_ge_3": 2892,
+ "histogram": {
+  "n=7 inv=3": 22,
+  "n=8 inv=3": 2892
+ },
+ "exceptions": [
+  {
+   "code": 18631,
+   "n": 8,
+   "inv": 3,
+   "decycling_3_families_unordered": 238,
+   "inv_C3_dijoin_le_3": true,
+   "witness": [
+    [
+     11,
+     112,
+     123
+    ],
+    [
+     0,
+     7,
+     7
+    ]
+   ]
+  },
+  {
+   "code": 18662,
+   "n": 8,
+   "inv": 3,
+   "decycling_3_families_unordered": 278,
+   "inv_C3_dijoin_le_3": true,
+   "witness": [
+    [
+     11,
+     50,
+     57
+    ],
+    [
+     0,
+     7,
+     7
+    ]
+   ]
+  },
+  {
+   "code": 20717,
+   "n": 8,
+   "inv": 3,
+   "decycling_3_families_unordered": 286,
+   "inv_C3_dijoin_le_3": true,
+   "witness": [
+    [
+     31,
+     229,
+     250
+    ],
+    [
+     0,
+     7,
+     7
+    ]
+   ]
+  },
+  {
+   "code": 35148,
+   "n": 8,
+   "inv": 3,
+   "decycling_3_families_unordered": 310,
+   "inv_C3_dijoin_le_3": true,
+   "witness": [
+    [
+     35,
+     69,
+     102
+    ],
+    [
+     0,
+     7,
+     7
+    ]
+   ]
+  },
+  {
+   "code": 35275,
+   "n": 8,
+   "inv": 3,
+   "decycling_3_families_unordered": 302,
+   "inv_C3_dijoin_le_3": true,
+   "witness": [
+    [
+     27,
+     104,
+     115
+    ],
+    [
+     0,
+     7,
+     7
+    ]
+   ]
+  },
+  {
+   "code": 35289,
+   "n": 8,
+   "inv": 3,
+   "decycling_3_families_unordered": 270,
+   "inv_C3_dijoin_le_3": true,
+   "witness": [
+    [
+     63,
+     76,
+     115
+    ],
+    [
+     0,
+     7,
+     7
+    ]
+   ]
+  },
+  {
+   "code": 35417,
+   "n": 8,
+   "inv": 3,
+   "decycling_3_families_unordered": 318,
+   "inv_C3_dijoin_le_3": true,
+   "witness": [
+    [
+     61,
+     76,
+     113
+    ],
+    [
+     0,
+     7,
+     7
+    ]
+   ]
+  },
+  {
+   "code": 35532,
+   "n": 8,
+   "inv": 3,
+   "decycling_3_families_unordered": 318,
+   "inv_C3_dijoin_le_3": true,
+   "witness": [
+    [
+     61,
+     91,
+     102
+    ],
+    [
+     0,
+     7,
+     7
+    ]
+   ]
+  },
+  {
+   "code": 35545,
+   "n": 8,
+   "inv": 3,
+   "decycling_3_families_unordered": 326,
+   "inv_C3_dijoin_le_3": true,
+   "witness": [
+    [
+     61,
+     76,
+     113
+    ],
+    [
+     0,
+     7,
+     7
+    ]
+   ]
+  },
+  {
+   "code": 35558,
+   "n": 8,
+   "inv": 3,
+   "decycling_3_families_unordered": 310,
+   "inv_C3_dijoin_le_3": true,
+   "witness": [
+    [
+     27,
+     41,
+     50
+    ],
+    [
+     0,
+     7,
+     7
+    ]
+   ]
+  },
+  {
+   "code": 36171,
+   "n": 8,
+   "inv": 3,
+   "decycling_3_families_unordered": 294,
+   "inv_C3_dijoin_le_3": true,
+   "witness": [
+    [
+     27,
+     104,
+     115
+    ],
+    [
+     0,
+     7,
+     7
+    ]
+   ]
+  },
+  {
+   "code": 36179,
+   "n": 8,
+   "inv": 3,
+   "decycling_3_families_unordered": 294,
+   "inv_C3_dijoin_le_3": true,
+   "witness": [
+    [
+     61,
+     88,
+     101
+    ],
+    [
+     0,
+     7,
+     7
+    ]
+   ]
+  },
+  {
+   "code": 36188,
+   "n": 8,
+   "inv": 3,
+   "decycling_3_families_unordered": 278,
+   "inv_C3_dijoin_le_3": true,
+   "witness": [
+    [
+     35,
+     70,
+     101
+    ],
+    [
+     0,
+     7,
+     7
+    ]
+   ]
+  },
+  {
+   "code": 36196,
+   "n": 8,
+   "inv": 3,
+   "decycling_3_families_unordered": 302,
+   "inv_C3_dijoin_le_3": true,
+   "witness": [
+    [
+     21,
+     35,
+     54
+    ],
+    [
+     0,
+     7,
+     7
+    ]
+   ]
+  },
+  {
+   "code": 36426,
+   "n": 8,
+   "inv": 3,
+   "decycling_3_families_unordered": 318,
+   "inv_C3_dijoin_le_3": true,
+   "witness": [
+    [
+     27,
+     106,
+     113
+    ],
+    [
+     0,
+     7,
+     7
+    ]
+   ]
+  },
+  {
+   "code": 36468,
+   "n": 8,
+   "inv": 3,
+   "decycling_3_families_unordered": 310,
+   "inv_C3_dijoin_le_3": true,
+   "witness": [
+    [
+     13,
+     22,
+     27
+    ],
+    [
+     0,
+     7,
+     7
+    ]
+   ]
+  },
+  {
+   "code": 37605,
+   "n": 8,
+   "inv": 3,
+   "decycling_3_families_unordered": 326,
+   "inv_C3_dijoin_le_3": true,
+   "witness": [
+    [
+     27,
+     234,
+     241
+    ],
+    [
+     0,
+     7,
+     7
+    ]
+   ]
+  },
+  {
+   "code": 37610,
+   "n": 8,
+   "inv": 3,
+   "decycling_3_families_unordered": 294,
+   "inv_C3_dijoin_le_3": true,
+   "witness": [
+    [
+     27,
+     235,
+     240
+    ],
+    [
+     0,
+     7,
+     7
+    ]
+   ]
+  },
+  {
+   "code": 37624,
+   "n": 8,
+   "inv": 3,
+   "decycling_3_families_unordered": 302,
+   "inv_C3_dijoin_le_3": true,
+   "witness": [
+    [
+     27,
+     235,
+     240
+    ],
+    [
+     0,
+     7,
+     7
+    ]
+   ]
+  },
+  {
+   "code": 37864,
+   "n": 8,
+   "inv": 3,
+   "decycling_3_families_unordered": 302,
+   "inv_C3_dijoin_le_3": true,
+   "witness": [
+    [
+     62,
+     221,
+     227
+    ],
+    [
+     0,
+     7,
+     7
+    ]
+   ]
+  },
+  {
+   "code": 38121,
+   "n": 8,
+   "inv": 3,
+   "decycling_3_families_unordered": 310,
+   "inv_C3_dijoin_le_3": true,
+   "witness": [
+    [
+     7,
+     218,
+     221
+    ],
+    [
+     0,
+     7,
+     7
+    ]
+   ]
+  },
+  {
+   "code": 38505,
+   "n": 8,
+   "inv": 3,
+   "decycling_3_families_unordered": 318,
+   "inv_C3_dijoin_le_3": true,
+   "witness": [
+    [
+     62,
+     206,
+     240
+    ],
+    [
+     0,
+     7,
+     7
+    ]
+   ]
+  },
+  {
+   "code": 38520,
+   "n": 8,
+   "inv": 3,
+   "decycling_3_families_unordered": 270,
+   "inv_C3_dijoin_le_3": true,
+   "witness": [
+    [
+     63,
+     207,
+     240
+    ],
+    [
+     0,
+     7,
+     7
+    ]
+   ]
+  },
+  {
+   "code": 43206,
+   "n": 8,
+   "inv": 3,
+   "decycling_3_families_unordered": 302,
+   "inv_C3_dijoin_le_3": true,
+   "witness": [
+    [
+     55,
+     69,
+     114
+    ],
+    [
+     0,
+     7,
+     7
+    ]
+   ]
+  },
+  {
+   "code": 43760,
+   "n": 8,
+   "inv": 3,
+   "decycling_3_families_unordered": 302,
+   "inv_C3_dijoin_le_3": true,
+   "witness": [
+    [
+     30,
+     41,
+     55
+    ],
+    [
+     0,
+     7,
+     7
+    ]
+   ]
+  },
+  {
+   "code": 45552,
+   "n": 8,
+   "inv": 3,
+   "decycling_3_families_unordered": 238,
+   "inv_C3_dijoin_le_3": true,
+   "witness": [
+    [
+     19,
+     224,
+     243
+    ],
+    [
+     0,
+     7,
+     7
+    ]
+   ]
+  },
+  {
+   "code": 68952,
+   "n": 8,
+   "inv": 3,
+   "decycling_3_families_unordered": 294,
+   "inv_C3_dijoin_le_3": true,
+   "witness": [
+    [
+     57,
+     78,
+     119
+    ],
+    [
+     0,
+     7,
+     7
+    ]
+   ]
+  },
+  {
+   "code": 68965,
+   "n": 8,
+   "inv": 3,
+   "decycling_3_families_unordered": 278,
+   "inv_C3_dijoin_le_3": true,
+   "witness": [
+    [
+     52,
+     67,
+     119
+    ],
+    [
+     0,
+     7,
+     7
+    ]
+   ]
+  },
+  {
+   "code": 69996,
+   "n": 8,
+   "inv": 3,
+   "decycling_3_families_unordered": 310,
+   "inv_C3_dijoin_le_3": true,
+   "witness": [
+    [
+     67,
+     133,
+     198
+    ],
+    [
+     0,
+     7,
+     7
+    ]
+   ]
+  },
+  {
+   "code": 70226,
+   "n": 8,
+   "inv": 3,
+   "decycling_3_families_unordered": 326,
+   "inv_C3_dijoin_le_3": true,
+   "witness": [
+    [
+     124,
+     158,
+     226
+    ],
+    [
+     0,
+     7,
+     7
+    ]
+   ]
+  },
+  {
+   "code": 70235,
+   "n": 8,
+   "inv": 3,
+   "decycling_3_families_unordered": 326,
+   "inv_C3_dijoin_le_3": true,
+   "witness": [
+    [
+     124,
+     140,
+     240
+    ],
+    [
+     0,
+     7,
+     7
+    ]
+   ]
+  },
+  {
+   "code": 70245,
+   "n": 8,
+   "inv": 3,
+   "decycling_3_families_unordered": 326,
+   "inv_C3_dijoin_le_3": true,
+   "witness": [
+    [
+     124,
+     141,
+     241
+    ],
+    [
+     0,
+     7,
+     7
+    ]
+   ]
+  },
+  {
+   "code": 70252,
+   "n": 8,
+   "inv": 3,
+   "decycling_3_families_unordered": 326,
+   "inv_C3_dijoin_le_3": true,
+   "witness": [
+    [
+     124,
+     159,
+     227
+    ],
+    [
+     0,
+     7,
+     7
+    ]
+   ]
+  },
+  {
+   "code": 70758,
+   "n": 8,
+   "inv": 3,
+   "decycling_3_families_unordered": 310,
+   "inv_C3_dijoin_le_3": true,
+   "witness": [
+    [
+     124,
+     190,
+     194
+    ],
+    [
+     0,
+     7,
+     7
+    ]
+   ]
+  },
+  {
+   "code": 72170,
+   "n": 8,
+   "inv": 3,
+   "decycling_3_families_unordered": 294,
+   "inv_C3_dijoin_le_3": true,
+   "witness": [
+    [
+     56,
+     202,
+     242
+    ],
+    [
+     0,
+     7,
+     7
+    ]
+   ]
+  },
+  {
+   "code": 72179,
+   "n": 8,
+   "inv": 3,
+   "decycling_3_families_unordered": 278,
+   "inv_C3_dijoin_le_3": true,
+   "witness": [
+    [
+     56,
+     193,
+     249
+    ],
+    [
+     0,
+     7,
+     7
+    ]
+   ]
+  },
+  {
+   "code": 72434,
+   "n": 8,
+   "inv": 3,
+   "decycling_3_families_unordered": 294,
+   "inv_C3_dijoin_le_3": true,
+   "witness": [
+    [
+     56,
+     218,
+     226
+    ],
+    [
+     0,
+     7,
+     7
+    ]
+   ]
+  },
+  {
+   "code": 72440,
+   "n": 8,
+   "inv": 3,
+   "decycling_3_families_unordered": 294,
+   "inv_C3_dijoin_le_3": true,
+   "witness": [
+    [
+     57,
+     201,
+     240
+    ],
+    [
+     0,
+     7,
+     7
+    ]
+   ]
+  },
+  {
+   "code": 77012,
+   "n": 8,
+   "inv": 3,
+   "decycling_3_families_unordered": 318,
+   "inv_C3_dijoin_le_3": true,
+   "witness": [
+    [
+     51,
+     86,
+     101
+    ],
+    [
+     0,
+     7,
+     7
+    ]
+   ]
+  },
+  {
+   "code": 77032,
+   "n": 8,
+   "inv": 3,
+   "decycling_3_families_unordered": 326,
+   "inv_C3_dijoin_le_3": true,
+   "witness": [
+    [
+     29,
+     46,
+     51
+    ],
+    [
+     0,
+     7,
+     7
+    ]
+   ]
+  },
+  {
+   "code": 77048,
+   "n": 8,
+   "inv": 3,
+   "decycling_3_families_unordered": 278,
+   "inv_C3_dijoin_le_3": true,
+   "witness": [
+    [
+     14,
+     117,
+     123
+    ],
+    [
+     0,
+     7,
+     7
+    ]
+   ]
+  },
+  {
+   "code": 78060,
+   "n": 8,
+   "inv": 3,
+   "decycling_3_families_unordered": 278,
+   "inv_C3_dijoin_le_3": true,
+   "witness": [
+    [
+     67,
+     133,
+     198
+    ],
+    [
+     0,
+     7,
+     7
+    ]
+   ]
+  },
+  {
+   "code": 78549,
+   "n": 8,
+   "inv": 3,
+   "decycling_3_families_unordered": 318,
+   "inv_C3_dijoin_le_3": true,
+   "witness": [
+    [
+     118,
+     148,
+     226
+    ],
+    [
+     0,
+     7,
+     7
+    ]
+   ]
+  },
+  {
+   "code": 78712,
+   "n": 8,
+   "inv": 3,
+   "decycling_3_families_unordered": 302,
+   "inv_C3_dijoin_le_3": true,
+   "witness": [
+    [
+     117,
+     133,
+     240
+    ],
+    [
+     0,
+     7,
+     7
+    ]
+   ]
+  },
+  {
+   "code": 79201,
+   "n": 8,
+   "inv": 3,
+   "decycling_3_families_unordered": 278,
+   "inv_C3_dijoin_le_3": true,
+   "witness": [
+    [
+     117,
+     183,
+     194
+    ],
+    [
+     0,
+     7,
+     7
+    ]
+   ]
+  },
+  {
+   "code": 85091,
+   "n": 8,
+   "inv": 3,
+   "decycling_3_families_unordered": 294,
+   "inv_C3_dijoin_le_3": true,
+   "witness": [
+    [
+     56,
+     93,
+     101
+    ],
+    [
+     0,
+     7,
+     7
+    ]
+   ]
+  },
+  {
+   "code": 85226,
+   "n": 8,
+   "inv": 3,
+   "decycling_3_families_unordered": 310,
+   "inv_C3_dijoin_le_3": true,
+   "witness": [
+    [
+     29,
+     42,
+     55
+    ],
+    [
+     0,
+     7,
+     7
+    ]
+   ]
+  },
+  {
+   "code": 86499,
+   "n": 8,
+   "inv": 3,
+   "decycling_3_families_unordered": 326,
+   "inv_C3_dijoin_le_3": true,
+   "witness": [
+    [
+     58,
+     75,
+     113
+    ],
+    [
+     0,
+     7,
+     7
+    ]
+   ]
+  },
+  {
+   "code": 86513,
+   "n": 8,
+   "inv": 3,
+   "decycling_3_families_unordered": 326,
+   "inv_C3_dijoin_le_3": true,
+   "witness": [
+    [
+     30,
+     111,
+     113
+    ],
+    [
+     0,
+     7,
+     7
+    ]
+   ]
+  },
+  {
+   "code": 86608,
+   "n": 8,
+   "inv": 3,
+   "decycling_3_families_unordered": 326,
+   "inv_C3_dijoin_le_3": true,
+   "witness": [
+    [
+     7,
+     168,
+     175
+    ],
+    [
+     0,
+     7,
+     7
+    ]
+   ]
+  },
+  {
+   "code": 86616,
+   "n": 8,
+   "inv": 3,
+   "decycling_3_families_unordered": 318,
+   "inv_C3_dijoin_le_3": true,
+   "witness": [
+    [
+     7,
+     168,
+     175
+    ],
+    [
+     0,
+     7,
+     7
+    ]
+   ]
+  },
+  {
+   "code": 86634,
+   "n": 8,
+   "inv": 3,
+   "decycling_3_families_unordered": 310,
+   "inv_C3_dijoin_le_3": true,
+   "witness": [
+    [
+     7,
+     169,
+     174
+    ],
+    [
+     0,
+     7,
+     7
+    ]
+   ]
+  },
+  {
+   "code": 86640,
+   "n": 8,
+   "inv": 3,
+   "decycling_3_families_unordered": 318,
+   "inv_C3_dijoin_le_3": true,
+   "witness": [
+    [
+     30,
+     109,
+     115
+    ],
+    [
+     0,
+     7,
+     7
+    ]
+   ]
+  },
+  {
+   "code": 86741,
+   "n": 8,
+   "inv": 3,
+   "decycling_3_families_unordered": 318,
+   "inv_C3_dijoin_le_3": true,
+   "witness": [
+    [
+     7,
+     170,
+     173
+    ],
+    [
+     0,
+     7,
+     7
+    ]
+   ]
+  },
+  {
+   "code": 86746,
+   "n": 8,
+   "inv": 3,
+   "decycling_3_families_unordered": 318,
+   "inv_C3_dijoin_le_3": true,
+   "witness": [
+    [
+     7,
+     171,
+     172
+    ],
+    [
+     0,
+     7,
+     7
+    ]
+   ]
+  },
+  {
+   "code": 86883,
+   "n": 8,
+   "inv": 3,
+   "decycling_3_families_unordered": 326,
+   "inv_C3_dijoin_le_3": true,
+   "witness": [
+    [
+     58,
+     95,
+     101
+    ],
+    [
+     0,
+     7,
+     7
+    ]
+   ]
+  },
+  {
+   "code": 87127,
+   "n": 8,
+   "inv": 3,
+   "decycling_3_families_unordered": 310,
+   "inv_C3_dijoin_le_3": true,
+   "witness": [
+    [
+     7,
+     169,
+     174
+    ],
+    [
+     0,
+     7,
+     7
+    ]
+   ]
+  },
+  {
+   "code": 87139,
+   "n": 8,
+   "inv": 3,
+   "decycling_3_families_unordered": 326,
+   "inv_C3_dijoin_le_3": true,
+   "witness": [
+    [
+     58,
+     93,
+     103
+    ],
+    [
+     0,
+     7,
+     7
+    ]
+   ]
+  },
+  {
+   "code": 87146,
+   "n": 8,
+   "inv": 3,
+   "decycling_3_families_unordered": 326,
+   "inv_C3_dijoin_le_3": true,
+   "witness": [
+    [
+     7,
+     169,
+     174
+    ],
+    [
+     0,
+     7,
+     7
+    ]
+   ]
+  },
+  {
+   "code": 87254,
+   "n": 8,
+   "inv": 3,
+   "decycling_3_families_unordered": 294,
+   "inv_C3_dijoin_le_3": true,
+   "witness": [
+    [
+     7,
+     171,
+     172
+    ],
+    [
+     0,
+     7,
+     7
+    ]
+   ]
+  },
+  {
+   "code": 87657,
+   "n": 8,
+   "inv": 3,
+   "decycling_3_families_unordered": 318,
+   "inv_C3_dijoin_le_3": true,
+   "witness": [
+    [
+     7,
+     168,
+     175
+    ],
+    [
+     0,
+     7,
+     7
+    ]
+   ]
+  },
+  {
+   "code": 88432,
+   "n": 8,
+   "inv": 3,
+   "decycling_3_families_unordered": 318,
+   "inv_C3_dijoin_le_3": true,
+   "witness": [
+    [
+     30,
+     43,
+     53
+    ],
+    [
+     0,
+     7,
+     7
+    ]
+   ]
+  },
+  {
+   "code": 94452,
+   "n": 8,
+   "inv": 3,
+   "decycling_3_families_unordered": 286,
+   "inv_C3_dijoin_le_3": true,
+   "witness": [
+    [
+     103,
+     133,
+     226
+    ],
+    [
+     0,
+     7,
+     7
+    ]
+   ]
+  },
+  {
+   "code": 94705,
+   "n": 8,
+   "inv": 3,
+   "decycling_3_families_unordered": 302,
+   "inv_C3_dijoin_le_3": true,
+   "witness": [
+    [
+     103,
+     133,
+     226
+    ],
+    [
+     0,
+     7,
+     7
+    ]
+   ]
+  },
+  {
+   "code": 102761,
+   "n": 8,
+   "inv": 3,
+   "decycling_3_families_unordered": 326,
+   "inv_C3_dijoin_le_3": true,
+   "witness": [
+    [
+     27,
+     233,
+     242
+    ],
+    [
+     0,
+     7,
+     7
+    ]
+   ]
+  },
+  {
+   "code": 103016,
+   "n": 8,
+   "inv": 3,
+   "decycling_3_families_unordered": 310,
+   "inv_C3_dijoin_le_3": true,
+   "witness": [
+    [
+     27,
+     235,
+     240
+    ],
+    [
+     0,
+     7,
+     7
+    ]
+   ]
+  },
+  {
+   "code": 103123,
+   "n": 8,
+   "inv": 3,
+   "decycling_3_families_unordered": 318,
+   "inv_C3_dijoin_le_3": true,
+   "witness": [
+    [
+     7,
+     155,
+     156
+    ],
+    [
+     0,
+     7,
+     7
+    ]
+   ]
+  },
+  {
+   "code": 103642,
+   "n": 8,
+   "inv": 3,
+   "decycling_3_families_unordered": 310,
+   "inv_C3_dijoin_le_3": true,
+   "witness": [
+    [
+     124,
+     187,
+     199
+    ],
+    [
+     0,
+     7,
+     7
+    ]
+   ]
+  },
+  {
+   "code": 103777,
+   "n": 8,
+   "inv": 3,
+   "decycling_3_families_unordered": 326,
+   "inv_C3_dijoin_le_3": true,
+   "witness": [
+    [
+     99,
+     165,
+     198
+    ],
+    [
+     0,
+     7,
+     7
+    ]
+   ]
+  },
+  {
+   "code": 104160,
+   "n": 8,
+   "inv": 3,
+   "decycling_3_families_unordered": 318,
+   "inv_C3_dijoin_le_3": true,
+   "witness": [
+    [
+     124,
+     186,
+     198
+    ],
+    [
+     0,
+     7,
+     7
+    ]
+   ]
+  },
+  {
+   "code": 146163,
+   "n": 8,
+   "inv": 3,
+   "decycling_3_families_unordered": 318,
+   "inv_C3_dijoin_le_3": true,
+   "witness": [
+    [
+     30,
+     234,
+     244
+    ],
+    [
+     0,
+     7,
+     7
+    ]
+   ]
+  },
+  {
+   "code": 152816,
+   "n": 8,
+   "inv": 3,
+   "decycling_3_families_unordered": 302,
+   "inv_C3_dijoin_le_3": true,
+   "witness": [
+    [
+     7,
+     153,
+     158
+    ],
+    [
+     0,
+     7,
+     7
+    ]
+   ]
+  },
+  {
+   "code": 152936,
+   "n": 8,
+   "inv": 3,
+   "decycling_3_families_unordered": 342,
+   "inv_C3_dijoin_le_3": true,
+   "witness": [
+    [
+     7,
+     169,
+     174
+    ],
+    [
+     0,
+     7,
+     7
+    ]
+   ]
+  },
+  {
+   "code": 154096,
+   "n": 8,
+   "inv": 3,
+   "decycling_3_families_unordered": 310,
+   "inv_C3_dijoin_le_3": true,
+   "witness": [
+    [
+     30,
+     237,
+     243
+    ],
+    [
+     0,
+     7,
+     7
+    ]
+   ]
+  },
+  {
+   "code": 154354,
+   "n": 8,
+   "inv": 3,
+   "decycling_3_families_unordered": 302,
+   "inv_C3_dijoin_le_3": true,
+   "witness": [
+    [
+     7,
+     235,
+     236
+    ],
+    [
+     0,
+     7,
+     7
+    ]
+   ]
+  },
+  {
+   "code": 169573,
+   "n": 8,
+   "inv": 3,
+   "decycling_3_families_unordered": 342,
+   "inv_C3_dijoin_le_3": true,
+   "witness": [
+    [
+     120,
+     190,
+     198
+    ],
+    [
+     0,
+     7,
+     7
+    ]
+   ]
+  },
+  {
+   "code": 169578,
+   "n": 8,
+   "inv": 3,
+   "decycling_3_families_unordered": 342,
+   "inv_C3_dijoin_le_3": true,
+   "witness": [
+    [
+     7,
+     170,
+     173
+    ],
+    [
+     0,
+     7,
+     7
+    ]
+   ]
+  },
+  {
+   "code": 169698,
+   "n": 8,
+   "inv": 3,
+   "decycling_3_families_unordered": 302,
+   "inv_C3_dijoin_le_3": true,
+   "witness": [
+    [
+     7,
+     186,
+     189
+    ],
+    [
+     0,
+     7,
+     7
+    ]
+   ]
+  },
+  {
+   "code": 170218,
+   "n": 8,
+   "inv": 3,
+   "decycling_3_families_unordered": 278,
+   "inv_C3_dijoin_le_3": true,
+   "witness": [
+    [
+     7,
+     219,
+     220
+    ],
+    [
+     0,
+     7,
+     7
+    ]
+   ]
+  },
+  {
+   "code": 177764,
+   "n": 8,
+   "inv": 3,
+   "decycling_3_families_unordered": 318,
+   "inv_C3_dijoin_le_3": true,
+   "witness": [
+    [
+     7,
+     177,
+     182
+    ],
+    [
+     0,
+     7,
+     7
+    ]
+   ]
+  },
+  {
+   "code": 177890,
+   "n": 8,
+   "inv": 3,
+   "decycling_3_families_unordered": 326,
+   "inv_C3_dijoin_le_3": true,
+   "witness": [
+    [
+     115,
+     181,
+     198
+    ],
+    [
+     0,
+     7,
+     7
+    ]
+   ]
+  },
+  {
+   "code": 178545,
+   "n": 8,
+   "inv": 3,
+   "decycling_3_families_unordered": 318,
+   "inv_C3_dijoin_le_3": true,
+   "witness": [
+    [
+     53,
+     215,
+     226
+    ],
+    [
+     0,
+     7,
+     7
+    ]
+   ]
+  },
+  {
+   "code": 186856,
+   "n": 8,
+   "inv": 3,
+   "decycling_3_families_unordered": 318,
+   "inv_C3_dijoin_le_3": true,
+   "witness": [
+    [
+     7,
+     202,
+     205
+    ],
+    [
+     0,
+     7,
+     7
+    ]
+   ]
+  },
+  {
+   "code": 594791,
+   "n": 8,
+   "inv": 3,
+   "decycling_3_families_unordered": 358,
+   "inv_C3_dijoin_le_3": true,
+   "witness": [
+    [
+     58,
+     216,
+     226
+    ],
+    [
+     0,
+     7,
+     7
+    ]
+   ]
+  },
+  {
+   "code": 602722,
+   "n": 8,
+   "inv": 3,
+   "decycling_3_families_unordered": 326,
+   "inv_C3_dijoin_le_3": true,
+   "witness": [
+    [
+     58,
+     87,
+     109
+    ],
+    [
+     0,
+     7,
+     7
+    ]
+   ]
+  },
+  {
+   "code": 603363,
+   "n": 8,
+   "inv": 3,
+   "decycling_3_families_unordered": 358,
+   "inv_C3_dijoin_le_3": true,
+   "witness": [
+    [
+     58,
+     89,
+     99
+    ],
+    [
+     0,
+     7,
+     7
+    ]
+   ]
+  },
+  {
+   "code": 603490,
+   "n": 8,
+   "inv": 3,
+   "decycling_3_families_unordered": 318,
+   "inv_C3_dijoin_le_3": true,
+   "witness": [
+    [
+     58,
+     85,
+     111
+    ],
+    [
+     0,
+     7,
+     7
+    ]
+   ]
+  },
+  {
+   "code": 669285,
+   "n": 8,
+   "inv": 3,
+   "decycling_3_families_unordered": 302,
+   "inv_C3_dijoin_le_3": true,
+   "witness": [
+    [
+     63,
+     202,
+     245
+    ],
+    [
+     0,
+     7,
+     7
+    ]
+   ]
+  },
+  {
+   "code": 1151188,
+   "n": 8,
+   "inv": 3,
+   "decycling_3_families_unordered": 358,
+   "inv_C3_dijoin_le_3": true,
+   "witness": [
+    [
+     124,
+     154,
+     230
+    ],
+    [
+     0,
+     7,
+     7
+    ]
+   ]
+  },
+  {
+   "code": 1151698,
+   "n": 8,
+   "inv": 3,
+   "decycling_3_families_unordered": 358,
+   "inv_C3_dijoin_le_3": true,
+   "witness": [
+    [
+     51,
+     90,
+     105
+    ],
+    [
+     0,
+     7,
+     7
+    ]
+   ]
+  },
+  {
+   "code": 1184873,
+   "n": 8,
+   "inv": 3,
+   "decycling_3_families_unordered": 326,
+   "inv_C3_dijoin_le_3": true,
+   "witness": [
+    [
+     120,
+     157,
+     229
+    ],
+    [
+     0,
+     7,
+     7
+    ]
+   ]
+  },
+  {
+   "code": 1201382,
+   "n": 8,
+   "inv": 3,
+   "decycling_3_families_unordered": 358,
+   "inv_C3_dijoin_le_3": true,
+   "witness": [
+    [
+     54,
+     93,
+     107
+    ],
+    [
+     0,
+     7,
+     7
+    ]
+   ]
+  },
+  {
+   "code": 18637,
+   "n": 8,
+   "inv": 3,
+   "decycling_3_families_unordered": 270,
+   "inv_C3_dijoin_le_3": true,
+   "witness": [
+    [
+     31,
+     100,
+     123
+    ],
+    [
+     0,
+     7,
+     7
+    ]
+   ]
+  },
+  {
+   "code": 18668,
+   "n": 8,
+   "inv": 3,
+   "decycling_3_families_unordered": 302,
+   "inv_C3_dijoin_le_3": true,
+   "witness": [
+    [
+     31,
+     38,
+     57
+    ],
+    [
+     0,
+     7,
+     7
+    ]
+   ]
+  },
+  {
+   "code": 18883,
+   "n": 8,
+   "inv": 3,
+   "decycling_3_families_unordered": 286,
+   "inv_C3_dijoin_le_3": true,
+   "witness": [
+    [
+     11,
+     115,
+     120
+    ],
+    [
+     0,
+     7,
+     7
+    ]
+   ]
+  },
+  {
+   "code": 18889,
+   "n": 8,
+   "inv": 3,
+   "decycling_3_families_unordered": 294,
+   "inv_C3_dijoin_le_3": true,
+   "witness": [
+    [
+     31,
+     108,
+     115
+    ],
+    [
+     0,
+     7,
+     7
+    ]
+   ]
+  },
+  {
+   "code": 18914,
+   "n": 8,
+   "inv": 3,
+   "decycling_3_families_unordered": 270,
+   "inv_C3_dijoin_le_3": true,
+   "witness": [
+    [
+     11,
+     49,
+     58
+    ],
+    [
+     0,
+     7,
+     7
+    ]
+   ]
+  },
+  {
+   "code": 18920,
+   "n": 8,
+   "inv": 3,
+   "decycling_3_families_unordered": 286,
+   "inv_C3_dijoin_le_3": true,
+   "witness": [
+    [
+     31,
+     46,
+     49
+    ],
+    [
+     0,
+     7,
+     7
+    ]
+   ]
+  },
+  {
+   "code": 35139,
+   "n": 8,
+   "inv": 3,
+   "decycling_3_families_unordered": 302,
+   "inv_C3_dijoin_le_3": true,
+   "witness": [
+    [
+     61,
+     69,
+     120
+    ],
+    [
+     0,
+     7,
+     7
+    ]
+   ]
+  },
+  {
+   "code": 35160,
+   "n": 8,
+   "inv": 3,
+   "decycling_3_families_unordered": 318,
+   "inv_C3_dijoin_le_3": true,
+   "witness": [
+    [
+     61,
+     78,
+     115
+    ],
+    [
+     0,
+     7,
+     7
+    ]
+   ]
+  },
+  {
+   "code": 35188,
+   "n": 8,
+   "inv": 3,
+   "decycling_3_families_unordered": 310,
+   "inv_C3_dijoin_le_3": true,
+   "witness": [
+    [
+     22,
+     35,
+     53
+    ],
+    [
+     0,
+     7,
+     7
+    ]
+   ]
+  },
+  {
+   "code": 35320,
+   "n": 8,
+   "inv": 3,
+   "decycling_3_families_unordered": 238,
+   "inv_C3_dijoin_le_3": true,
+   "witness": [
+    [
+     14,
+     49,
+     63
+    ],
+    [
+     0,
+     7,
+     7
+    ]
+   ]
+  },
+  {
+   "code": 35406,
+   "n": 8,
+   "inv": 3,
+   "decycling_3_families_unordered": 278,
+   "inv_C3_dijoin_le_3": true,
+   "witness": [
+    [
+     61,
+     95,
+     98
+    ],
+    [
+     0,
+     7,
+     7
+    ]
+   ]
+  },
+  {
+   "code": 35434,
+   "n": 8,
+   "inv": 3,
+   "decycling_3_families_unordered": 302,
+   "inv_C3_dijoin_le_3": true,
+   "witness": [
+    [
+     7,
+     42,
+     45
+    ],
+    [
+     0,
+     7,
+     7
+    ]
+   ]
+  },
+  {
+   "code": 35560,
+   "n": 8,
+   "inv": 3,
+   "decycling_3_families_unordered": 310,
+   "inv_C3_dijoin_le_3": true,
+   "witness": [
+    [
+     7,
+     41,
+     46
+    ],
+    [
+     0,
+     7,
+     7
+    ]
+   ]
+  },
+  {
+   "code": 36184,
+   "n": 8,
+   "inv": 3,
+   "decycling_3_families_unordered": 326,
+   "inv_C3_dijoin_le_3": true,
+   "witness": [
+    [
+     61,
+     78,
+     115
+    ],
+    [
+     0,
+     7,
+     7
+    ]
+   ]
+  },
+  {
+   "code": 36440,
+   "n": 8,
+   "inv": 3,
+   "decycling_3_families_unordered": 294,
+   "inv_C3_dijoin_le_3": true,
+   "witness": [
+    [
+     63,
+     78,
+     113
+    ],
+    [
+     0,
+     7,
+     7
+    ]
+   ]
+  },
+  {
+   "code": 37607,
+   "n": 8,
+   "inv": 3,
+   "decycling_3_families_unordered": 318,
+   "inv_C3_dijoin_le_3": true,
+   "witness": [
+    [
+     27,
+     234,
+     241
+    ],
+    [
+     0,
+     7,
+     7
+    ]
+   ]
+  },
+  {
+   "code": 38133,
+   "n": 8,
+   "inv": 3,
+   "decycling_3_families_unordered": 318,
+   "inv_C3_dijoin_le_3": true,
+   "witness": [
+    [
+     62,
+     218,
+     228
+    ],
+    [
+     0,
+     7,
+     7
+    ]
+   ]
+  },
+  {
+   "code": 38500,
+   "n": 8,
+   "inv": 3,
+   "decycling_3_families_unordered": 318,
+   "inv_C3_dijoin_le_3": true,
+   "witness": [
+    [
+     62,
+     207,
+     241
+    ],
+    [
+     0,
+     7,
+     7
+    ]
+   ]
+  },
+  {
+   "code": 38507,
+   "n": 8,
+   "inv": 3,
+   "decycling_3_families_unordered": 326,
+   "inv_C3_dijoin_le_3": true,
+   "witness": [
+    [
+     62,
+     206,
+     240
+    ],
+    [
+     0,
+     7,
+     7
+    ]
+   ]
+  },
+  {
+   "code": 43212,
+   "n": 8,
+   "inv": 3,
+   "decycling_3_families_unordered": 278,
+   "inv_C3_dijoin_le_3": true,
+   "witness": [
+    [
+     35,
+     69,
+     102
+    ],
+    [
+     0,
+     7,
+     7
+    ]
+   ]
+  },
+  {
+   "code": 43256,
+   "n": 8,
+   "inv": 3,
+   "decycling_3_families_unordered": 286,
+   "inv_C3_dijoin_le_3": true,
+   "witness": [
+    [
+     14,
+     55,
+     57
+    ],
+    [
+     0,
+     7,
+     7
+    ]
+   ]
+  },
+  {
+   "code": 43726,
+   "n": 8,
+   "inv": 3,
+   "decycling_3_families_unordered": 286,
+   "inv_C3_dijoin_le_3": true,
+   "witness": [
+    [
+     55,
+     85,
+     98
+    ],
+    [
+     0,
+     7,
+     7
+    ]
+   ]
+  },
+  {
+   "code": 68972,
+   "n": 8,
+   "inv": 3,
+   "decycling_3_families_unordered": 310,
+   "inv_C3_dijoin_le_3": true,
+   "witness": [
+    [
+     38,
+     67,
+     101
+    ],
+    [
+     0,
+     7,
+     7
+    ]
+   ]
+  },
+  {
+   "code": 70123,
+   "n": 8,
+   "inv": 3,
+   "decycling_3_families_unordered": 302,
+   "inv_C3_dijoin_le_3": true,
+   "witness": [
+    [
+     58,
+     200,
+     242
+    ],
+    [
+     0,
+     7,
+     7
+    ]
+   ]
+  },
+  {
+   "code": 70247,
+   "n": 8,
+   "inv": 3,
+   "decycling_3_families_unordered": 318,
+   "inv_C3_dijoin_le_3": true,
+   "witness": [
+    [
+     124,
+     141,
+     241
+    ],
+    [
+     0,
+     7,
+     7
+    ]
+   ]
+  },
+  {
+   "code": 70257,
+   "n": 8,
+   "inv": 3,
+   "decycling_3_families_unordered": 278,
+   "inv_C3_dijoin_le_3": true,
+   "witness": [
+    [
+     125,
+     159,
+     226
+    ],
+    [
+     0,
+     7,
+     7
+    ]
+   ]
+  },
+  {
+   "code": 70264,
+   "n": 8,
+   "inv": 3,
+   "decycling_3_families_unordered": 286,
+   "inv_C3_dijoin_le_3": true,
+   "witness": [
+    [
+     125,
+     141,
+     240
+    ],
+    [
+     0,
+     7,
+     7
+    ]
+   ]
+  },
+  {
+   "code": 70501,
+   "n": 8,
+   "inv": 3,
+   "decycling_3_families_unordered": 302,
+   "inv_C3_dijoin_le_3": true,
+   "witness": [
+    [
+     67,
+     133,
+     198
+    ],
+    [
+     0,
+     7,
+     7
+    ]
+   ]
+  },
+  {
+   "code": 70506,
+   "n": 8,
+   "inv": 3,
+   "decycling_3_families_unordered": 326,
+   "inv_C3_dijoin_le_3": true,
+   "witness": [
+    [
+     58,
+     217,
+     227
+    ],
+    [
+     0,
+     7,
+     7
+    ]
+   ]
+  },
+  {
+   "code": 70747,
+   "n": 8,
+   "inv": 3,
+   "decycling_3_families_unordered": 310,
+   "inv_C3_dijoin_le_3": true,
+   "witness": [
+    [
+     7,
+     185,
+     190
+    ],
+    [
+     0,
+     7,
+     7
+    ]
+   ]
+  },
+  {
+   "code": 70873,
+   "n": 8,
+   "inv": 3,
+   "decycling_3_families_unordered": 302,
+   "inv_C3_dijoin_le_3": true,
+   "witness": [
+    [
+     7,
+     186,
+     189
+    ],
+    [
+     0,
+     7,
+     7
+    ]
+   ]
+  },
+  {
+   "code": 71403,
+   "n": 8,
+   "inv": 3,
+   "decycling_3_families_unordered": 318,
+   "inv_C3_dijoin_le_3": true,
+   "witness": [
+    [
+     58,
+     202,
+     240
+    ],
+    [
+     0,
+     7,
+     7
+    ]
+   ]
+  },
+  {
+   "code": 77003,
+   "n": 8,
+   "inv": 3,
+   "decycling_3_families_unordered": 318,
+   "inv_C3_dijoin_le_3": true,
+   "witness": [
+    [
+     29,
+     104,
+     117
+    ],
+    [
+     0,
+     7,
+     7
+    ]
+   ]
+  },
+  {
+   "code": 77027,
+   "n": 8,
+   "inv": 3,
+   "decycling_3_families_unordered": 278,
+   "inv_C3_dijoin_le_3": true,
+   "witness": [
+    [
+     56,
+     67,
+     123
+    ],
+    [
+     0,
+     7,
+     7
+    ]
+   ]
+  },
+  {
+   "code": 77036,
+   "n": 8,
+   "inv": 3,
+   "decycling_3_families_unordered": 302,
+   "inv_C3_dijoin_le_3": true,
+   "witness": [
+    [
+     38,
+     67,
+     101
+    ],
+    [
+     0,
+     7,
+     7
+    ]
+   ]
+  },
+  {
+   "code": 78551,
+   "n": 8,
+   "inv": 3,
+   "decycling_3_families_unordered": 326,
+   "inv_C3_dijoin_le_3": true,
+   "witness": [
+    [
+     118,
+     148,
+     226
+    ],
+    [
+     0,
+     7,
+     7
+    ]
+   ]
+  },
+  {
+   "code": 78691,
+   "n": 8,
+   "inv": 3,
+   "decycling_3_families_unordered": 310,
+   "inv_C3_dijoin_le_3": true,
+   "witness": [
+    [
+     67,
+     133,
+     198
+    ],
+    [
+     0,
+     7,
+     7
+    ]
+   ]
+  },
+  {
+   "code": 79331,
+   "n": 8,
+   "inv": 3,
+   "decycling_3_families_unordered": 318,
+   "inv_C3_dijoin_le_3": true,
+   "witness": [
+    [
+     117,
+     179,
+     198
+    ],
+    [
+     0,
+     7,
+     7
+    ]
+   ]
+  },
+  {
+   "code": 79469,
+   "n": 8,
+   "inv": 3,
+   "decycling_3_families_unordered": 294,
+   "inv_C3_dijoin_le_3": true,
+   "witness": [
+    [
+     118,
+     176,
+     198
+    ],
+    [
+     0,
+     7,
+     7
+    ]
+   ]
+  },
+  {
+   "code": 85062,
+   "n": 8,
+   "inv": 3,
+   "decycling_3_families_unordered": 318,
+   "inv_C3_dijoin_le_3": true,
+   "witness": [
+    [
+     29,
+     111,
+     114
+    ],
+    [
+     0,
+     7,
+     7
+    ]
+   ]
+  },
+  {
+   "code": 85074,
+   "n": 8,
+   "inv": 3,
+   "decycling_3_families_unordered": 318,
+   "inv_C3_dijoin_le_3": true,
+   "witness": [
+    [
+     7,
+     90,
+     93
+    ],
+    [
+     0,
+     7,
+     7
+    ]
+   ]
+  },
+  {
+   "code": 85191,
+   "n": 8,
+   "inv": 3,
+   "decycling_3_families_unordered": 294,
+   "inv_C3_dijoin_le_3": true,
+   "witness": [
+    [
+     29,
+     109,
+     112
+    ],
+    [
+     0,
+     7,
+     7
+    ]
+   ]
+  },
+  {
+   "code": 85203,
+   "n": 8,
+   "inv": 3,
+   "decycling_3_families_unordered": 318,
+   "inv_C3_dijoin_le_3": true,
+   "witness": [
+    [
+     7,
+     88,
+     95
+    ],
+    [
+     0,
+     7,
+     7
+    ]
+   ]
+  },
+  {
+   "code": 85218,
+   "n": 8,
+   "inv": 3,
+   "decycling_3_families_unordered": 318,
+   "inv_C3_dijoin_le_3": true,
+   "witness": [
+    [
+     58,
+     95,
+     101
+    ],
+    [
+     0,
+     7,
+     7
+    ]
+   ]
+  },
+  {
+   "code": 86611,
+   "n": 8,
+   "inv": 3,
+   "decycling_3_families_unordered": 342,
+   "inv_C3_dijoin_le_3": true,
+   "witness": [
+    [
+     7,
+     169,
+     174
+    ],
+    [
+     0,
+     7,
+     7
+    ]
+   ]
+  },
+  {
+   "code": 86641,
+   "n": 8,
+   "inv": 3,
+   "decycling_3_families_unordered": 326,
+   "inv_C3_dijoin_le_3": true,
+   "witness": [
+    [
+     30,
+     109,
+     115
+    ],
+    [
+     0,
+     7,
+     7
+    ]
+   ]
+  },
+  {
+   "code": 86737,
+   "n": 8,
+   "inv": 3,
+   "decycling_3_families_unordered": 342,
+   "inv_C3_dijoin_le_3": true,
+   "witness": [
+    [
+     7,
+     170,
+     173
+    ],
+    [
+     0,
+     7,
+     7
+    ]
+   ]
+  },
+  {
+   "code": 86742,
+   "n": 8,
+   "inv": 3,
+   "decycling_3_families_unordered": 342,
+   "inv_C3_dijoin_le_3": true,
+   "witness": [
+    [
+     7,
+     171,
+     172
+    ],
+    [
+     0,
+     7,
+     7
+    ]
+   ]
+  },
+  {
+   "code": 86865,
+   "n": 8,
+   "inv": 3,
+   "decycling_3_families_unordered": 326,
+   "inv_C3_dijoin_le_3": true,
+   "witness": [
+    [
+     59,
+     94,
+     101
+    ],
+    [
+     0,
+     7,
+     7
+    ]
+   ]
+  },
+  {
+   "code": 86885,
+   "n": 8,
+   "inv": 3,
+   "decycling_3_families_unordered": 326,
+   "inv_C3_dijoin_le_3": true,
+   "witness": [
+    [
+     54,
+     83,
+     101
+    ],
+    [
+     0,
+     7,
+     7
+    ]
+   ]
+  },
+  {
+   "code": 87129,
+   "n": 8,
+   "inv": 3,
+   "decycling_3_families_unordered": 318,
+   "inv_C3_dijoin_le_3": true,
+   "witness": [
+    [
+     7,
+     168,
+     175
+    ],
+    [
+     0,
+     7,
+     7
+    ]
+   ]
+  },
+  {
+   "code": 87256,
+   "n": 8,
+   "inv": 3,
+   "decycling_3_families_unordered": 342,
+   "inv_C3_dijoin_le_3": true,
+   "witness": [
+    [
+     7,
+     170,
+     173
+    ],
+    [
+     0,
+     7,
+     7
+    ]
+   ]
+  },
+  {
+   "code": 87272,
+   "n": 8,
+   "inv": 3,
+   "decycling_3_families_unordered": 318,
+   "inv_C3_dijoin_le_3": true,
+   "witness": [
+    [
+     7,
+     170,
+     173
+    ],
+    [
+     0,
+     7,
+     7
+    ]
+   ]
+  },
+  {
+   "code": 87385,
+   "n": 8,
+   "inv": 3,
+   "decycling_3_families_unordered": 318,
+   "inv_C3_dijoin_le_3": true,
+   "witness": [
+    [
+     7,
+     168,
+     175
+    ],
+    [
+     0,
+     7,
+     7
+    ]
+   ]
+  },
+  {
+   "code": 87401,
+   "n": 8,
+   "inv": 3,
+   "decycling_3_families_unordered": 278,
+   "inv_C3_dijoin_le_3": true,
+   "witness": [
+    [
+     7,
+     168,
+     175
+    ],
+    [
+     0,
+     7,
+     7
+    ]
+   ]
+  },
+  {
+   "code": 87531,
+   "n": 8,
+   "inv": 3,
+   "decycling_3_families_unordered": 310,
+   "inv_C3_dijoin_le_3": true,
+   "witness": [
+    [
+     7,
+     171,
+     172
+    ],
+    [
+     0,
+     7,
+     7
+    ]
+   ]
+  },
+  {
+   "code": 87658,
+   "n": 8,
+   "inv": 3,
+   "decycling_3_families_unordered": 342,
+   "inv_C3_dijoin_le_3": true,
+   "witness": [
+    [
+     7,
+     169,
+     174
+    ],
+    [
+     0,
+     7,
+     7
+    ]
+   ]
+  },
+  {
+   "code": 88426,
+   "n": 8,
+   "inv": 3,
+   "decycling_3_families_unordered": 342,
+   "inv_C3_dijoin_le_3": true,
+   "witness": [
+    [
+     31,
+     42,
+     53
+    ],
+    [
+     0,
+     7,
+     7
+    ]
+   ]
+  },
+  {
+   "code": 88433,
+   "n": 8,
+   "inv": 3,
+   "decycling_3_families_unordered": 326,
+   "inv_C3_dijoin_le_3": true,
+   "witness": [
+    [
+     30,
+     43,
+     53
+    ],
+    [
+     0,
+     7,
+     7
+    ]
+   ]
+  },
+  {
+   "code": 102746,
+   "n": 8,
+   "inv": 3,
+   "decycling_3_families_unordered": 318,
+   "inv_C3_dijoin_le_3": true,
+   "witness": [
+    [
+     124,
+     142,
+     242
+    ],
+    [
+     0,
+     7,
+     7
+    ]
+   ]
+  },
+  {
+   "code": 102889,
+   "n": 8,
+   "inv": 3,
+   "decycling_3_families_unordered": 318,
+   "inv_C3_dijoin_le_3": true,
+   "witness": [
+    [
+     27,
+     233,
+     242
+    ],
+    [
+     0,
+     7,
+     7
+    ]
+   ]
+  },
+  {
+   "code": 102993,
+   "n": 8,
+   "inv": 3,
+   "decycling_3_families_unordered": 318,
+   "inv_C3_dijoin_le_3": true,
+   "witness": [
+    [
+     7,
+     152,
+     159
+    ],
+    [
+     0,
+     7,
+     7
+    ]
+   ]
+  },
+  {
+   "code": 103514,
+   "n": 8,
+   "inv": 3,
+   "decycling_3_families_unordered": 342,
+   "inv_C3_dijoin_le_3": true,
+   "witness": [
+    [
+     124,
+     187,
+     199
+    ],
+    [
+     0,
+     7,
+     7
+    ]
+   ]
+  },
+  {
+   "code": 103779,
+   "n": 8,
+   "inv": 3,
+   "decycling_3_families_unordered": 318,
+   "inv_C3_dijoin_le_3": true,
+   "witness": [
+    [
+     99,
+     165,
+     198
+    ],
+    [
+     0,
+     7,
+     7
+    ]
+   ]
+  },
+  {
+   "code": 104163,
+   "n": 8,
+   "inv": 3,
+   "decycling_3_families_unordered": 310,
+   "inv_C3_dijoin_le_3": true,
+   "witness": [
+    [
+     125,
+     187,
+     198
+    ],
+    [
+     0,
+     7,
+     7
+    ]
+   ]
+  },
+  {
+   "code": 152680,
+   "n": 8,
+   "inv": 3,
+   "decycling_3_families_unordered": 326,
+   "inv_C3_dijoin_le_3": true,
+   "witness": [
+    [
+     7,
+     169,
+     174
+    ],
+    [
+     0,
+     7,
+     7
+    ]
+   ]
+  },
+  {
+   "code": 152809,
+   "n": 8,
+   "inv": 3,
+   "decycling_3_families_unordered": 342,
+   "inv_C3_dijoin_le_3": true,
+   "witness": [
+    [
+     7,
+     171,
+     172
+    ],
+    [
+     0,
+     7,
+     7
+    ]
+   ]
+  },
+  {
+   "code": 154099,
+   "n": 8,
+   "inv": 3,
+   "decycling_3_families_unordered": 318,
+   "inv_C3_dijoin_le_3": true,
+   "witness": [
+    [
+     30,
+     236,
+     242
+    ],
+    [
+     0,
+     7,
+     7
+    ]
+   ]
+  },
+  {
+   "code": 169320,
+   "n": 8,
+   "inv": 3,
+   "decycling_3_families_unordered": 318,
+   "inv_C3_dijoin_le_3": true,
+   "witness": [
+    [
+     7,
+     169,
+     174
+    ],
+    [
+     0,
+     7,
+     7
+    ]
+   ]
+  },
+  {
+   "code": 169704,
+   "n": 8,
+   "inv": 3,
+   "decycling_3_families_unordered": 318,
+   "inv_C3_dijoin_le_3": true,
+   "witness": [
+    [
+     7,
+     169,
+     174
+    ],
+    [
+     0,
+     7,
+     7
+    ]
+   ]
+  },
+  {
+   "code": 170091,
+   "n": 8,
+   "inv": 3,
+   "decycling_3_families_unordered": 310,
+   "inv_C3_dijoin_le_3": true,
+   "witness": [
+    [
+     7,
+     217,
+     222
+    ],
+    [
+     0,
+     7,
+     7
+    ]
+   ]
+  },
+  {
+   "code": 170736,
+   "n": 8,
+   "inv": 3,
+   "decycling_3_families_unordered": 278,
+   "inv_C3_dijoin_le_3": true,
+   "witness": [
+    [
+     7,
+     218,
+     221
+    ],
+    [
+     0,
+     7,
+     7
+    ]
+   ]
+  },
+  {
+   "code": 177769,
+   "n": 8,
+   "inv": 3,
+   "decycling_3_families_unordered": 342,
+   "inv_C3_dijoin_le_3": true,
+   "witness": [
+    [
+     7,
+     171,
+     172
+    ],
+    [
+     0,
+     7,
+     7
+    ]
+   ]
+  },
+  {
+   "code": 177891,
+   "n": 8,
+   "inv": 3,
+   "decycling_3_families_unordered": 318,
+   "inv_C3_dijoin_le_3": true,
+   "witness": [
+    [
+     115,
+     181,
+     198
+    ],
+    [
+     0,
+     7,
+     7
+    ]
+   ]
+  },
+  {
+   "code": 178928,
+   "n": 8,
+   "inv": 3,
+   "decycling_3_families_unordered": 326,
+   "inv_C3_dijoin_le_3": true,
+   "witness": [
+    [
+     55,
+     213,
+     226
+    ],
+    [
+     0,
+     7,
+     7
+    ]
+   ]
+  },
+  {
+   "code": 594794,
+   "n": 8,
+   "inv": 3,
+   "decycling_3_families_unordered": 358,
+   "inv_C3_dijoin_le_3": true,
+   "witness": [
+    [
+     58,
+     217,
+     227
+    ],
+    [
+     0,
+     7,
+     7
+    ]
+   ]
+  },
+  {
+   "code": 602708,
+   "n": 8,
+   "inv": 3,
+   "decycling_3_families_unordered": 358,
+   "inv_C3_dijoin_le_3": true,
+   "witness": [
+    [
+     59,
+     86,
+     109
+    ],
+    [
+     0,
+     7,
+     7
+    ]
+   ]
+  },
+  {
+   "code": 602723,
+   "n": 8,
+   "inv": 3,
+   "decycling_3_families_unordered": 358,
+   "inv_C3_dijoin_le_3": true,
+   "witness": [
+    [
+     58,
+     87,
+     109
+    ],
+    [
+     0,
+     7,
+     7
+    ]
+   ]
+  },
+  {
+   "code": 603491,
+   "n": 8,
+   "inv": 3,
+   "decycling_3_families_unordered": 342,
+   "inv_C3_dijoin_le_3": true,
+   "witness": [
+    [
+     58,
+     85,
+     111
+    ],
+    [
+     0,
+     7,
+     7
+    ]
+   ]
+  },
+  {
+   "code": 669296,
+   "n": 8,
+   "inv": 3,
+   "decycling_3_families_unordered": 342,
+   "inv_C3_dijoin_le_3": true,
+   "witness": [
+    [
+     62,
+     203,
+     245
+    ],
+    [
+     0,
+     7,
+     7
+    ]
+   ]
+  },
+  {
+   "code": 686195,
+   "n": 8,
+   "inv": 3,
+   "decycling_3_families_unordered": 318,
+   "inv_C3_dijoin_le_3": true,
+   "witness": [
+    [
+     61,
+     219,
+     230
+    ],
+    [
+     0,
+     7,
+     7
+    ]
+   ]
+  },
+  {
+   "code": 1151699,
+   "n": 8,
+   "inv": 3,
+   "decycling_3_families_unordered": 358,
+   "inv_C3_dijoin_le_3": true,
+   "witness": [
+    [
+     51,
+     90,
+     105
+    ],
+    [
+     0,
+     7,
+     7
+    ]
+   ]
+  },
+  {
+   "code": 20711,
+   "n": 8,
+   "inv": 3,
+   "decycling_3_families_unordered": 270,
+   "inv_C3_dijoin_le_3": true,
+   "witness": [
+    [
+     11,
+     241,
+     250
+    ],
+    [
+     0,
+     7,
+     7
+    ]
+   ]
+  },
+  {
+   "code": 20963,
+   "n": 8,
+   "inv": 3,
+   "decycling_3_families_unordered": 278,
+   "inv_C3_dijoin_le_3": true,
+   "witness": [
+    [
+     11,
+     242,
+     249
+    ],
+    [
+     0,
+     7,
+     7
+    ]
+   ]
+  },
+  {
+   "code": 20969,
+   "n": 8,
+   "inv": 3,
+   "decycling_3_families_unordered": 302,
+   "inv_C3_dijoin_le_3": true,
+   "witness": [
+    [
+     31,
+     237,
+     242
+    ],
+    [
+     0,
+     7,
+     7
+    ]
+   ]
+  },
+  {
+   "code": 35147,
+   "n": 8,
+   "inv": 3,
+   "decycling_3_families_unordered": 326,
+   "inv_C3_dijoin_le_3": true,
+   "witness": [
+    [
+     27,
+     104,
+     115
+    ],
+    [
+     0,
+     7,
+     7
+    ]
+   ]
+  },
+  {
+   "code": 35176,
+   "n": 8,
+   "inv": 3,
+   "decycling_3_families_unordered": 318,
+   "inv_C3_dijoin_le_3": true,
+   "witness": [
+    [
+     27,
+     46,
+     53
+    ],
+    [
+     0,
+     7,
+     7
+    ]
+   ]
+  },
+  {
+   "code": 35306,
+   "n": 8,
+   "inv": 3,
+   "decycling_3_families_unordered": 278,
+   "inv_C3_dijoin_le_3": true,
+   "witness": [
+    [
+     27,
+     42,
+     49
+    ],
+    [
+     0,
+     7,
+     7
+    ]
+   ]
+  },
+  {
+   "code": 35402,
+   "n": 8,
+   "inv": 3,
+   "decycling_3_families_unordered": 326,
+   "inv_C3_dijoin_le_3": true,
+   "witness": [
+    [
+     27,
+     106,
+     113
+    ],
+    [
+     0,
+     7,
+     7
+    ]
+   ]
+  },
+  {
+   "code": 35411,
+   "n": 8,
+   "inv": 3,
+   "decycling_3_families_unordered": 278,
+   "inv_C3_dijoin_le_3": true,
+   "witness": [
+    [
+     7,
+     88,
+     95
+    ],
+    [
+     0,
+     7,
+     7
+    ]
+   ]
+  },
+  {
+   "code": 35428,
+   "n": 8,
+   "inv": 3,
+   "decycling_3_families_unordered": 318,
+   "inv_C3_dijoin_le_3": true,
+   "witness": [
+    [
+     27,
+     45,
+     54
+    ],
+    [
+     0,
+     7,
+     7
+    ]
+   ]
+  },
+  {
+   "code": 35530,
+   "n": 8,
+   "inv": 3,
+   "decycling_3_families_unordered": 318,
+   "inv_C3_dijoin_le_3": true,
+   "witness": [
+    [
+     27,
+     106,
+     113
+    ],
+    [
+     0,
+     7,
+     7
+    ]
+   ]
+  },
+  {
+   "code": 35537,
+   "n": 8,
+   "inv": 3,
+   "decycling_3_families_unordered": 302,
+   "inv_C3_dijoin_le_3": true,
+   "witness": [
+    [
+     7,
+     91,
+     92
+    ],
+    [
+     0,
+     7,
+     7
+    ]
+   ]
+  },
+  {
+   "code": 36216,
+   "n": 8,
+   "inv": 3,
+   "decycling_3_families_unordered": 278,
+   "inv_C3_dijoin_le_3": true,
+   "witness": [
+    [
+     14,
+     21,
+     27
+    ],
+    [
+     0,
+     7,
+     7
+    ]
+   ]
+  },
+  {
+   "code": 36454,
+   "n": 8,
+   "inv": 3,
+   "decycling_3_families_unordered": 278,
+   "inv_C3_dijoin_le_3": true,
+   "witness": [
+    [
+     13,
+     50,
+     63
+    ],
+    [
+     0,
+     7,
+     7
+    ]
+   ]
+  },
+  {
+   "code": 37093,
+   "n": 8,
+   "inv": 3,
+   "decycling_3_families_unordered": 278,
+   "inv_C3_dijoin_le_3": true,
+   "witness": [
+    [
+     62,
+     196,
+     250
+    ],
+    [
+     0,
+     7,
+     7
+    ]
+   ]
+  },
+  {
+   "code": 37608,
+   "n": 8,
+   "inv": 3,
+   "decycling_3_families_unordered": 326,
+   "inv_C3_dijoin_le_3": true,
+   "witness": [
+    [
+     27,
+     235,
+     240
+    ],
+    [
+     0,
+     7,
+     7
+    ]
+   ]
+  },
+  {
+   "code": 37621,
+   "n": 8,
+   "inv": 3,
+   "decycling_3_families_unordered": 318,
+   "inv_C3_dijoin_le_3": true,
+   "witness": [
+    [
+     27,
+     234,
+     241
+    ],
+    [
+     0,
+     7,
+     7
+    ]
+   ]
+  },
+  {
+   "code": 37732,
+   "n": 8,
+   "inv": 3,
+   "decycling_3_families_unordered": 278,
+   "inv_C3_dijoin_le_3": true,
+   "witness": [
+    [
+     35,
+     196,
+     231
+    ],
+    [
+     0,
+     7,
+     7
+    ]
+   ]
+  },
+  {
+   "code": 37738,
+   "n": 8,
+   "inv": 3,
+   "decycling_3_families_unordered": 294,
+   "inv_C3_dijoin_le_3": true,
+   "witness": [
+    [
+     62,
+     217,
+     231
+    ],
+    [
+     0,
+     7,
+     7
+    ]
+   ]
+  },
+  {
+   "code": 37995,
+   "n": 8,
+   "inv": 3,
+   "decycling_3_families_unordered": 278,
+   "inv_C3_dijoin_le_3": true,
+   "witness": [
+    [
+     7,
+     217,
+     222
+    ],
+    [
+     0,
+     7,
+     7
+    ]
+   ]
+  },
+  {
+   "code": 38503,
+   "n": 8,
+   "inv": 3,
+   "decycling_3_families_unordered": 294,
+   "inv_C3_dijoin_le_3": true,
+   "witness": [
+    [
+     63,
+     206,
+     241
+    ],
+    [
+     0,
+     7,
+     7
+    ]
+   ]
+  },
+  {
+   "code": 38516,
+   "n": 8,
+   "inv": 3,
+   "decycling_3_families_unordered": 326,
+   "inv_C3_dijoin_le_3": true,
+   "witness": [
+    [
+     62,
+     207,
+     241
+    ],
+    [
+     0,
+     7,
+     7
+    ]
+   ]
+  },
+  {
+   "code": 38772,
+   "n": 8,
+   "inv": 3,
+   "decycling_3_families_unordered": 302,
+   "inv_C3_dijoin_le_3": true,
+   "witness": [
+    [
+     35,
+     199,
+     228
+    ],
+    [
+     0,
+     7,
+     7
+    ]
+   ]
+  },
+  {
+   "code": 43250,
+   "n": 8,
+   "inv": 3,
+   "decycling_3_families_unordered": 270,
+   "inv_C3_dijoin_le_3": true,
+   "witness": [
+    [
+     26,
+     35,
+     57
+    ],
+    [
+     0,
+     7,
+     7
+    ]
+   ]
+  },
+  {
+   "code": 43734,
+   "n": 8,
+   "inv": 3,
+   "decycling_3_families_unordered": 270,
+   "inv_C3_dijoin_le_3": true,
+   "witness": [
+    [
+     7,
+     82,
+     85
+    ],
+    [
+     0,
+     7,
+     7
+    ]
+   ]
+  },
+  {
+   "code": 43752,
+   "n": 8,
+   "inv": 3,
+   "decycling_3_families_unordered": 278,
+   "inv_C3_dijoin_le_3": true,
+   "witness": [
+    [
+     7,
+     41,
+     46
+    ],
+    [
+     0,
+     7,
+     7
+    ]
+   ]
+  },
+  {
+   "code": 45538,
+   "n": 8,
+   "inv": 3,
+   "decycling_3_families_unordered": 270,
+   "inv_C3_dijoin_le_3": true,
+   "witness": [
+    [
+     55,
+     196,
+     243
+    ],
+    [
+     0,
+     7,
+     7
+    ]
+   ]
+  },
+  {
+   "code": 46058,
+   "n": 8,
+   "inv": 3,
+   "decycling_3_families_unordered": 294,
+   "inv_C3_dijoin_le_3": true,
+   "witness": [
+    [
+     55,
+     212,
+     227
+    ],
+    [
+     0,
+     7,
+     7
+    ]
+   ]
+  },
+  {
+   "code": 46072,
+   "n": 8,
+   "inv": 3,
+   "decycling_3_families_unordered": 286,
+   "inv_C3_dijoin_le_3": true,
+   "witness": [
+    [
+     19,
+     227,
+     240
+    ],
+    [
+     0,
+     7,
+     7
+    ]
+   ]
+  },
+  {
+   "code": 68945,
+   "n": 8,
+   "inv": 3,
+   "decycling_3_families_unordered": 318,
+   "inv_C3_dijoin_le_3": true,
+   "witness": [
+    [
+     57,
+     92,
+     101
+    ],
+    [
+     0,
+     7,
+     7
+    ]
+   ]
+  },
+  {
+   "code": 69995,
+   "n": 8,
+   "inv": 3,
+   "decycling_3_families_unordered": 326,
+   "inv_C3_dijoin_le_3": true,
+   "witness": [
+    [
+     58,
+     200,
+     242
+    ],
+    [
+     0,
+     7,
+     7
+    ]
+   ]
+  },
+  {
+   "code": 70003,
+   "n": 8,
+   "inv": 3,
+   "decycling_3_families_unordered": 310,
+   "inv_C3_dijoin_le_3": true,
+   "witness": [
+    [
+     124,
+     133,
+     249
+    ],
+    [
+     0,
+     7,
+     7
+    ]
+   ]
+  },
+  {
+   "code": 70224,
+   "n": 8,
+   "inv": 3,
+   "decycling_3_families_unordered": 318,
+   "inv_C3_dijoin_le_3": true,
+   "witness": [
+    [
+     124,
+     158,
+     226
+    ],
+    [
+     0,
+     7,
+     7
+    ]
+   ]
+  },
+  {
+   "code": 70233,
+   "n": 8,
+   "inv": 3,
+   "decycling_3_families_unordered": 294,
+   "inv_C3_dijoin_le_3": true,
+   "witness": [
+    [
+     124,
+     140,
+     240
+    ],
+    [
+     0,
+     7,
+     7
+    ]
+   ]
+  },
+  {
+   "code": 70258,
+   "n": 8,
+   "inv": 3,
+   "decycling_3_families_unordered": 318,
+   "inv_C3_dijoin_le_3": true,
+   "witness": [
+    [
+     124,
+     158,
+     226
+    ],
+    [
+     0,
+     7,
+     7
+    ]
+   ]
+  },
+  {
+   "code": 70762,
+   "n": 8,
+   "inv": 3,
+   "decycling_3_families_unordered": 326,
+   "inv_C3_dijoin_le_3": true,
+   "witness": [
+    [
+     58,
+     219,
+     225
+    ],
+    [
+     0,
+     7,
+     7
+    ]
+   ]
+  },
+  {
+   "code": 70884,
+   "n": 8,
+   "inv": 3,
+   "decycling_3_families_unordered": 318,
+   "inv_C3_dijoin_le_3": true,
+   "witness": [
+    [
+     124,
+     186,
+     198
+    ],
+    [
+     0,
+     7,
+     7
+    ]
+   ]
+  },
+  {
+   "code": 70890,
+   "n": 8,
+   "inv": 3,
+   "decycling_3_families_unordered": 318,
+   "inv_C3_dijoin_le_3": true,
+   "witness": [
+    [
+     58,
+     219,
+     225
+    ],
+    [
+     0,
+     7,
+     7
+    ]
+   ]
+  },
+  {
+   "code": 71275,
+   "n": 8,
+   "inv": 3,
+   "decycling_3_families_unordered": 326,
+   "inv_C3_dijoin_le_3": true,
+   "witness": [
+    [
+     58,
+     202,
+     240
+    ],
+    [
+     0,
+     7,
+     7
+    ]
+   ]
+  },
+  {
+   "code": 71405,
+   "n": 8,
+   "inv": 3,
+   "decycling_3_families_unordered": 318,
+   "inv_C3_dijoin_le_3": true,
+   "witness": [
+    [
+     124,
+     186,
+     198
+    ],
+    [
+     0,
+     7,
+     7
+    ]
+   ]
+  },
+  {
+   "code": 72043,
+   "n": 8,
+   "inv": 3,
+   "decycling_3_families_unordered": 318,
+   "inv_C3_dijoin_le_3": true,
+   "witness": [
+    [
+     58,
+     200,
+     242
+    ],
+    [
+     0,
+     7,
+     7
+    ]
+   ]
+  },
+  {
+   "code": 72433,
+   "n": 8,
+   "inv": 3,
+   "decycling_3_families_unordered": 302,
+   "inv_C3_dijoin_le_3": true,
+   "witness": [
+    [
+     57,
+     219,
+     226
+    ],
+    [
+     0,
+     7,
+     7
+    ]
+   ]
+  },
+  {
+   "code": 78572,
+   "n": 8,
+   "inv": 3,
+   "decycling_3_families_unordered": 326,
+   "inv_C3_dijoin_le_3": true,
+   "witness": [
+    [
+     118,
+     149,
+     227
+    ],
+    [
+     0,
+     7,
+     7
+    ]
+   ]
+  },
+  {
+   "code": 78580,
+   "n": 8,
+   "inv": 3,
+   "decycling_3_families_unordered": 294,
+   "inv_C3_dijoin_le_3": true,
+   "witness": [
+    [
+     119,
+     149,
+     226
+    ],
+    [
+     0,
+     7,
+     7
+    ]
+   ]
+  },
+  {
+   "code": 78696,
+   "n": 8,
+   "inv": 3,
+   "decycling_3_families_unordered": 326,
+   "inv_C3_dijoin_le_3": true,
+   "witness": [
+    [
+     51,
+     208,
+     227
+    ],
+    [
+     0,
+     7,
+     7
+    ]
+   ]
+  },
+  {
+   "code": 79192,
+   "n": 8,
+   "inv": 3,
+   "decycling_3_families_unordered": 278,
+   "inv_C3_dijoin_le_3": true,
+   "witness": [
+    [
+     7,
+     176,
+     183
+    ],
+    [
+     0,
+     7,
+     7
+    ]
+   ]
+  },
+  {
+   "code": 79209,
+   "n": 8,
+   "inv": 3,
+   "decycling_3_families_unordered": 326,
+   "inv_C3_dijoin_le_3": true,
+   "witness": [
+    [
+     51,
+     210,
+     225
+    ],
+    [
+     0,
+     7,
+     7
+    ]
+   ]
+  },
+  {
+   "code": 79337,
+   "n": 8,
+   "inv": 3,
+   "decycling_3_families_unordered": 318,
+   "inv_C3_dijoin_le_3": true,
+   "witness": [
+    [
+     51,
+     210,
+     225
+    ],
+    [
+     0,
+     7,
+     7
+    ]
+   ]
+  },
+  {
+   "code": 80500,
+   "n": 8,
+   "inv": 3,
+   "decycling_3_families_unordered": 318,
+   "inv_C3_dijoin_le_3": true,
+   "witness": [
+    [
+     51,
+     209,
+     226
+    ],
+    [
+     0,
+     7,
+     7
+    ]
+   ]
+  },
+  {
+   "code": 85067,
+   "n": 8,
+   "inv": 3,
+   "decycling_3_families_unordered": 318,
+   "inv_C3_dijoin_le_3": true,
+   "witness": [
+    [
+     7,
+     104,
+     111
+    ],
+    [
+     0,
+     7,
+     7
+    ]
+   ]
+  },
+  {
+   "code": 85078,
+   "n": 8,
+   "inv": 3,
+   "decycling_3_families_unordered": 310,
+   "inv_C3_dijoin_le_3": true,
+   "witness": [
+    [
+     55,
+     82,
+     101
+    ],
+    [
+     0,
+     7,
+     7
+    ]
+   ]
+  },
+  {
+   "code": 85098,
+   "n": 8,
+   "inv": 3,
+   "decycling_3_families_unordered": 342,
+   "inv_C3_dijoin_le_3": true,
+   "witness": [
+    [
+     29,
+     42,
+     55
+    ],
+    [
+     0,
+     7,
+     7
+    ]
+   ]
+  },
+  {
+   "code": 85194,
+   "n": 8,
+   "inv": 3,
+   "decycling_3_families_unordered": 318,
+   "inv_C3_dijoin_le_3": true,
+   "witness": [
+    [
+     7,
+     106,
+     109
+    ],
+    [
+     0,
+     7,
+     7
+    ]
+   ]
+  },
+  {
+   "code": 85206,
+   "n": 8,
+   "inv": 3,
+   "decycling_3_families_unordered": 342,
+   "inv_C3_dijoin_le_3": true,
+   "witness": [
+    [
+     55,
+     82,
+     101
+    ],
+    [
+     0,
+     7,
+     7
+    ]
+   ]
+  },
+  {
+   "code": 86490,
+   "n": 8,
+   "inv": 3,
+   "decycling_3_families_unordered": 318,
+   "inv_C3_dijoin_le_3": true,
+   "witness": [
+    [
+     59,
+     74,
+     113
+    ],
+    [
+     0,
+     7,
+     7
+    ]
+   ]
+  },
+  {
+   "code": 86512,
+   "n": 8,
+   "inv": 3,
+   "decycling_3_families_unordered": 302,
+   "inv_C3_dijoin_le_3": true,
+   "witness": [
+    [
+     30,
+     111,
+     113
+    ],
+    [
+     0,
+     7,
+     7
+    ]
+   ]
+  },
+  {
+   "code": 86612,
+   "n": 8,
+   "inv": 3,
+   "decycling_3_families_unordered": 318,
+   "inv_C3_dijoin_le_3": true,
+   "witness": [
+    [
+     7,
+     168,
+     175
+    ],
+    [
+     0,
+     7,
+     7
+    ]
+   ]
+  },
+  {
+   "code": 86738,
+   "n": 8,
+   "inv": 3,
+   "decycling_3_families_unordered": 342,
+   "inv_C3_dijoin_le_3": true,
+   "witness": [
+    [
+     7,
+     171,
+     172
+    ],
+    [
+     0,
+     7,
+     7
+    ]
+   ]
+  },
+  {
+   "code": 86745,
+   "n": 8,
+   "inv": 3,
+   "decycling_3_families_unordered": 342,
+   "inv_C3_dijoin_le_3": true,
+   "witness": [
+    [
+     7,
+     170,
+     173
+    ],
+    [
+     0,
+     7,
+     7
+    ]
+   ]
+  },
+  {
+   "code": 86882,
+   "n": 8,
+   "inv": 3,
+   "decycling_3_families_unordered": 302,
+   "inv_C3_dijoin_le_3": true,
+   "witness": [
+    [
+     58,
+     95,
+     101
+    ],
+    [
+     0,
+     7,
+     7
+    ]
+   ]
+  },
+  {
+   "code": 87124,
+   "n": 8,
+   "inv": 3,
+   "decycling_3_families_unordered": 278,
+   "inv_C3_dijoin_le_3": true,
+   "witness": [
+    [
+     7,
+     168,
+     175
+    ],
+    [
+     0,
+     7,
+     7
+    ]
+   ]
+  },
+  {
+   "code": 87130,
+   "n": 8,
+   "inv": 3,
+   "decycling_3_families_unordered": 326,
+   "inv_C3_dijoin_le_3": true,
+   "witness": [
+    [
+     7,
+     169,
+     174
+    ],
+    [
+     0,
+     7,
+     7
+    ]
+   ]
+  },
+  {
+   "code": 87138,
+   "n": 8,
+   "inv": 3,
+   "decycling_3_families_unordered": 318,
+   "inv_C3_dijoin_le_3": true,
+   "witness": [
+    [
+     58,
+     93,
+     103
+    ],
+    [
+     0,
+     7,
+     7
+    ]
+   ]
+  },
+  {
+   "code": 87145,
+   "n": 8,
+   "inv": 3,
+   "decycling_3_families_unordered": 318,
+   "inv_C3_dijoin_le_3": true,
+   "witness": [
+    [
+     7,
+     168,
+     175
+    ],
+    [
+     0,
+     7,
+     7
+    ]
+   ]
+  },
+  {
+   "code": 87253,
+   "n": 8,
+   "inv": 3,
+   "decycling_3_families_unordered": 294,
+   "inv_C3_dijoin_le_3": true,
+   "witness": [
+    [
+     7,
+     170,
+     173
+    ],
+    [
+     0,
+     7,
+     7
+    ]
+   ]
+  },
+  {
+   "code": 87275,
+   "n": 8,
+   "inv": 3,
+   "decycling_3_families_unordered": 342,
+   "inv_C3_dijoin_le_3": true,
+   "witness": [
+    [
+     7,
+     171,
+     172
+    ],
+    [
+     0,
+     7,
+     7
+    ]
+   ]
+  },
+  {
+   "code": 87386,
+   "n": 8,
+   "inv": 3,
+   "decycling_3_families_unordered": 318,
+   "inv_C3_dijoin_le_3": true,
+   "witness": [
+    [
+     7,
+     169,
+     174
+    ],
+    [
+     0,
+     7,
+     7
+    ]
+   ]
+  },
+  {
+   "code": 87402,
+   "n": 8,
+   "inv": 3,
+   "decycling_3_families_unordered": 294,
+   "inv_C3_dijoin_le_3": true,
+   "witness": [
+    [
+     7,
+     169,
+     174
+    ],
+    [
+     0,
+     7,
+     7
+    ]
+   ]
+  },
+  {
+   "code": 87512,
+   "n": 8,
+   "inv": 3,
+   "decycling_3_families_unordered": 342,
+   "inv_C3_dijoin_le_3": true,
+   "witness": [
+    [
+     7,
+     170,
+     173
+    ],
+    [
+     0,
+     7,
+     7
+    ]
+   ]
+  },
+  {
+   "code": 87525,
+   "n": 8,
+   "inv": 3,
+   "decycling_3_families_unordered": 310,
+   "inv_C3_dijoin_le_3": true,
+   "witness": [
+    [
+     54,
+     81,
+     103
+    ],
+    [
+     0,
+     7,
+     7
+    ]
+   ]
+  },
+  {
+   "code": 87779,
+   "n": 8,
+   "inv": 3,
+   "decycling_3_families_unordered": 326,
+   "inv_C3_dijoin_le_3": true,
+   "witness": [
+    [
+     58,
+     73,
+     115
+    ],
+    [
+     0,
+     7,
+     7
+    ]
+   ]
+  },
+  {
+   "code": 88817,
+   "n": 8,
+   "inv": 3,
+   "decycling_3_families_unordered": 326,
+   "inv_C3_dijoin_le_3": true,
+   "witness": [
+    [
+     30,
+     41,
+     55
+    ],
+    [
+     0,
+     7,
+     7
+    ]
+   ]
+  },
+  {
+   "code": 94438,
+   "n": 8,
+   "inv": 3,
+   "decycling_3_families_unordered": 270,
+   "inv_C3_dijoin_le_3": true,
+   "witness": [
+    [
+     67,
+     133,
+     198
+    ],
+    [
+     0,
+     7,
+     7
+    ]
+   ]
+  },
+  {
+   "code": 94691,
+   "n": 8,
+   "inv": 3,
+   "decycling_3_families_unordered": 278,
+   "inv_C3_dijoin_le_3": true,
+   "witness": [
+    [
+     67,
+     133,
+     198
+    ],
+    [
+     0,
+     7,
+     7
+    ]
+   ]
+  },
+  {
+   "code": 102753,
+   "n": 8,
+   "inv": 3,
+   "decycling_3_families_unordered": 302,
+   "inv_C3_dijoin_le_3": true,
+   "witness": [
+    [
+     124,
+     133,
+     249
+    ],
+    [
+     0,
+     7,
+     7
+    ]
+   ]
+  },
+  {
+   "code": 103020,
+   "n": 8,
+   "inv": 3,
+   "decycling_3_families_unordered": 318,
+   "inv_C3_dijoin_le_3": true,
+   "witness": [
+    [
+     124,
+     159,
+     227
+    ],
+    [
+     0,
+     7,
+     7
+    ]
+   ]
+  },
+  {
+   "code": 103144,
+   "n": 8,
+   "inv": 3,
+   "decycling_3_families_unordered": 342,
+   "inv_C3_dijoin_le_3": true,
+   "witness": [
+    [
+     27,
+     235,
+     240
+    ],
+    [
+     0,
+     7,
+     7
+    ]
+   ]
+  },
+  {
+   "code": 103788,
+   "n": 8,
+   "inv": 3,
+   "decycling_3_families_unordered": 318,
+   "inv_C3_dijoin_le_3": true,
+   "witness": [
+    [
+     99,
+     165,
+     198
+    ],
+    [
+     0,
+     7,
+     7
+    ]
+   ]
+  },
+  {
+   "code": 104180,
+   "n": 8,
+   "inv": 3,
+   "decycling_3_families_unordered": 326,
+   "inv_C3_dijoin_le_3": true,
+   "witness": [
+    [
+     124,
+     141,
+     241
+    ],
+    [
+     0,
+     7,
+     7
+    ]
+   ]
+  },
+  {
+   "code": 105080,
+   "n": 8,
+   "inv": 3,
+   "decycling_3_families_unordered": 286,
+   "inv_C3_dijoin_le_3": true,
+   "witness": [
+    [
+     27,
+     235,
+     240
+    ],
+    [
+     0,
+     7,
+     7
+    ]
+   ]
+  },
+  {
+   "code": 146160,
+   "n": 8,
+   "inv": 3,
+   "decycling_3_families_unordered": 278,
+   "inv_C3_dijoin_le_3": true,
+   "witness": [
+    [
+     30,
+     235,
+     245
+    ],
+    [
+     0,
+     7,
+     7
+    ]
+   ]
+  },
+  {
+   "code": 152684,
+   "n": 8,
+   "inv": 3,
+   "decycling_3_families_unordered": 318,
+   "inv_C3_dijoin_le_3": true,
+   "witness": [
+    [
+     120,
+     157,
+     229
+    ],
+    [
+     0,
+     7,
+     7
+    ]
+   ]
+  },
+  {
+   "code": 152810,
+   "n": 8,
+   "inv": 3,
+   "decycling_3_families_unordered": 318,
+   "inv_C3_dijoin_le_3": true,
+   "witness": [
+    [
+     7,
+     170,
+     173
+    ],
+    [
+     0,
+     7,
+     7
+    ]
+   ]
+  },
+  {
+   "code": 153192,
+   "n": 8,
+   "inv": 3,
+   "decycling_3_families_unordered": 294,
+   "inv_C3_dijoin_le_3": true,
+   "witness": [
+    [
+     7,
+     169,
+     174
+    ],
+    [
+     0,
+     7,
+     7
+    ]
+   ]
+  },
+  {
+   "code": 154089,
+   "n": 8,
+   "inv": 3,
+   "decycling_3_families_unordered": 342,
+   "inv_C3_dijoin_le_3": true,
+   "witness": [
+    [
+     31,
+     237,
+     242
+    ],
+    [
+     0,
+     7,
+     7
+    ]
+   ]
+  },
+  {
+   "code": 154353,
+   "n": 8,
+   "inv": 3,
+   "decycling_3_families_unordered": 310,
+   "inv_C3_dijoin_le_3": true,
+   "witness": [
+    [
+     7,
+     234,
+     237
+    ],
+    [
+     0,
+     7,
+     7
+    ]
+   ]
+  },
+  {
+   "code": 169572,
+   "n": 8,
+   "inv": 3,
+   "decycling_3_families_unordered": 310,
+   "inv_C3_dijoin_le_3": true,
+   "witness": [
+    [
+     120,
+     190,
+     198
+    ],
+    [
+     0,
+     7,
+     7
+    ]
+   ]
+  },
+  {
+   "code": 169577,
+   "n": 8,
+   "inv": 3,
+   "decycling_3_families_unordered": 326,
+   "inv_C3_dijoin_le_3": true,
+   "witness": [
+    [
+     7,
+     171,
+     172
+    ],
+    [
+     0,
+     7,
+     7
+    ]
+   ]
+  },
+  {
+   "code": 169697,
+   "n": 8,
+   "inv": 3,
+   "decycling_3_families_unordered": 310,
+   "inv_C3_dijoin_le_3": true,
+   "witness": [
+    [
+     7,
+     187,
+     188
+    ],
+    [
+     0,
+     7,
+     7
+    ]
+   ]
+  },
+  {
+   "code": 170739,
+   "n": 8,
+   "inv": 3,
+   "decycling_3_families_unordered": 310,
+   "inv_C3_dijoin_le_3": true,
+   "witness": [
+    [
+     7,
+     219,
+     220
+    ],
+    [
+     0,
+     7,
+     7
+    ]
+   ]
+  },
+  {
+   "code": 177770,
+   "n": 8,
+   "inv": 3,
+   "decycling_3_families_unordered": 342,
+   "inv_C3_dijoin_le_3": true,
+   "witness": [
+    [
+     7,
+     170,
+     173
+    ],
+    [
+     0,
+     7,
+     7
+    ]
+   ]
+  },
+  {
+   "code": 177896,
+   "n": 8,
+   "inv": 3,
+   "decycling_3_families_unordered": 342,
+   "inv_C3_dijoin_le_3": true,
+   "witness": [
+    [
+     7,
+     169,
+     174
+    ],
+    [
+     0,
+     7,
+     7
+    ]
+   ]
+  },
+  {
+   "code": 178665,
+   "n": 8,
+   "inv": 3,
+   "decycling_3_families_unordered": 318,
+   "inv_C3_dijoin_le_3": true,
+   "witness": [
+    [
+     7,
+     210,
+     213
+    ],
+    [
+     0,
+     7,
+     7
+    ]
+   ]
+  },
+  {
+   "code": 178929,
+   "n": 8,
+   "inv": 3,
+   "decycling_3_families_unordered": 318,
+   "inv_C3_dijoin_le_3": true,
+   "witness": [
+    [
+     55,
+     213,
+     226
+    ],
+    [
+     0,
+     7,
+     7
+    ]
+   ]
+  },
+  {
+   "code": 186600,
+   "n": 8,
+   "inv": 3,
+   "decycling_3_families_unordered": 302,
+   "inv_C3_dijoin_le_3": true,
+   "witness": [
+    [
+     7,
+     202,
+     205
+    ],
+    [
+     0,
+     7,
+     7
+    ]
+   ]
+  },
+  {
+   "code": 594290,
+   "n": 8,
+   "inv": 3,
+   "decycling_3_families_unordered": 342,
+   "inv_C3_dijoin_le_3": true,
+   "witness": [
+    [
+     58,
+     201,
+     243
+    ],
+    [
+     0,
+     7,
+     7
+    ]
+   ]
+  },
+  {
+   "code": 594801,
+   "n": 8,
+   "inv": 3,
+   "decycling_3_families_unordered": 318,
+   "inv_C3_dijoin_le_3": true,
+   "witness": [
+    [
+     59,
+     217,
+     226
+    ],
+    [
+     0,
+     7,
+     7
+    ]
+   ]
+  },
+  {
+   "code": 596338,
+   "n": 8,
+   "inv": 3,
+   "decycling_3_families_unordered": 318,
+   "inv_C3_dijoin_le_3": true,
+   "witness": [
+    [
+     58,
+     201,
+     243
+    ],
+    [
+     0,
+     7,
+     7
+    ]
+   ]
+  },
+  {
+   "code": 603362,
+   "n": 8,
+   "inv": 3,
+   "decycling_3_families_unordered": 326,
+   "inv_C3_dijoin_le_3": true,
+   "witness": [
+    [
+     58,
+     89,
+     99
+    ],
+    [
+     0,
+     7,
+     7
+    ]
+   ]
+  },
+  {
+   "code": 669281,
+   "n": 8,
+   "inv": 3,
+   "decycling_3_families_unordered": 326,
+   "inv_C3_dijoin_le_3": true,
+   "witness": [
+    [
+     62,
+     77,
+     115
+    ],
+    [
+     0,
+     7,
+     7
+    ]
+   ]
+  },
+  {
+   "code": 669937,
+   "n": 8,
+   "inv": 3,
+   "decycling_3_families_unordered": 342,
+   "inv_C3_dijoin_le_3": true,
+   "witness": [
+    [
+     60,
+     201,
+     245
+    ],
+    [
+     0,
+     7,
+     7
+    ]
+   ]
+  },
+  {
+   "code": 686182,
+   "n": 8,
+   "inv": 3,
+   "decycling_3_families_unordered": 318,
+   "inv_C3_dijoin_le_3": true,
+   "witness": [
+    [
+     60,
+     218,
+     230
+    ],
+    [
+     0,
+     7,
+     7
+    ]
+   ]
+  },
+  {
+   "code": 686312,
+   "n": 8,
+   "inv": 3,
+   "decycling_3_families_unordered": 326,
+   "inv_C3_dijoin_le_3": true,
+   "witness": [
+    [
+     23,
+     229,
+     242
+    ],
+    [
+     0,
+     7,
+     7
+    ]
+   ]
+  },
+  {
+   "code": 1151209,
+   "n": 8,
+   "inv": 3,
+   "decycling_3_families_unordered": 358,
+   "inv_C3_dijoin_le_3": true,
+   "witness": [
+    [
+     124,
+     157,
+     225
+    ],
+    [
+     0,
+     7,
+     7
+    ]
+   ]
+  },
+  {
+   "code": 1151700,
+   "n": 8,
+   "inv": 3,
+   "decycling_3_families_unordered": 358,
+   "inv_C3_dijoin_le_3": true,
+   "witness": [
+    [
+     124,
+     154,
+     230
+    ],
+    [
+     0,
+     7,
+     7
+    ]
+   ]
+  },
+  {
+   "code": 1185138,
+   "n": 8,
+   "inv": 3,
+   "decycling_3_families_unordered": 358,
+   "inv_C3_dijoin_le_3": true,
+   "witness": [
+    [
+     121,
+     157,
+     228
+    ],
+    [
+     0,
+     7,
+     7
+    ]
+   ]
+  },
+  {
+   "code": 1209584,
+   "n": 8,
+   "inv": 3,
+   "decycling_3_families_unordered": 342,
+   "inv_C3_dijoin_le_3": true,
+   "witness": [
+    [
+     125,
+     153,
+     228
+    ],
+    [
+     0,
+     7,
+     7
+    ]
+   ]
+  }
+ ],
+ "min_unordered_3_families": 54,
+ "max_unordered_3_families": 798,
+ "codes_n7": [
+  168,
+  171,
+  290,
+  299,
+  353,
+  365,
+  555,
+  570,
+  616,
+  633,
+  672,
+  740,
+  749,
+  819,
+  1076,
+  1200,
+  1465,
+  1525,
+  4640,
+  5168,
+  5617,
+  11371
+ ]
+}

@@ -1,0 +1,40 @@
+1|18.5|supported|Born at Naples to the resident minister's wife; the entry text records the three children of the marriage of 1800.
+2|744.1|supported|Text gives his life dates (1700-14) and the journey of 1710.
+3|1561|supported|Text calls him a thirteen-year-old boy in 1777.
+4|1886.1|supported|A Roman parish list gives his age as 13 in 1777; first recorded 1776.
+5|1816|supported|Left England in September 1766; born 1749.
+6|1294.1|not supported|She is the merchant's wife; her first year (1780) is her husband's first recorded year at Leghorn, not her own arrival.
+7|4494|supported|Described as a boy at the Turin Academy in 1733.
+8|2021|supported|Text has her engaged at fifteen in 1774 (table age 16; within a year).
+9|18.4|supported|Born at Naples in 1803 to the resident minister's wife.
+10|3878.4|supported|Text gives her birth year (1779) and the departure in 1791.
+11|2853|supported|An infant in the winter of 1703-4; the family was again at Genoa in 1707.
+12|2738|supported|Text has him arrive at sixteen in 1779 (table age 17; within a year).
+13|2363|supported|Left England in November 1775 (born 1759); reached Italy in 1779 at twenty.
+14|2874.4|supported|One of three small children who died in 1797; her brothers were six and five; her own birth year is not in the text.
+15|5074|supported|In Florence with a governor in 1710; born 1693.
+16|744|supported|Text has him twelve in 1710 (table age 11; within a year).
+17|3627.3|supported|One of two small children in a Roman parish list of 1741.
+18|2135|supported|With a governor in 1706; born 1689.
+19|282.1|supported|Text gives c.1772 and calls her a little girl in 1787.
+20|1630|supported|With a tutor in 1714; born 1697.
+21|2874.2|supported|Text gives his age as six in 1797.
+22|2171|supported|Born at Florence in 1761, son of the inn-keeper.
+23|2332|supported|Text gives c.1745 and his death at Leghorn in 1758.
+24|2862|supported|At the English College in Rome 1764-70; born 1751.
+25|377|supported|Arrived at Turin in June 1762; born 1745.
+26|610|supported|Left England in 1734 after school (born 1719); reached Italy in 1739 at twenty.
+27|4670|not checkable|Travelled with a tutor after studying at Douai; the texts read give no age.
+28|2341.2|supported|Text records a son born in Rome in 1790.
+29|2715.2|supported|Text records her birth in Rome in 1780.
+30|2168|supported|Son of the Florence inn-keeper, born 1764.
+31|975.1|not supported|She is the subject's wife, who died in childbirth in 1765; her first year (1760) is the start of her husband's stay.
+32|3593.7|supported|Son travelling with his parents and sisters in 1791; born 1778.
+33|5221|supported|Text says he was at Naples with his parents as a boy in 1765-67.
+34|4029|supported|The father's entry calls him a fourteen-year-old son in 1782.
+35|3593.8|supported|Son travelling with his parents and sisters in 1791; born 1785.
+36|116.1|supported|One of the younger daughters travelling with her parents in 1789; born 1775.
+37|1751.2|supported|Eldest son (born 1706) of the consul at Naples from 1707.
+38|402.1|supported|Text gives 1696 and his presence at Modena in 1711.
+39|4015.1|supported|Born in Paris in 1725; the parents came to Italy soon after.
+40|1557.2|supported|Text gives his life dates (1784-1824) and has him in Rome as a child in 1788.

@@ -1,0 +1,18 @@
+{
+ "9": {
+  "counterexamples": 10,
+  "first_ineq_fails": 2,
+  "second_ineq_fails": 9,
+  "both_fail": 1,
+  "of_these_MP_first_fails": 4,
+  "of_these_MP_second_fails": 8
+ },
+ "10": {
+  "counterexamples": 120,
+  "first_ineq_fails": 33,
+  "second_ineq_fails": 111,
+  "both_fail": 24,
+  "of_these_MP_first_fails": 43,
+  "of_these_MP_second_fails": 74
+ }
+}

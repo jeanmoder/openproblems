@@ -1,0 +1,16 @@
+{
+ "N": 1500,
+ "delannoy": [
+  1462,
+  3041
+ ],
+ "t11_weight_one": [
+  884,
+  3041
+ ],
+ "T11": [
+  0,
+  3041
+ ],
+ "eisenstein_identity_400_coefficients": true
+}

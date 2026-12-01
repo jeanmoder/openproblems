@@ -1,0 +1,20 @@
+181|3043|E|0|self|resident|age_stated|3043|The subject went to Florence in 1705 at thirteen to study painting; he has an entry with birth year.
+182|909|N|0|||none||Figure of speech.
+183|2767|E|0|other|tour|born_in_italy|1968.2|Midwife to the Duchess of Gloucester, whose son born in Rome in 1776 has an entry (no birth year recorded).
+184|3728|N|0|||none||A younger brother who inherited later.
+185|4530|N|0|||none||His wife described as someone's sister.
+186|1182|E|0|own|tour|kin_word|1181|The brother said to have toured with him has an entry with birth year.
+187|60|A|0|own|resident|kin_word|55|Took over his adult brother's business; the brother has an entry.
+188|872|N|0|||none||Other people's siblings.
+189|2836|N|0|||none||The subject described as someone's brother.
+190|1167|N|0|||none||His sister was in England.
+191|4688|A|0|own|resident|kin_word|4688.1|Lived at Messina with his brother, who has an entry; no sign either was a minor.
+192|292|A|0|other|tour|kin_word|2871|Left Rome with an adult couple and the husband's sister.
+193|2307|A|0|own|tour|kin_word|3377|Lived at Naples with her married sister, who has an entry.
+194|5215|N|0|||none||A Venetian's brother.
+195|443|N|0|||none||A sister in England and foreign princes.
+196|2504|A|0|own|tour|kin_word|2509;2501|Three brothers aged about 21 to 26, all with entries.
+197|1285|E|0|other|tour|kin_word|185|The Earl of Haddington's younger brother, then about seventeen, has an entry with birth year.
+198|4673|N|0|||none||An enquiry from his sister in England.
+199|465|N|0|||none||A brother in England.
+200|5141|A|0|own|resident|kin_word||An adult brother who carried on his business in Venice.

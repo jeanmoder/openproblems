@@ -1,0 +1,29 @@
+haplotype,n_sequences,n_host_groups,n_countries,n_studies,host_groups,countries,(unknown),cattle,dog,other,other carnivore,tick,wild ruminant,accessions
+H001,60,3,20,25,(unknown);dog;tick,(unknown);Colombia;Croatia;Cuba;France;Germany;India;Italy;Japan;Malaysia;Philippines;Portugal;Romania;South Africa;Spain;Taiwan;Thailand;Turkey;Viet Nam;Zambia,8,0,46,0,0,6,0,AF156784;AF286699;AF303467;AF536828;AY077619;AY530806;EF139459;EU439943;JF683610;JQ396431;JQ894779;JX893521;JX976181;KT982643;KU500900;KU500901;KU500902;KU500904;KU500905;KU500906;KU500907;KU500908;KU500909;KU500910;KU500912;KU500914;KX180944;KX792089;KY114935;KY594914
+H024,3,3,1,1,cattle;other carnivore;tick,China,0,1,0,0,1,1,0,MZ148474;MZ230571;PV834200
+H016,3,2,3,3,cattle;dog,(unknown);China;India,0,1,2,0,0,0,0,KX818218;MW440530;MZ148475
+H004,2,1,1,1,wild ruminant,China,0,0,0,0,0,0,2,KJ659044;KJ659045
+H013,2,2,2,2,(unknown);other,(unknown);China,1,0,0,1,0,0,0,KU586031;ON152888
+H008,2,1,1,1,other,China,0,0,0,2,0,0,0,KU585988;KU586124
+H021,2,2,1,1,cattle;dog,Viet Nam,0,1,1,0,0,0,0,MH686049;MH686050
+H002,1,1,1,1,dog,Venezuela,0,0,1,0,0,0,0,AF287153
+H019,1,1,1,1,cattle,China,0,1,0,0,0,0,0,MF289478
+H010,1,1,1,1,other,China,0,0,0,1,0,0,0,KU585997
+H012,1,1,1,1,other,China,0,0,0,1,0,0,0,KU586006
+H027,1,1,1,1,tick,Taiwan,0,0,0,0,0,1,0,OK560281
+H006,1,1,1,1,dog,Malaysia,0,0,1,0,0,0,0,KU500911
+H009,1,1,1,1,other,China,0,0,0,1,0,0,0,KU585989
+H017,1,1,1,1,(unknown),(unknown),1,0,0,0,0,0,0,M82801
+H011,1,1,1,1,other,China,0,0,0,1,0,0,0,KU586001
+H025,1,1,1,1,cattle,China,0,1,0,0,0,0,0,MZ148476
+H015,1,1,1,1,dog,(unknown),0,0,1,0,0,0,0,KX447505
+H026,1,1,1,1,cattle,China,0,1,0,0,0,0,0,MZ148477
+H014,1,1,1,1,other,China,0,0,0,1,0,0,0,KU586058
+H020,1,1,1,1,cattle,Viet Nam,0,1,0,0,0,0,0,MH686048
+H022,1,1,1,1,dog,Cuba,0,0,1,0,0,0,0,MK506833
+H028,1,1,1,1,tick,Taiwan,0,0,0,0,0,1,0,OK560282
+H018,1,1,1,1,cattle,China,0,1,0,0,0,0,0,MF289477
+H005,1,1,1,1,dog,Malaysia,0,0,1,0,0,0,0,KU500903
+H007,1,1,1,1,dog,Malaysia,0,0,1,0,0,0,0,KU500913
+H003,1,1,1,1,tick,Democratic Republic of the Congo,0,0,0,0,0,1,0,AF478131
+H023,1,1,1,1,cattle,China,0,1,0,0,0,0,0,MN193068

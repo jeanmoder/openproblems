@@ -1,0 +1,244 @@
+{
+ "thresholds": {
+  "16S": 0.9951,
+  "groEL": 0.8418,
+  "gltA": 0.6696
+ },
+ "n_screened": 395,
+ "by_host_marker": {
+  "(none) | 16S rRNA": {
+   "n_records": 12,
+   "best_identity": 0.99862,
+   "threshold": 0.9951,
+   "in_complex": "yes",
+   "best_accession": "KC189854",
+   "best_organism": "Anaplasma sp. 'Omatjenne'",
+   "n_in_complex": 2
+  },
+  "Aepyceros melampus | 16S rRNA": {
+   "n_records": 11,
+   "best_identity": 0.99726,
+   "threshold": 0.9951,
+   "in_complex": "yes",
+   "best_accession": "OQ909474",
+   "best_organism": "Anaplasma sp.",
+   "n_in_complex": 4
+  },
+  "African buffalo | groEL": {
+   "n_records": 7,
+   "best_identity": 0.7761,
+   "threshold": 0.8418,
+   "in_complex": "no",
+   "best_accession": "KX714584",
+   "best_organism": "Anaplasma centrale",
+   "n_in_complex": 0
+  },
+  "Crocuta crocuta | 16S rRNA": {
+   "n_records": 1,
+   "best_identity": 0.97805,
+   "threshold": 0.9951,
+   "in_complex": "no",
+   "best_accession": "OQ909506",
+   "best_organism": "Anaplasma sp.",
+   "n_in_complex": 0
+  },
+  "Equus quagga burchellii | 16S rRNA": {
+   "n_records": 8,
+   "best_identity": 0.99384,
+   "threshold": 0.9951,
+   "in_complex": "no",
+   "best_accession": "OQ909448",
+   "best_organism": "Anaplasma sp.",
+   "n_in_complex": 0
+  },
+  "Homo sapiens | 16S rRNA": {
+   "n_records": 109,
+   "best_identity": 1.0,
+   "threshold": 0.9951,
+   "in_complex": "yes",
+   "best_accession": "MW547477",
+   "best_organism": "uncultured Anaplasma sp.",
+   "n_in_complex": 13
+  },
+  "Homo sapiens | gltA": {
+   "n_records": 2,
+   "best_identity": 0.66,
+   "threshold": 0.6696,
+   "in_complex": "no",
+   "best_accession": "OQ693620",
+   "best_organism": "Anaplasma bovis",
+   "n_in_complex": 0
+  },
+  "Homo sapiens | groEL": {
+   "n_records": 25,
+   "best_identity": 0.82857,
+   "threshold": 0.8418,
+   "in_complex": "no",
+   "best_accession": "AF033101",
+   "best_organism": "Anaplasma phagocytophilum",
+   "n_in_complex": 0
+  },
+  "Homo sapiens (female) | 16S rRNA": {
+   "n_records": 1,
+   "best_identity": 0.96901,
+   "threshold": 0.9951,
+   "in_complex": "no",
+   "best_accession": "JF514507",
+   "best_organism": "Anaplasma ovis",
+   "n_in_complex": 0
+  },
+  "Ixodes ricinus | 16S rRNA": {
+   "n_records": 2,
+   "best_identity": 0.99214,
+   "threshold": 0.9951,
+   "in_complex": "no",
+   "best_accession": "JN181073",
+   "best_organism": "Anaplasma phagocytophilum",
+   "n_in_complex": 0
+  },
+  "Loxodonta africana | 16S rRNA": {
+   "n_records": 6,
+   "best_identity": 0.9959,
+   "threshold": 0.9951,
+   "in_complex": "yes",
+   "best_accession": "OQ909462",
+   "best_organism": "Anaplasma sp.",
+   "n_in_complex": 2
+  },
+  "Nanger granti (Grant's gazelle) | 16S rRNA": {
+   "n_records": 2,
+   "best_identity": 0.97052,
+   "threshold": 0.9951,
+   "in_complex": "no",
+   "best_accession": "KU569703",
+   "best_organism": "Anaplasma bovis",
+   "n_in_complex": 0
+  },
+  "Panthera leo | 16S rRNA": {
+   "n_records": 45,
+   "best_identity": 0.99659,
+   "threshold": 0.9951,
+   "in_complex": "yes",
+   "best_accession": "OQ909473",
+   "best_organism": "Anaplasma sp.",
+   "n_in_complex": 3
+  },
+  "Panthera leo | gltA": {
+   "n_records": 3,
+   "best_identity": 0.64067,
+   "threshold": 0.6696,
+   "in_complex": "no",
+   "best_accession": "PQ611146",
+   "best_organism": "uncultured Anaplasma sp.",
+   "n_in_complex": 0
+  },
+  "Panthera leo | groEL": {
+   "n_records": 1,
+   "best_identity": 0.81547,
+   "threshold": 0.8418,
+   "in_complex": "no",
+   "best_accession": "PQ611148",
+   "best_organism": "uncultured Anaplasma sp.",
+   "n_in_complex": 0
+  },
+  "Panthera pardus | 16S rRNA": {
+   "n_records": 16,
+   "best_identity": 0.99726,
+   "threshold": 0.9951,
+   "in_complex": "yes",
+   "best_accession": "OQ909475",
+   "best_organism": "Anaplasma sp.",
+   "n_in_complex": 5
+  },
+  "Phacochoerus africanus | 16S rRNA": {
+   "n_records": 4,
+   "best_identity": 0.97805,
+   "threshold": 0.9951,
+   "in_complex": "no",
+   "best_accession": "OQ909505",
+   "best_organism": "Anaplasma sp.",
+   "n_in_complex": 0
+  },
+  "Phacochoerus africanus | groEL": {
+   "n_records": 3,
+   "best_identity": 0.77138,
+   "threshold": 0.8418,
+   "in_complex": "no",
+   "best_accession": "PQ683502",
+   "best_organism": "Candidatus Anaplasma sp. K34",
+   "n_in_complex": 0
+  },
+  "Syncerus caffer | 16S rRNA": {
+   "n_records": 59,
+   "best_identity": 0.99799,
+   "threshold": 0.9951,
+   "in_complex": "yes",
+   "best_accession": "KR492637",
+   "best_organism": "uncultured Anaplasma sp.",
+   "n_in_complex": 6
+  },
+  "Syncerus caffer | groEL": {
+   "n_records": 35,
+   "best_identity": 0.78936,
+   "threshold": 0.8418,
+   "in_complex": "no",
+   "best_accession": "KR492657",
+   "best_organism": "uncultured Anaplasma sp.",
+   "n_in_complex": 0
+  },
+  "Tragelaphus strepsiceros | 16S rRNA": {
+   "n_records": 9,
+   "best_identity": 0.99687,
+   "threshold": 0.9951,
+   "in_complex": "yes",
+   "best_accession": "PV660589",
+   "best_organism": "uncultured Anaplasma sp.",
+   "n_in_complex": 4
+  },
+  "Vulpes vulpes | 16S rRNA": {
+   "n_records": 5,
+   "best_identity": 0.99217,
+   "threshold": 0.9951,
+   "in_complex": "no",
+   "best_accession": "MH328211",
+   "best_organism": "Anaplasma phagocytophilum",
+   "n_in_complex": 0
+  },
+  "Vulpes vulpes | groEL": {
+   "n_records": 11,
+   "best_identity": 0.82857,
+   "threshold": 0.8418,
+   "in_complex": "no",
+   "best_accession": "ON153216",
+   "best_organism": "Anaplasma phagocytophilum",
+   "n_in_complex": 0
+  },
+  "Vulpes vulpes (red fox) | 16S rRNA": {
+   "n_records": 7,
+   "best_identity": 0.99177,
+   "threshold": 0.9951,
+   "in_complex": "no",
+   "best_accession": "KU705190",
+   "best_organism": "Anaplasma phagocytophilum",
+   "n_in_complex": 0
+  },
+  "black-backed jackal | 16S rRNA": {
+   "n_records": 10,
+   "best_identity": 0.98263,
+   "threshold": 0.9951,
+   "in_complex": "no",
+   "best_accession": "MT918374",
+   "best_organism": "uncultured Anaplasma sp.",
+   "n_in_complex": 0
+  },
+  "lion (Panthera leo) | 16S rRNA": {
+   "n_records": 1,
+   "best_identity": 0.97602,
+   "threshold": 0.9951,
+   "in_complex": "no",
+   "best_accession": "EF547934",
+   "best_organism": "Anaplasma phagocytophilum",
+   "n_in_complex": 0
+  }
+ }
+}

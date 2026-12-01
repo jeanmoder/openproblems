@@ -1,0 +1,14 @@
+{
+ "n": 6,
+ "digraphs_tested": 9838591,
+ "violations": 0,
+ "maximisers_found": 1,
+ "second_best_H": 2.4917180180002485,
+ "dom_viol": 0,
+ "eq_all": 1,
+ "H_DC6_bits": 2.5095783791945983,
+ "two_pow_H_DC6": 5.694536337863123,
+ "max_H": 2.5095783791945983,
+ "gap_bits": 0.01786036119434975,
+ "seconds": 140.3
+}

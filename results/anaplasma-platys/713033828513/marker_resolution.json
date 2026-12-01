@@ -1,0 +1,343 @@
+{
+ "16S": {
+  "window_bp": 840,
+  "n_records": 219,
+  "n_haplotypes": 51,
+  "segregating_sites": 96,
+  "segregating_sites_per_100bp": 11.43,
+  "nucleotide_diversity_pi": 0.01021,
+  "haplotypes_per_100_records": 23.3,
+  "dominant_haplotype_by_host_group": {
+   "(unknown)": {
+    "haplotype": "H002",
+    "n": 11
+   },
+   "camel": {
+    "haplotype": "H009",
+    "n": 28
+   },
+   "cattle": {
+    "haplotype": "H041",
+    "n": 22
+   },
+   "dog": {
+    "haplotype": "H002",
+    "n": 28
+   },
+   "tick": {
+    "haplotype": "H002",
+    "n": 8
+   },
+   "wild ruminant": {
+    "haplotype": "H009",
+    "n": 5
+   }
+  },
+  "dominant_haplotype_pairwise": {
+   "(unknown) vs camel": {
+    "haplotypes": "H002 vs H009",
+    "differences": 1,
+    "percent_identity": 99.88
+   },
+   "(unknown) vs cattle": {
+    "haplotypes": "H002 vs H041",
+    "differences": 25,
+    "percent_identity": 97.02
+   },
+   "(unknown) vs dog": {
+    "haplotypes": "H002 vs H002",
+    "differences": 0,
+    "percent_identity": 100.0
+   },
+   "(unknown) vs tick": {
+    "haplotypes": "H002 vs H002",
+    "differences": 0,
+    "percent_identity": 100.0
+   },
+   "(unknown) vs wild ruminant": {
+    "haplotypes": "H002 vs H009",
+    "differences": 1,
+    "percent_identity": 99.88
+   },
+   "camel vs cattle": {
+    "haplotypes": "H009 vs H041",
+    "differences": 24,
+    "percent_identity": 97.14
+   },
+   "camel vs dog": {
+    "haplotypes": "H009 vs H002",
+    "differences": 1,
+    "percent_identity": 99.88
+   },
+   "camel vs tick": {
+    "haplotypes": "H009 vs H002",
+    "differences": 1,
+    "percent_identity": 99.88
+   },
+   "camel vs wild ruminant": {
+    "haplotypes": "H009 vs H009",
+    "differences": 0,
+    "percent_identity": 100.0
+   },
+   "cattle vs dog": {
+    "haplotypes": "H041 vs H002",
+    "differences": 25,
+    "percent_identity": 97.02
+   },
+   "cattle vs tick": {
+    "haplotypes": "H041 vs H002",
+    "differences": 25,
+    "percent_identity": 97.02
+   },
+   "cattle vs wild ruminant": {
+    "haplotypes": "H041 vs H009",
+    "differences": 24,
+    "percent_identity": 97.14
+   },
+   "dog vs tick": {
+    "haplotypes": "H002 vs H002",
+    "differences": 0,
+    "percent_identity": 100.0
+   },
+   "dog vs wild ruminant": {
+    "haplotypes": "H002 vs H009",
+    "differences": 1,
+    "percent_identity": 99.88
+   },
+   "tick vs wild ruminant": {
+    "haplotypes": "H002 vs H009",
+    "differences": 1,
+    "percent_identity": 99.88
+   }
+  }
+ },
+ "groEL": {
+  "window_bp": 410,
+  "n_records": 293,
+  "n_haplotypes": 55,
+  "segregating_sites": 141,
+  "segregating_sites_per_100bp": 34.39,
+  "nucleotide_diversity_pi": 0.08266,
+  "haplotypes_per_100_records": 18.8,
+  "dominant_haplotype_by_host_group": {
+   "(unknown)": {
+    "haplotype": "H001",
+    "n": 6
+   },
+   "camel": {
+    "haplotype": "H043",
+    "n": 10
+   },
+   "cattle": {
+    "haplotype": "H019",
+    "n": 11
+   },
+   "dog": {
+    "haplotype": "H001",
+    "n": 65
+   },
+   "other carnivore": {
+    "haplotype": "H001",
+    "n": 5
+   },
+   "sheep/goat": {
+    "haplotype": "H003",
+    "n": 70
+   },
+   "tick": {
+    "haplotype": "H001",
+    "n": 9
+   }
+  },
+  "dominant_haplotype_pairwise": {
+   "(unknown) vs camel": {
+    "haplotypes": "H001 vs H043",
+    "differences": 56,
+    "percent_identity": 86.34
+   },
+   "(unknown) vs cattle": {
+    "haplotypes": "H001 vs H019",
+    "differences": 58,
+    "percent_identity": 85.85
+   },
+   "(unknown) vs dog": {
+    "haplotypes": "H001 vs H001",
+    "differences": 0,
+    "percent_identity": 100.0
+   },
+   "(unknown) vs other carnivore": {
+    "haplotypes": "H001 vs H001",
+    "differences": 0,
+    "percent_identity": 100.0
+   },
+   "(unknown) vs sheep/goat": {
+    "haplotypes": "H001 vs H003",
+    "differences": 31,
+    "percent_identity": 92.44
+   },
+   "(unknown) vs tick": {
+    "haplotypes": "H001 vs H001",
+    "differences": 0,
+    "percent_identity": 100.0
+   },
+   "camel vs cattle": {
+    "haplotypes": "H043 vs H019",
+    "differences": 55,
+    "percent_identity": 86.59
+   },
+   "camel vs dog": {
+    "haplotypes": "H043 vs H001",
+    "differences": 56,
+    "percent_identity": 86.34
+   },
+   "camel vs other carnivore": {
+    "haplotypes": "H043 vs H001",
+    "differences": 56,
+    "percent_identity": 86.34
+   },
+   "camel vs sheep/goat": {
+    "haplotypes": "H043 vs H003",
+    "differences": 51,
+    "percent_identity": 87.56
+   },
+   "camel vs tick": {
+    "haplotypes": "H043 vs H001",
+    "differences": 56,
+    "percent_identity": 86.34
+   },
+   "cattle vs dog": {
+    "haplotypes": "H019 vs H001",
+    "differences": 58,
+    "percent_identity": 85.85
+   },
+   "cattle vs other carnivore": {
+    "haplotypes": "H019 vs H001",
+    "differences": 58,
+    "percent_identity": 85.85
+   },
+   "cattle vs sheep/goat": {
+    "haplotypes": "H019 vs H003",
+    "differences": 58,
+    "percent_identity": 85.85
+   },
+   "cattle vs tick": {
+    "haplotypes": "H019 vs H001",
+    "differences": 58,
+    "percent_identity": 85.85
+   },
+   "dog vs other carnivore": {
+    "haplotypes": "H001 vs H001",
+    "differences": 0,
+    "percent_identity": 100.0
+   },
+   "dog vs sheep/goat": {
+    "haplotypes": "H001 vs H003",
+    "differences": 31,
+    "percent_identity": 92.44
+   },
+   "dog vs tick": {
+    "haplotypes": "H001 vs H001",
+    "differences": 0,
+    "percent_identity": 100.0
+   },
+   "other carnivore vs sheep/goat": {
+    "haplotypes": "H001 vs H003",
+    "differences": 31,
+    "percent_identity": 92.44
+   },
+   "other carnivore vs tick": {
+    "haplotypes": "H001 vs H001",
+    "differences": 0,
+    "percent_identity": 100.0
+   },
+   "sheep/goat vs tick": {
+    "haplotypes": "H003 vs H001",
+    "differences": 31,
+    "percent_identity": 92.44
+   }
+  }
+ },
+ "gltA": {
+  "window_bp": 460,
+  "n_records": 192,
+  "n_haplotypes": 40,
+  "segregating_sites": 211,
+  "segregating_sites_per_100bp": 45.87,
+  "nucleotide_diversity_pi": 0.14858,
+  "haplotypes_per_100_records": 20.8,
+  "dominant_haplotype_by_host_group": {
+   "(unknown)": {
+    "haplotype": "H020",
+    "n": 7
+   },
+   "camel": {
+    "haplotype": "H007",
+    "n": 5
+   },
+   "cattle": {
+    "haplotype": "H014",
+    "n": 5
+   },
+   "dog": {
+    "haplotype": "H001",
+    "n": 44
+   },
+   "sheep/goat": {
+    "haplotype": "H020",
+    "n": 41
+   }
+  },
+  "dominant_haplotype_pairwise": {
+   "(unknown) vs camel": {
+    "haplotypes": "H020 vs H007",
+    "differences": 133,
+    "percent_identity": 71.09
+   },
+   "(unknown) vs cattle": {
+    "haplotypes": "H020 vs H014",
+    "differences": 127,
+    "percent_identity": 72.39
+   },
+   "(unknown) vs dog": {
+    "haplotypes": "H020 vs H001",
+    "differences": 70,
+    "percent_identity": 84.78
+   },
+   "(unknown) vs sheep/goat": {
+    "haplotypes": "H020 vs H020",
+    "differences": 0,
+    "percent_identity": 100.0
+   },
+   "camel vs cattle": {
+    "haplotypes": "H007 vs H014",
+    "differences": 109,
+    "percent_identity": 76.3
+   },
+   "camel vs dog": {
+    "haplotypes": "H007 vs H001",
+    "differences": 115,
+    "percent_identity": 75.0
+   },
+   "camel vs sheep/goat": {
+    "haplotypes": "H007 vs H020",
+    "differences": 133,
+    "percent_identity": 71.09
+   },
+   "cattle vs dog": {
+    "haplotypes": "H014 vs H001",
+    "differences": 119,
+    "percent_identity": 74.13
+   },
+   "cattle vs sheep/goat": {
+    "haplotypes": "H014 vs H020",
+    "differences": 127,
+    "percent_identity": 72.39
+   },
+   "dog vs sheep/goat": {
+    "haplotypes": "H001 vs H020",
+    "differences": 70,
+    "percent_identity": 84.78
+   }
+  }
+ }
+}

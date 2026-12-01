@@ -1,0 +1,30 @@
+# secrets and local settings: never in the repository
+.env
+.env.*
+.dev.vars
+*.pem
+*.key
+config.local.*
+
+# what is installed or made on a computer
+node_modules
+.venv
+.duckdb
+.wrangler
+data
+.DS_Store
+.idea
+.claude
+.vscode
+__pycache__
+*.pyc
+
+# plans, pitches and lists that are their owner's and not part of the software
+docs/launch
+docs/outreach
+pitch
+gc.xml
+
+# the reviewers' full output holds draft notes addressed to named authors, which the site shows only to whoever holds the case.
+# its summary is in docs/audit.json
+reviews

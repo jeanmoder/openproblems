@@ -1,0 +1,61 @@
+{
+  "pid": 316110258307,
+  "status": "already solved elsewhere",
+  "headline": "Conjecture 2.5 is true for all n >= 2, h >= 1: |Aut(T_{n,h})| = (n!)^((n^h-1)/(n-1)). It is the classical fact that the automorphism group of the complete rooted n-ary tree of depth h is the h-fold iterated wreath product of S_n; a full elementary proof for the paper's unrooted definition (the root is the unique vertex of degree n) and machine checks are supplied.",
+  "numbers": {
+    "exhaustive_enumeration_cases": {
+      "(2,1)": 2,
+      "(2,2)": 8,
+      "(2,3)": 128,
+      "(2,4)": 32768,
+      "(3,1)": 6,
+      "(3,2)": 1296,
+      "(4,1)": 24,
+      "(5,1)": 120,
+      "(6,1)": 720,
+      "(7,1)": 5040
+    },
+    "orbit_stabiliser_search_cases": {
+      "(5,2)": 2985984000000,
+      "(6,2)": 100306130042880000000,
+      "(3,3)": 13060694016,
+      "(4,2)": 7962624,
+      "(8,1)": 40320
+    },
+    "exact_tree_counter_cases_equal_formula": 51,
+    "largest_case": {
+      "n": 10,
+      "h": 5,
+      "vertices": 111111,
+      "digits_of_Aut": 72886
+    },
+    "trees_used_to_validate_counter": 94,
+    "verify_seconds": 14
+  },
+  "sources": [
+    "https://doi.org/10.1088/1742-6596/1872/1/012011 (source paper, PDF read)",
+    "https://arxiv.org/abs/1801.05801 (Bencs, Toth; Sec. 2.1: iterated wreath product of S_d = Aut of d-ary rooted tree of depth n)",
+    "https://arxiv.org/abs/2405.15391 (Scarabotti; eq. (2.2))",
+    "https://doi.org/10.1016/j.aam.2003.12.001 (Orellana, Orrison, Rockmore; order of wreath product, binary case) via https://math.hmc.edu/wp-content/uploads/sites/11/2019/06/Rooted-Trees.pdf",
+    "https://en.wikipedia.org/wiki/Wreath_product"
+  ],
+  "limits": [
+    "Exhaustive enumeration only for small cases; n >= 5 with h >= 2 checked by orbit-stabiliser search (n = 5, 6; h = 2) and by an exact tree-automorphism counter validated on all trees with at most 9 vertices.",
+    "The formula needs n >= 2 (fails for n = 1) and Definition 2.1 (all leaves at depth h).",
+    "First appearance of the result in the literature not traced; not reviewed by a specialist."
+  ],
+  "title": "A complete n-ary tree of depth h has (n!)^((n^h − 1)/(n − 1)) automorphisms: a classical fact, with a proof",
+  "checked": "The agent's verify.py passes. The formula was checked by hand on the smallest case (n = 2, depth 2: 8 automorphisms). Not otherwise recomputed.",
+  "date": "2026-11-27",
+  "by": "AI agent",
+  "adds": "A complete proof for the paper's own (unrooted) definition, and machine counts on small cases.",
+  "earlier": [
+    {
+      "date": "classical",
+      "who": "textbook fact",
+      "where": "for example arXiv:1801.05801, section 2.1",
+      "what": "The automorphism group of the complete rooted n-ary tree is an iterated wreath product of symmetric groups",
+      "url": "https://arxiv.org/abs/1801.05801"
+    }
+  ]
+}

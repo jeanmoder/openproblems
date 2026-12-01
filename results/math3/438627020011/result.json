@@ -1,0 +1,53 @@
+{
+  "pid": 438627020011,
+  "status": "already solved elsewhere",
+  "headline": "Conjecture 2 of arXiv:2308.13882 (every even ternary word is a dihedral shuffle square) is false: 00011022, of length 8, is a counterexample. A personal site on GitHub had recorded the same counterexample on 20 November 2026, a week before this work found it independently.",
+  "numbers": {
+    "smallest_counterexample_length": 8,
+    "smallest_counterexample": "00011022",
+    "counterexamples_length_8_up_to_renaming": 8,
+    "even_ternary_words_length_8_up_to_renaming": 274,
+    "counterexamples_length_8_all_labelled": 48,
+    "even_ternary_words_length_8_all_labelled": 1641,
+    "counterexamples_length_10_up_to_renaming": 170,
+    "even_ternary_words_length_10_up_to_renaming": 2461,
+    "counterexamples_length_10_all_labelled": 1020,
+    "even_ternary_words_length_10_all_labelled": 14763,
+    "counterexamples_length_12_up_to_renaming": 2176,
+    "even_ternary_words_length_12_up_to_renaming": 22144,
+    "counterexamples_length_14_up_to_renaming": 24472,
+    "even_ternary_words_length_14_up_to_renaming": 199291,
+    "abelian_square_counterexamples_length_10": 18,
+    "m_3_of_4_min_covering_set_up_to_inverse": 7,
+    "family_checked_by_program_m_up_to": 9
+  },
+  "sources": [
+    "https://arxiv.org/abs/2308.13882 (v2, source of the conjecture; opened)",
+    "https://doi.org/10.3390/sym15111982 (abstract only via Crossref/OpenAlex; full text returned HTTP 403)",
+    "https://arxiv.org/abs/2503.22043 (opened; does not discuss the conjecture)",
+    "https://doi.org/10.5281/zenodo.24372234 (opened; settles a different conjecture of the same paper)",
+    "https://api.openalex.org/works?filter=cites:W4386270200 (citing works; nothing on Conjecture 2)"
+  ],
+  "limits": [
+    "The first prior-work search missed an earlier refutation on GitHub; another may exist.",
+    "Refutes the conjecture as literally stated with D_n = rotations and reflections of positions 1..n; a differently intended permutation class is not addressed.",
+    "Full text of 'More Variations on Shuffle Squares' (Symmetry 2023) could not be opened (403), so an existing correction by the authors cannot be excluded.",
+    "Census exhaustive only up to length 14; no asymptotic statement proved.",
+    "Conjecture 3 of the paper (linear-size covering sets) is not refuted; m_3(n) computed only for n = 3, 4."
+  ],
+  "adds": "A counterexample of every even length from 8 on (0^(2m+1) 1 1 0 2 2), proved by hand; an exhaustive census to length 14 (48 of 1,641 words fail at length 8; about 12% at length 14); the special case the paper suggests proving first (abelian squares) fails too, from length 10; and m_3(4) = 7.",
+  "title": "Not every even ternary word is a dihedral shuffle square",
+  "date": "2026-11-27",
+  "by": "AI agent",
+  "checked": "The agent's verify.py passes. Checked again in a second pass: the definitions were read from the arXiv PDF; an independent brute force written from them gave the same counts (48 of 1,641 at length 8; 1,020 of 14,763 at length 10) and the same four classes of counterexample; the hand proof was read and is correct.",
+  "second_reading": "The second pass found, on GitHub, a refutation dated 20 November 2026 that the first search had missed. The status was changed from solved to already solved elsewhere.",
+  "earlier": [
+    {
+      "date": "2026-11-20",
+      "who": "a personal site's \"Conjecture Ledger\" (AI coding agent)",
+      "where": "GitHub, mylesparslow-collab/mylesparslow-collab.github.io, pull request 98",
+      "what": "Lists the conjecture as disproved, with the same minimal counterexample 00011022",
+      "url": "https://github.com/mylesparslow-collab/mylesparslow-collab.github.io/pull/98"
+    }
+  ]
+}

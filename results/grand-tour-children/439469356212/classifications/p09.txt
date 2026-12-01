@@ -1,0 +1,20 @@
+161|379|N|0|||none||An adult traveller described as someone's natural son.
+162|4747|A|0|other|tour|kin_word|4669|Travelling companion to a young man of twenty-one who has an entry.
+163|4605|E|0|self|tour|kin_word|4605|The subject accompanied his father at about fifteen; he has an entry with birth year.
+164|5048|A|0|own|tour|kin_word|5048.1|Daughter aged twenty-seven, with an entry.
+165|3886|E|0|other|tour|kin_word|3919.3|Lady Charlotte Fermor, then about fifteen, has an entry with birth year.
+166|536|E|0|own|tour|kin_word|536.2;536.3;536.4|Three sons travelling with their parents have entries (the eldest was twenty-five; the two younger have no birth years).
+167|3887|E|0|own|tour|kin_word|3887.2|Daughter travelling with her parents has an entry (no birth year).
+168|3613|N|0|||none||The subject described as someone's niece.
+169|1669|N|0|||none||The subject described as someone's nephew.
+170|2148|N|0|||none||The subject, aged twenty, taken for the envoy's nephew.
+171|3667|N|0|||none||The subject described as someone's nephew (he was seventeen and has an entry with birth year, but the text does not present him as a child).
+172|3552|N|0|||none||Adult nephews who travelled later and have entries.
+173|4488|N|0|||none||The subject described as a nephew and grandson; about nineteen.
+174|5069|N|0|||none||The subject described as someone's nephew.
+175|1514|N|0|||none||Identification of the subject by his uncle.
+176|799|N|0|||none||Nephews of another man, not in Italy.
+177|4990|N|0|||none||The hit is the surname Ward.
+178|629|E|0|self|resident|born_in_italy|629|The subject was born at Venice of English parents; he has an entry but no birth year.
+179|1473|N|0|||none||Birth of a foreign prince.
+180|1648|E|0|self|resident|born_in_italy|1648|The subject was born in Rome in 1732 and left with her parents in 1736; she has an entry with birth year.

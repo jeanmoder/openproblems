@@ -1,0 +1,57 @@
+{
+  "pid": 440404279405,
+  "status": "already solved elsewhere",
+  "headline": "The bound four is false: the length-36 prefix for Delta=00101, Theta=EEEER needs five positions (P. Graham, Zenodo doi:10.5281/zenodo.23751684, Oct 2026; reproduced here by three independent arguments). Added here by exhaustive search: 36 is the shortest possible length, a prefix of length 49 needs six positions, and no prefix of length <= 200 needs seven.",
+  "numbers": {
+    "counterexample_length": 36,
+    "counterexample_min_attractor": 5,
+    "position_sets_of_size_le_4_tested": 66711,
+    "shortest_length_needing_5": 36,
+    "prefixes_of_length_36_needing_5_with_delta1_0": 1,
+    "shortest_length_needing_6": 49,
+    "position_sets_of_size_5_tested_for_length_49": 1906884,
+    "distinct_words_w_n_visited_length_le_130": 91050,
+    "pseudopalindromic_prefixes_length_le_130": 25214,
+    "histogram_min_attractor_length_le_130": {
+      "1": 130,
+      "2": 9629,
+      "3": 5440,
+      "4": 8555,
+      "5": 964,
+      "6": 496
+    },
+    "pseudopalindromic_prefixes_length_131_to_200": 51041,
+    "max_min_attractor_up_to_length_200": 6,
+    "census_131_to_200_split": [
+      17770,
+      16772,
+      16499
+    ]
+  },
+  "sources": [
+    "https://doi.org/10.46298/dmtcs.12385 / https://arxiv.org/abs/2308.00850 (source; opened)",
+    "https://doi.org/10.5281/zenodo.23751684 (prior counterexample, unrefereed; PDF opened)",
+    "https://github.com/6/clank-lab/pull/66 and README of results/pseudostandard-attractors (opened)",
+    "https://github.com/the-omega-institute/trureturing/issues/27242 (opened via API)"
+  ],
+  "limits": [
+    "The counterexample to the conjecture is prior work (unrefereed Zenodo note); only the minimal-length statement, the size-6 example and the census are new here.",
+    "verify.py re-runs the exhaustive search only up to length 49.",
+    "Lengths 131-200: only 'at most six' was established.",
+    "No bound for the whole family, and no proof that sizes are unbounded."
+  ],
+  "title": "Pseudopalindromic prefixes can need a string attractor of five positions: already shown on Zenodo; 36 is the shortest such prefix",
+  "checked": "The agent's verify.py passes (the census is re-run to length 49; longer runs are read from saved output). Not independently recomputed.",
+  "adds": "That 36 is the shortest possible length, that a prefix of length 49 needs six positions, and that none up to length 200 needs seven.",
+  "date": "2026-11-27",
+  "by": "AI agent",
+  "earlier": [
+    {
+      "date": "2026-10",
+      "who": "P. Graham",
+      "where": "Zenodo",
+      "what": "A length-36 prefix that needs five positions",
+      "url": "https://doi.org/10.5281/zenodo.23751684"
+    }
+  ]
+}

@@ -1,0 +1,244 @@
+{
+  "pid": 713033828513,
+  "status": "evidence added",
+  "headline": "All 1,375 GenBank records for Anaplasma platys and A. platys-like organisms (27 November 2026) were curated into a map by host, tick, marker and country. The strong host–genotype signal in the public data is between distinct taxa, not within A. platys: dog- and cattle-associated groEL haplotypes are only 86% identical. Within records labelled A. platys, no host association survives controlling for country and study. On vectors the data are nearly empty: Africa has 15 tick-derived sequences, none at groEL or gltA, and no human-derived sequence exists.",
+  "numbers": {
+    "harvest_date": "2026-11-27",
+    "entrez_Q1_organism_A_platys": 1251,
+    "entrez_Q2_described_platys_like": 130,
+    "core_set_union": 1375,
+    "core_usable_after_excluding_non_anaplasma": 1368,
+    "non_anaplasma_records_excluded": 7,
+    "extended_set_total": 1804,
+    "extended_added_by_identity_screen": 425,
+    "extended_added_review_cited_only": 4,
+    "review_cited_accessions_not_in_core": 17,
+    "core_by_marker": {
+      "16S rRNA": 849,
+      "groEL": 319,
+      "gltA": 112,
+      "23S rRNA": 26,
+      "msp2/p44": 32,
+      "rpoB": 7,
+      "genome/multi-locus": 1,
+      "unclassified": 22,
+      "COI (arthropod barcode)": 7
+    },
+    "core_by_host_group": {
+      "dog": 636,
+      "cattle": 274,
+      "tick": 188,
+      "camel": 50,
+      "other": 48,
+      "sheep/goat": 40,
+      "other carnivore": 31,
+      "wild ruminant": 29,
+      "human": 0,
+      "unknown": 79
+    },
+    "core_records_from_africa": 200,
+    "core_percent_from_africa": 14.6,
+    "core_percent_dog": 46.5,
+    "metadata_completeness_core": {
+      "host_stated": 1296,
+      "country_stated": 1177,
+      "collection_date": 637,
+      "pubmed_link": 406,
+      "of_total": 1375
+    },
+    "human_derived_sequences": 0,
+    "entrez_A_platys_with_human_host": 0,
+    "identity_threshold_16S_highest_named_outgroup": 0.9951,
+    "identity_threshold_16S_gap_to_next_record": 0.0001,
+    "identity_threshold_groEL_highest_named_outgroup": 0.8418,
+    "identity_threshold_groEL_gap": 0.0217,
+    "identity_threshold_gltA_highest_named_outgroup": 0.6696,
+    "identity_threshold_gltA_gap": 0.0251,
+    "haplotypes_whole_complex": {
+      "16S": {
+        "window_bp": 840,
+        "n": 219,
+        "haplotypes": 51,
+        "cramers_v": 0.7304,
+        "cramers_v_ci95": [
+          0.6948,
+          0.8036
+        ],
+        "p_uncond": 5e-05,
+        "p_within_country": 0.0002,
+        "p_study_collapsed_within_country": 0.44
+      },
+      "groEL": {
+        "window_bp": 410,
+        "n": 293,
+        "haplotypes": 55,
+        "cramers_v": 0.8465,
+        "cramers_v_ci95": [
+          0.8197,
+          0.8914
+        ],
+        "p_uncond": 5e-05,
+        "p_within_country": 5e-05,
+        "p_study_collapsed_within_country": 0.0006
+      },
+      "gltA": {
+        "window_bp": 460,
+        "n": 192,
+        "haplotypes": 40,
+        "cramers_v": 0.9307,
+        "cramers_v_ci95": [
+          0.8969,
+          0.9807
+        ],
+        "p_uncond": 5e-05,
+        "p_within_country": 0.0075,
+        "p_study_collapsed_within_country": 0.067
+      }
+    },
+    "haplotypes_A_platys_sensu_stricto": {
+      "16S": {
+        "window_bp": 710,
+        "n": 95,
+        "haplotypes": 28,
+        "cramers_v": 0.8399,
+        "p_within_country": 0.065,
+        "p_study_collapsed_within_country": 0.5
+      },
+      "groEL": {
+        "window_bp": 420,
+        "n": 111,
+        "haplotypes": 14,
+        "cramers_v": 0.6274,
+        "p_within_country": 0.073,
+        "p_study_collapsed_within_country": 0.12,
+        "short_window_p_collapsed_within_country": 0.033
+      },
+      "gltA": {
+        "window_bp": 460,
+        "n": 94,
+        "haplotypes": 15,
+        "cramers_v": 0.8643,
+        "p_within_country": 0.17,
+        "p_study_collapsed_within_country": 0.17
+      }
+    },
+    "dominant_haplotype_identity_dog_vs_cattle": {
+      "groEL_percent": 86.19,
+      "groEL_differences": 58,
+      "groEL_window_bp": 420,
+      "gltA_percent": 74.13,
+      "gltA_differences": 119,
+      "gltA_window_bp": 460
+    },
+    "A_platys_vs_A_phagocytophilum_full_16S_identity": 0.9747,
+    "A_platys_vs_A_phagocytophilum_16S_diagnostic_sites": 23,
+    "400bp_16S_windows_with_no_diagnostic_site": 0,
+    "400bp_16S_windows_total": 1088,
+    "marker_resolution_A_platys_ss_segregating_sites_per_100bp": {
+      "16S": 5.49,
+      "groEL": 18.1,
+      "gltA": 33.91
+    },
+    "marker_resolution_A_platys_ss_pi": {
+      "16S": 0.00325,
+      "groEL": 0.04271,
+      "gltA": 0.06336
+    },
+    "genbank_label_spread_pct_below_95pct_identity_to_canine_haplotype": {
+      "16S": 0.0,
+      "groEL": 18.0,
+      "gltA": 13.8
+    },
+    "genbank_label_min_identity_to_canine_haplotype": {
+      "16S": 0.9845,
+      "groEL": 0.8548,
+      "gltA": 0.737
+    },
+    "gap_host_country_combinations_in_review": 61,
+    "gap_host_country_combinations_with_no_sequence": 30,
+    "gap_vector_country_combinations_in_review": 26,
+    "gap_vector_country_combinations_with_no_sequence": 23,
+    "gap_vector_country_combinations_with_no_groEL": 26,
+    "gap_vector_country_combinations_with_no_gltA": 26,
+    "review_countries_with_no_sequence": [
+      "Cameroon",
+      "Chad",
+      "Cote d'Ivoire",
+      "Gabon",
+      "Ghana",
+      "Guinea",
+      "Mauritius",
+      "Sudan",
+      "Uganda"
+    ],
+    "africa_tick_sequences_core": 15,
+    "africa_tick_sequences_extended": 18,
+    "africa_tick_groEL_or_gltA_sequences": 0,
+    "review_african_tick_species_with_any_sequence": 3,
+    "review_african_tick_species_total": 12,
+    "tick_records_worldwide_without_species": 21,
+    "tick_records_worldwide_core": 181,
+    "groEL_canine_haplotype_tick_sequences_worldwide": 6,
+    "groEL_canine_haplotype_R_sanguineus_sl_sequences": 3,
+    "wildlife_human_records_screened": 395,
+    "wildlife_human_records_inside_complex_at_groEL_or_gltA": 0,
+    "human_16S_amplicons_100pct_identical_to_A_platys": 4
+  },
+  "sources": [
+    {
+      "what": "source paper (open access, full text read via Europe PMC)",
+      "doi": "10.1186/s13071-026-07278-4",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13020140/",
+      "openalex": "W7130338285"
+    },
+    {
+      "what": "NCBI nuccore via E-utilities, no API key, generic tool name",
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/",
+      "queries": {
+        "Q1": "\"Anaplasma platys\"[Organism]",
+        "Q2": "(\"Anaplasma platys-like\"[All Fields]) OR (\"platys-like\"[All Fields])"
+      }
+    },
+    {
+      "what": "prior work that partly settles the host-genotype gap: assigns the Mediterranean and Chinese A. platys-like strains to Ca. A. turritanum and Ca. A. cinensis on groEL and gltA",
+      "doi": "10.1016/j.ttbdis.2021.101850",
+      "note": "title/year/DOI from OpenAlex, which I opened; substance from a search snippet only (paywalled)"
+    },
+    {
+      "what": "prior work: Ca. A. turritanum in Senegal, proposes Ca. A. africanum for cinensis-related cattle strains on groEL and gltA",
+      "doi": "10.3390/ijms24010035",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI:%2210.3390/ijms24010035%22",
+      "note": "abstract read via Europe PMC; MDPI page returns HTTP 403 to automated fetches and was not pursued"
+    },
+    {
+      "what": "only controlled vector-competence study for A. platys (one tick species)",
+      "doi": "10.1016/j.ttbdis.2020.101517",
+      "note": "snippet only"
+    },
+    {
+      "what": "16S limitations for Anaplasma species classification (review's ref 24)",
+      "doi": "10.3390/microorganisms10030605",
+      "note": "not opened in this session"
+    },
+    {
+      "what": "works citing the source paper (6, all 2026; none does this task)",
+      "url": "https://api.openalex.org/works?filter=cites:W7130338285"
+    }
+  ],
+  "limits": [
+    "GenBank records are not a random sample: they reflect deposition effort. Dogs are 46.5% of the core set and Africa only 14.6%; 9 of the review's 25 countries have no sequence at all.",
+    "Studies differ in primers and target regions, so restricting to a common window discards sequences (16S keeps 219 of 849) and the 16S result is window-dependent: V=0.730 on an 840 bp window versus V=0.454 and p=0.89 on a 350 bp window with 516 sequences.",
+    "Country confounds host. The within-country permutation test removes between-country structure only; it cannot remove confounding by study, site or breed within a country.",
+    "Study identity had to be proxied (PubMed ID for only 406 of 1375 records, else reference title, else country plus submission date), so the study-collapsed analyses are coarse.",
+    "Haplotypes are identical-sequence groups, not a phylogeny. No tree and no model-based test of lineage structure were built. Sequencing error inflates singleton haplotypes (31 of 51 for 16S).",
+    "Host and tick metadata were normalised by explicit rule, not by reading each source publication; 5 hosts were inferred from free text and 7 tick species from a common name, all flagged. Record-by-record verification against publications was not done and only 406 records carry a PubMed link.",
+    "The identity screen is single-marker and reference-panel-based, not a phylogenetic placement. At 16S its threshold is meaningless (the gap to the nearest named outgroup is 0.0001) and it admits one A. phagocytophilum and one A. bovis record, both flagged.",
+    "Candidatus taxa were kept inside the complex because their status is unresolved; excluding them would change the reported between-lineage divergences.",
+    "No chimera detection was run, and the Khoza et al. BioProject PRJNA1031221 reads were not retrieved.",
+    "Detection of pathogen DNA in a tick is not vectorial capacity; the review's own blood-meal carry-over objection applies to every tick record used here."
+  ],
+  "title": "A public-sequence map of Anaplasma platys: host genotypes and tick vectors",
+  "checked": "The agent's verify.py passes (43 checks). Checked again by a second pass: the two GenBank count queries re-run independently on 27 November 2026 gave the same 1,251 and 130; 14 random records were compared field by field with GenBank and all matched; the Africa tick counts were recomputed from the table (15 tick-derived sequences, none at groEL or gltA). The haplotype statistics were not independently recomputed.",
+  "date": "2026-11-27",
+  "by": "AI agent"
+}

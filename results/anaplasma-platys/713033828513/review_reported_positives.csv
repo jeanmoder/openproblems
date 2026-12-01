@@ -1,0 +1,88 @@
+kind,review_label,normalised,country,arthropod_origin,review_table
+vertebrate host,Domestic dog,dog,Egypt,,Table 1
+vertebrate host,Domestic dog,dog,Algeria,,Table 1
+vertebrate host,Domestic dog,dog,Angola,,Table 1
+vertebrate host,Domestic dog,dog,Ghana,,Table 1
+vertebrate host,Domestic dog,dog,Senegal,,Table 1
+vertebrate host,Domestic dog,dog,Zambia,,Table 1
+vertebrate host,Domestic dog,dog,South Africa,,Table 1
+vertebrate host,Domestic dog,dog,Cape Verde,,Table 1
+vertebrate host,Domestic dog,dog,Malawi,,Table 1
+vertebrate host,Domestic dog,dog,Nigeria,,Table 1
+vertebrate host,Domestic dog,dog,Cote d'Ivoire,,Table 1
+vertebrate host,Domestic dog,dog,Kenya,,Table 1
+vertebrate host,Domestic dog,dog,Uganda,,Table 1
+vertebrate host,Domestic dog,dog,Sudan,,Table 1
+vertebrate host,Domestic dog,dog,Democratic Republic of the Congo,,Table 1
+vertebrate host,Domestic dog,dog,Tunisia,,Table 1
+vertebrate host,Domestic dog,dog,Chad,,Table 1
+vertebrate host,Domestic dog,dog,Gabon,,Table 1
+vertebrate host,Domestic dog,dog,Ethiopia,,Table 1
+vertebrate host,Domestic dog,dog,Mauritius,,Table 1
+vertebrate host,Human,human,South Africa,,Table 1
+vertebrate host,Cattle,cattle,Cameroon,,Table 1
+vertebrate host,Cattle,cattle,Angola,,Table 1
+vertebrate host,Cattle,cattle,Kenya,,Table 1
+vertebrate host,Cattle,cattle,Morocco,,Table 1
+vertebrate host,Cattle,cattle,Zambia,,Table 1
+vertebrate host,Cattle,cattle,Nigeria,,Table 1
+vertebrate host,Cattle,cattle,Mozambique,,Table 1
+vertebrate host,Cattle,cattle,Egypt,,Table 1
+vertebrate host,Cattle,cattle,Algeria,,Table 1
+vertebrate host,Cattle,cattle,Senegal,,Table 1
+vertebrate host,Cattle,cattle,South Africa,,Table 1
+vertebrate host,Cattle,cattle,Uganda,,Table 1
+vertebrate host,Cattle,cattle,Tunisia,,Table 1
+vertebrate host,Sheep,sheep/goat,Senegal,,Table 1
+vertebrate host,Sheep,sheep/goat,Egypt,,Table 1
+vertebrate host,Sheep,sheep/goat,Kenya,,Table 1
+vertebrate host,Sheep,sheep/goat,Tunisia,,Table 1
+vertebrate host,Sheep,sheep/goat,South Africa,,Table 1
+vertebrate host,Goat,sheep/goat,Kenya,,Table 1
+vertebrate host,Goat,sheep/goat,Senegal,,Table 1
+vertebrate host,Goat,sheep/goat,Tunisia,,Table 1
+vertebrate host,Camel,camel,Egypt,,Table 1
+vertebrate host,Camel,camel,Algeria,,Table 1
+vertebrate host,Camel,camel,Nigeria,,Table 1
+vertebrate host,Camel,camel,Tunisia,,Table 1
+vertebrate host,Sable antelope,wild ruminant,Zambia,,Table 1
+vertebrate host,Grant's gazelle,wild ruminant,Kenya,,Table 1
+vertebrate host,Impala,wild ruminant,South Africa,,Table 1
+vertebrate host,African buffalo,wild ruminant,Mozambique,,Table 1
+vertebrate host,African buffalo,wild ruminant,Egypt,,Table 1
+vertebrate host,African buffalo,wild ruminant,South Africa,,Table 1
+vertebrate host,Kudu,wild ruminant,South Africa,,Table 1
+vertebrate host,Zebra,other,South Africa,,Table 1
+vertebrate host,Warthog,other,South Africa,,Table 1
+vertebrate host,Elephant,other,South Africa,,Table 1
+vertebrate host,Lion,other carnivore,South Africa,,Table 1
+vertebrate host,Leopard,other carnivore,South Africa,,Table 1
+vertebrate host,Bat-eared fox,other carnivore,Namibia,,Table 1
+vertebrate host,Brown hyena,other carnivore,Namibia,,Table 1
+vertebrate host,Spotted hyena,other carnivore,Namibia,,Table 1
+vector,R. sanguineus s.l.,Rhipicephalus sanguineus s.l.,Tunisia,Dog,Table 2
+vector,R. sanguineus s.l.,Rhipicephalus sanguineus s.l.,Cameroon,Cattle,Table 2
+vector,R. sanguineus s.l.,Rhipicephalus sanguineus s.l.,Democratic Republic of the Congo,Dog,Table 2
+vector,R. sanguineus s.l.,Rhipicephalus sanguineus s.l.,Malawi,Dog,Table 2
+vector,R. sanguineus s.l.,Rhipicephalus sanguineus s.l.,South Africa,Dog,Table 2
+vector,R. sanguineus s.l.,Rhipicephalus sanguineus s.l.,Morocco,Dog,Table 2
+vector,R. sanguineus s.l.,Rhipicephalus sanguineus s.l.,Cote d'Ivoire,Dog,Table 2
+vector,R. sanguineus s.l.,Rhipicephalus sanguineus s.l.,Algeria,Dog,Table 2
+vector,R. annulatus,Rhipicephalus annulatus,Egypt,Cattle,Table 2
+vector,R. annulatus,Rhipicephalus annulatus,Algeria,Cattle,Table 2
+vector,R. annulatus,Rhipicephalus annulatus,Egypt,Donkey,Table 2
+vector,R. pulchellus,Rhipicephalus pulchellus,Kenya,Livestock,Table 2
+vector,R. pravus,Rhipicephalus pravus,Kenya,Livestock,Table 2
+vector,R. evertsi evertsi,Rhipicephalus evertsi,Kenya,Livestock,Table 2
+vector,R. microplus,Rhipicephalus microplus,Guinea,Cattle,Table 2
+vector,R. microplus,Rhipicephalus microplus,Cameroon,Cattle,Table 2
+vector,R. camicasi,Rhipicephalus camicasi,Kenya,Dog,Table 2
+vector,R. humeralis,Rhipicephalus humeralis,Cote d'Ivoire,Dog,Table 2
+vector,R. simus,Rhipicephalus simus,Cote d'Ivoire,Dog,Table 2
+vector,Hae. leachi,Haemaphysalis leachi,Uganda,Dog,Table 2
+vector,Hae. leachi,Haemaphysalis leachi,Cote d'Ivoire,Dog,Table 2
+vector,Hy. excavatum,Hyalomma excavatum,Egypt,Cattle,Table 2
+vector,Hy. dromedarii,Hyalomma dromedarii,Algeria,Camel,Table 2
+vector,C. felis felis (flea),Ctenocephalides felis felis,Ethiopia,Environment,Table 2
+vector,P. irritans (flea),Pulex irritans,Ethiopia,Environment,Table 2
+vector,C. felis canis (flea),Ctenocephalides felis canis,Ethiopia,Environment,Table 2

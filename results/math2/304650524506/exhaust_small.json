@@ -1,0 +1,62 @@
+{
+ "2": {
+  "labeled_digraphs_with_an_arc": 3,
+  "H_DCn_bits": 0.0,
+  "H_DCn_bits_series": 0.0,
+  "two_pow_H_DCn": 1.0,
+  "max_H": 0.0,
+  "violations": 0,
+  "n_maximisers_labeled": 3,
+  "expected_labeled_directed_hamilton_cycles": null,
+  "second_best_H": -1,
+  "gap_bits": 1.0,
+  "coefficient_domination_violations": 0,
+  "digraphs_with_equality_in_all_coefficients": 3,
+  "seconds": 0.0
+ },
+ "3": {
+  "labeled_digraphs_with_an_arc": 63,
+  "H_DCn_bits": 1.2286078083519547,
+  "H_DCn_bits_series": 1.2286078083519547,
+  "two_pow_H_DCn": 2.3434074335605466,
+  "max_H": 1.2286078083519547,
+  "violations": 0,
+  "n_maximisers_labeled": 2,
+  "expected_labeled_directed_hamilton_cycles": 2,
+  "second_best_H": 1.0000000000000002,
+  "gap_bits": 0.2286078083519545,
+  "coefficient_domination_violations": 0,
+  "digraphs_with_equality_in_all_coefficients": 2,
+  "seconds": 0.0
+ },
+ "4": {
+  "labeled_digraphs_with_an_arc": 4095,
+  "H_DCn_bits": 1.8165450177283995,
+  "H_DCn_bits_series": 1.8165450177283993,
+  "two_pow_H_DCn": 3.5223664737423634,
+  "max_H": 1.8165450177283995,
+  "violations": 0,
+  "n_maximisers_labeled": 6,
+  "expected_labeled_directed_hamilton_cycles": 6,
+  "second_best_H": 1.732733980723099,
+  "gap_bits": 0.08381103700530046,
+  "coefficient_domination_violations": 0,
+  "digraphs_with_equality_in_all_coefficients": 6,
+  "seconds": 0.0
+ },
+ "5": {
+  "labeled_digraphs_with_an_arc": 1048575,
+  "H_DCn_bits": 2.210034715622274,
+  "H_DCn_bits_series": 2.2100347156222733,
+  "two_pow_H_DCn": 4.6268640706769295,
+  "max_H": 2.210034715622274,
+  "violations": 0,
+  "n_maximisers_labeled": 24,
+  "expected_labeled_directed_hamilton_cycles": 24,
+  "second_best_H": 2.175164109070082,
+  "gap_bits": 0.03487060655219221,
+  "coefficient_domination_violations": 0,
+  "digraphs_with_equality_in_all_coefficients": 24,
+  "seconds": 6.7
+ }
+}

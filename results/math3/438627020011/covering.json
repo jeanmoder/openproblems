@@ -1,0 +1,28 @@
+{
+ "3": {
+  "words": 31,
+  "perms_up_to_inverse": 5,
+  "min_cover_size_up_to_inverse": 5,
+  "example": [
+   "123",
+   "132",
+   "213",
+   "231",
+   "321"
+  ]
+ },
+ "4": {
+  "words": 274,
+  "perms_up_to_inverse": 17,
+  "min_cover_size_up_to_inverse": 7,
+  "example": [
+   "1234",
+   "1342",
+   "2143",
+   "2314",
+   "2431",
+   "3241",
+   "3421"
+  ]
+ }
+}

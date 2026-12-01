@@ -1,0 +1,1 @@
+{"N": 300000, "primes_with_n_ge_2": 13848, "pairs_p_n_tested_n_ge_2": 801712, "failures": [], "primes_with_T(p)=4_mod_p^2": [2, 59, 5581], "max_n_tested": {"2": 150000, "3": 100000, "5": 60000, "7": 42857, "11": 27272, "59": 5084, "5581": 53}, "seconds": 226.5, "num_failures": 0}

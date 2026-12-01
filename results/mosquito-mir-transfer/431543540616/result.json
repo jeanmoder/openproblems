@@ -1,0 +1,237 @@
+{
+  "pid": 431543540616,
+  "status": "evidence added",
+  "headline": "On the public spectra, standard models reproduce the paper's accuracy within one insectary (0.89 to 0.91; paper 0.90, 0.91) and its failure across insectaries (0.49 to 0.52; paper 0.46 to 0.58), but not the recovery after adding 2% of target spectra: at best 0.65, against 0.96 to 1.00 in the paper. With whole batches held out, accuracy rises only from 0.51 to 0.61 at 200 target spectra per age class, and the source data do not help. The data set rebuilt from the deposit differs from the paper's by at least 21 spectra, so this is not a refutation.",
+  "numbers": {
+    "within_ifakara_random_cv_acc_GB_pca8": 0.893,
+    "within_ifakara_random_cv_acc_MLP_pca8": 0.9128,
+    "within_ifakara_random_cv_acc_LR_pca8": 0.7959,
+    "within_ifakara_bydate_cv_acc_GB_pca8": 0.7041,
+    "source_only_acc_glasgow_GB": 0.5058,
+    "source_only_acc_glasgow_LR": 0.5162,
+    "source_only_acc_glasgow_MLP": 0.4911,
+    "paper_style_33_acc_GB_pooled": 0.5265,
+    "paper_style_33_acc_GB_target_only": 0.5902,
+    "paper_style_33_acc_LR_target_only": 0.6289,
+    "paper_style_33_acc_MLP_pooled": 0.5648,
+    "paper_style_33_acc_MLP_target_only": 0.5968,
+    "paper_style_82_acc_GB_pooled": 0.5621,
+    "paper_style_82_acc_LR_target_only": 0.6625,
+    "paper_style_82_acc_LR_target_only_pca30": 0.7126,
+    "paper_style_best_acc_any_model_33": 0.6495,
+    "paper_style_best_acc_any_model_82": 0.7144,
+    "heldout_k0_acc_LR": 0.5108,
+    "heldout_k0_acc_GB": 0.4959,
+    "heldout_k200_acc_LR_target_only": 0.6144,
+    "heldout_k200_f1_LR_target_only": 0.6038,
+    "heldout_k200_acc_GB_target_only": 0.6104,
+    "heldout_k200_f1_GB_target_only": 0.6048,
+    "heldout_k200_acc_LR_pooled": 0.4621,
+    "heldout_k200_acc_GB_pooled": 0.5532,
+    "heldout_k200_acc_GB_weighted": 0.5678,
+    "heldout_wholepool_acc_LR_target_only": 0.6165,
+    "heldout_wholepool_acc_GB_target_only": 0.6125,
+    "heldout_k20_acc_LR_target_only": 0.5754,
+    "heldout_k50_acc_LR_target_only": 0.5978,
+    "heldout_k100_acc_LR_target_only": 0.6073,
+    "heldout_k100_acc_GB_target_only": 0.599,
+    "heldout_k_within_0.02_LR_target_only": 50,
+    "heldout_k_within_0.02_GB_target_only": 100,
+    "heldout_k_within_0.01_LR_target_only": 100,
+    "heldout_k_within_0.01_GB_target_only": 200,
+    "randomsplit_k200_acc_LR_target_only": 0.6823,
+    "randomsplit_k200_acc_GB_target_only": 0.6969,
+    "randomsplit_k200_acc_GB_pooled": 0.6564,
+    "reverse_k0_acc_LR": 0.5617,
+    "reverse_k200_acc_LR_target_only": 0.5067,
+    "reverse_k200_acc_GB_pooled": 0.5281,
+    "reverse_max_mean_acc_any_setting": 0.5799,
+    "paper_style_best_acc_pca8_33": 0.6326,
+    "paper_style_worst_acc_any_model_33": 0.4504,
+    "within_ifakara_random_cv_acc_GB_full_spectrum": 0.9134,
+    "heldout_test_majority_class_share": 0.5434,
+    "altsplits_k200_acc_LR_target_only_min": 0.6437,
+    "altsplits_k200_acc_LR_target_only_max": 0.6932,
+    "diversity_many_dates_minus_one_date_k5_LR_target_only": 0.0283,
+    "diversity_all_ages_minus_one_age_k5_LR_target_only": 0.036,
+    "diversity_many_dates_minus_one_date_k10_LR_target_only": 0.0259,
+    "diversity_all_ages_minus_one_age_k10_LR_target_only": 0.0177,
+    "diversity_many_dates_minus_one_date_k20_LR_target_only": 0.0319,
+    "diversity_all_ages_minus_one_age_k20_LR_target_only": 0.0281,
+    "altsplits_k200_acc_GB_target_only_min": 0.5856,
+    "altsplits_k200_acc_GB_target_only_max": 0.6403,
+    "diversity_many_dates_minus_one_date_k5_GB_target_only": 0.0358,
+    "diversity_all_ages_minus_one_age_k5_GB_target_only": 0.0228,
+    "diversity_many_dates_minus_one_date_k10_GB_target_only": 0.0312,
+    "diversity_all_ages_minus_one_age_k10_GB_target_only": 0.0217,
+    "diversity_many_dates_minus_one_date_k20_GB_target_only": 0.0132,
+    "diversity_all_ages_minus_one_age_k20_GB_target_only": 0.0265,
+    "within_glasgow_cv_best_acc_random_folds": 0.8401,
+    "within_glasgow_cv_best_acc_batch_folds": 0.6937,
+    "within_glasgow_cv_acc_random_folds_GB_pca8": 0.7242,
+    "within_glasgow_cv_acc_batch_folds_GB_pca8": 0.6098
+  },
+  "numbers_not_rechecked_by_verify": {
+    "resampling_interval_heldout_k200_LR_target_only": [
+      0.5836,
+      0.6403
+    ],
+    "resampling_interval_heldout_k200_GB_target_only": [
+      0.5795,
+      0.6393
+    ],
+    "batch_bootstrap_heldout_k200_LR_target_only": [
+      0.4843,
+      0.7312
+    ],
+    "batch_bootstrap_heldout_k200_GB_target_only": [
+      0.5299,
+      0.7005
+    ],
+    "paired_batch_bootstrap": {
+      "LR: target_only k=200 minus pooled k=0": [
+        0.1036,
+        -0.0197,
+        0.203
+      ],
+      "LR: target_only k=20 minus pooled k=0": [
+        0.0646,
+        -0.0474,
+        0.1579
+      ],
+      "LR: pooled k=200 minus pooled k=0": [
+        -0.0488,
+        -0.1346,
+        0.0127
+      ],
+      "LR: weighted k=200 minus pooled k=0": [
+        -0.0008,
+        -0.13,
+        0.0938
+      ],
+      "LR: target_only k=200 minus pooled k=200": [
+        0.1524,
+        0.0631,
+        0.2396
+      ],
+      "LR: target_only k=200 minus target_only k=20": [
+        0.0391,
+        -0.0005,
+        0.0842
+      ],
+      "GB: target_only k=200 minus pooled k=0": [
+        0.1145,
+        0.0101,
+        0.2222
+      ],
+      "GB: target_only k=20 minus pooled k=0": [
+        0.0566,
+        -0.0593,
+        0.1586
+      ],
+      "GB: pooled k=200 minus pooled k=0": [
+        0.0573,
+        -0.0285,
+        0.1388
+      ],
+      "GB: weighted k=200 minus pooled k=0": [
+        0.0719,
+        -0.028,
+        0.1679
+      ],
+      "GB: target_only k=200 minus pooled k=200": [
+        0.0572,
+        0.026,
+        0.0982
+      ],
+      "GB: target_only k=200 minus target_only k=20": [
+        0.0579,
+        0.0266,
+        0.0992
+      ]
+    },
+    "paper_reported": {
+      "within_Ifakara_XGB_PCA": 0.9,
+      "within_Ifakara_MLP_PCA": 0.91,
+      "within_Ifakara_XGB_noDR": 0.92,
+      "Glasgow_no_transfer": "0.46 (CNN), 0.48 (XGB), 0.58 (MLP+PCA)",
+      "Glasgow_after_2pct_33_spectra": "0.97 (MLP+PCA), 0.98 (XGB), 1.00 (CNN)",
+      "Glasgow_after_5pct_82_spectra": "0.96 (MLP+PCA, CNN), 0.97-0.98 (XGB)"
+    },
+    "data": {
+      "deposit_archive_bytes": 211104715,
+      "bytes_fetched_for_spectra": 44858988,
+      "bytes_central_directory": 7618737,
+      "range_requests": 59,
+      "files_fetched": 11174,
+      "glasgow_files": 2076,
+      "ifakara_files": 9098,
+      "ifakara_paper_cohort_files": 1723,
+      "ifakara_paper_cohort_after_qc": 1720,
+      "glasgow_after_qc": 1635,
+      "glasgow_unique_after_qc": 1588,
+      "glasgow_exact_duplicate_files_removed": 47,
+      "ifakara_all_after_qc": 8454,
+      "features_per_spectrum": 1748,
+      "heldout_test_spectra": 738,
+      "transfer_pool_spectra": 850,
+      "heldout_test_groups": 16,
+      "pool_groups": 13
+    }
+  },
+  "checksums_sha256": {
+    "baseline_summary.csv": "fcadafc23b12a8938c0cfdcd4574fccbc6b72a92482f978fafe615f600921c89",
+    "compute_log.txt": "ba15bc1a2af4d5e1c2c1d8fe3422a677ead26c9fe0a2f9d07cc8a14c82efc6fa",
+    "curve_summary.csv": "ba518bcde555f6f28a32cba10f06b527d53cfa27ec4ae90291f814585f390f43",
+    "deposit_listing_summary.csv": "6227c379a1930d8b36b61a16fdcb9506ce01f3fc31a1d010604e8e59ea35854c",
+    "diagnostics_summary.csv": "ee9b5c462dd8af1cec2e63267a54e204a64107d79eb4ddfa173e9d5a92e779dc",
+    "diversity_contrasts.csv": "0499853b8a7baf380711d602bd43b650754c5fe8cdb253dea8b321f8a0fdd73e",
+    "diversity_summary.csv": "df384b04705dfae53f1e2842d8b8c0f63ecd09960c900d50ca80bb102a86bda6",
+    "gridcheck_summary.csv": "5e45678fdd384fbe90032dbf8d9dfd54b3f687a61d8c1bb99fe9e487db51fbe9",
+    "pca8_scores.npz": "e57eae72ed9232847ca73203bb7e1014f2d7ac7ae442b594c367bbc9d1f7f173",
+    "pca8_scores_meta.csv.gz": "8ef0491637da6327abe83819c596f38cb3092c7e0003bd5d89f25a14f087a204",
+    "plateau.csv": "7db394b1343eaa182c8220daaf26c9eaec15d755fe5b825d5188e19f6aba6d34",
+    "qc_variant_counts.csv": "f95edf348a4e2562e21507494551a47ee394218189981fce0f598353960a1e7b",
+    "runs_G2I_main.csv.gz": "45edc0dcb3e4fbcc28a2d9ce8907f46d454d8c700c591b50a205e6bad9b184c3",
+    "runs_I2G_altsplits.csv.gz": "60f36ac7aac94dd23fc2a8e71e98bd30ced4e76d49c8104ffd70a65bc52b41fd",
+    "runs_I2G_diversity.csv.gz": "6a483ac087c50953c5a1059278c4a4118af303083ca91c0cea16e458f5e1bd23",
+    "runs_I2G_main.csv.gz": "b1aacbeb5736f16c11806fee51c7c3fb9db06cbbb1e2c3e488b29e6f8ab27534",
+    "runs_I2G_pc30.csv.gz": "f20bf5eb666d5e5d405e64973616ec3e14c4ddf551ce22be43c6ed18ccbfa18b",
+    "runs_I2G_randomsplit.csv.gz": "9baacc42b1209f3f8f3f463dcbf4e87f5a8c93435e112b8f5774a5182e57e893",
+    "runs_I2G_sourcediv.csv.gz": "9fdeedb71eaee0172c34dcabcf800cc230b5f63a5fb59fa5ec8f2ed2e099688b",
+    "runs_baseline.csv.gz": "69fdb90d197125b00b399b040ce430e059909c522dbda847e11926c2e3f938f7",
+    "runs_diagnostics.csv.gz": "6fcb746733d71f4fd0399036f9f27ab93ff212c47e753327263b902da0949aca",
+    "split_G2I_main.csv": "b6f4b297ef66878e093d5cb3e4a3e42d9cbe00434ae1c13d181dda881b76c8f7",
+    "split_I2G_altsplits.csv": "69325213c316ba3644e686ef00ab3c4dc26c39963d2aeddaf3b773c3c8f2ca0a",
+    "split_I2G_diversity.csv": "8762cee094f4391d26e2d4eab9bda4ea444df9ecff06d45b2434c0c382078397",
+    "split_I2G_main.csv": "c564d62d93d29cb09417d2723b7ceedca49af83433dd28883cd231c4c5728e28",
+    "split_I2G_pc30.csv": "93c4b35258aab0d6d2fb9c1a7d8558863a3dce1ce81c79b1ac34f8b7e8118a6d",
+    "split_I2G_randomsplit.csv": "2831622b74dce9e519fe8350d2775db455614bc124c31396fa9bfdfb09d36690",
+    "split_I2G_sourcediv.csv": "443663c36bfd802ecb0c2516a36cef9bc195abe48213d901c048e1793b629188",
+    "tables.md": "3bfa0ed04428f8c06385a3ae9fcf9296d4cc96a74f124ef43c11440656818c2c",
+    "testbatch_bootstrap.csv": "6a440d6ea80d64fa93f48241bffb3ab8b7d208917f4722ebb67b35129c9e6509",
+    "testbatch_paired_contrasts.csv": "1923ee9d6acec3bcb07be79979f5524cdd1914f00e793821cd052f5c270cdccc",
+    "testset_G2I_main.csv.gz": "5d6491c407f129dc4ca4ce9bd858c90696b01ac0113a6289ca82aa538f0299b7",
+    "testset_I2G_main.csv.gz": "3a80b07085781ee09e134e0456b02815082210f04827983801c9ca7cd5ca982d"
+  },
+  "sources": [
+    "https://doi.org/10.1186/s12859-022-05128-5 (Mwanga et al. 2023, BMC Bioinformatics; full text read through Europe PMC, PMC9830685)",
+    "https://doi.org/10.5525/gla.researchdata.1235 (University of Glasgow Enlighten deposit, CC BY 4.0; only the An. arabiensis laboratory spectra of the Scotland and Tanzania folders were fetched)",
+    "https://doi.org/10.1038/s41467-022-28980-8 (Siria et al. 2022, Nature Communications; full text read through Europe PMC, PMC8938457)",
+    "https://github.com/SimonAB/DL-MIRS_Siria_et_al (code/Spectra conversion script/Bad Blood 1.2.ipynb: quality-control thresholds)",
+    "https://github.com/SimonAB/Gonzalez-Jimenez_MIRS (tag v1.0, 'Loco mosquito.ipynb': the cleaning script the paper cites)",
+    "https://api.openalex.org/works?filter=cites:W4315435406 (26 citing works listed on 2026-11-27)"
+  ],
+  "limits": [
+    "The paper's transfer result (0.96-1.00 after adding 33 or 82 Glasgow spectra) is NOT reproduced; the triage plan's reproduction gate therefore failed for that number and the curves describe standard models on the public data, not the paper's method.",
+    "Standard scikit-learn models only (logistic regression, histogram gradient boosting, a small MLP in the baseline check); no CNN, no fine-tuning of a neural network.",
+    "Two insectaries, one species, laboratory-reared mosquitoes, two age classes.",
+    "The deposit does not say which spectra the paper used; my sets match the paper's sizes (1720 and 1635) but my Glasgow class counts (874 / 761) are incompatible with the paper's Table 2 (895 / 707 after removing 33).",
+    "One fixed held-out test set of 16 date-linked groups for the main curve; intervals over resamples do not include test-set sampling error (a bootstrap over held-out batches is reported separately and is wide).",
+    "8 PCA components fitted on the source only (the paper's choice of 8); 30 components and the full spectrum were checked only in side analyses."
+  ],
+  "title": "Mosquito age from infrared spectra: with standard models the published recovery after adding a few target spectra is not reproduced",
+  "checked": "The agent's verify.py passes. Checked again in a second pass: the transfer experiment was re-run with independent modelling code on the agent's cached features, giving the same picture (0.90 within Ifakara; 0.49 to 0.52 on Glasgow; at best 0.63 after adding 33 Glasgow spectra, against 0.96 to 1.00 in the paper). The assembly of the two data sets from the public deposit, where the agent's class counts differ from the paper's by at least 21 spectra, was not rechecked.",
+  "date": "2026-11-27",
+  "by": "AI agent"
+}

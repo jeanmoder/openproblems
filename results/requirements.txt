@@ -1,0 +1,14 @@
+# the environment every verify.py in this folder was written against (Python 3.9+)
+numpy==2.0.2
+scipy==1.13.1
+sympy==1.14.0
+networkx==3.2.1
+mpmath
+pandas
+requests
+scikit-learn==1.6.1
+statsmodels
+biopython
+matplotlib
+openpyxl
+pypdf

@@ -1,0 +1,20 @@
+101|4451|A|0|other|tour|kin_word|4488;2478|Lineage; the two grandsons of Lord Stafford sharing his house were about twenty and have entries.
+102|1469|U|1|own|resident|family_word|1469.1|The envoy 'and family' at Venice in 1796-97, a year after his marriage; only the wife has an entry.
+103|2956|E|0|other|tour|kin_word|3919.2;3919.3|Lady Pomfret's two daughters (one aged about fifteen) have entries with birth years; the subject travelled at nineteen.
+104|3674|N|0|||none||Family in England and local families.
+105|4895|E|0|own|tour|kin_word|4895.2|Only daughter travelling with her parents has an entry (no birth year).
+106|36|N|0|||none||Family estate and a son who died later in Britain.
+107|3392|N|0|||none||Family home.
+108|2831|A|0|own|resident|family_word|2831.1;4021.1|The family that retired to Leghorn was a wife and a married daughter, both with entries.
+109|1086|A|0|own|tour|kin_word|1086.1|Travelled with his adult sister, who has an entry.
+110|3666|U|2|own|resident|family_word||An Irishman 'with a numerous family' living in Naples from 1780; who they were and their ages are not stated; no entries for any of them.
+111|1075|E|0|own|resident|kin_word|1075.2|Small son in Italy with his parents has an entry (no birth year).
+112|2617|N|0|||none||Family stay in Rome in 1822, outside the period.
+113|1336|N|0|||none||Family prayers at home.
+114|3169|E|0|other|tour|family_word|187.2;187.3;187.4;187.5;185|The Baillie family met at Naples in 1732, including the grandchildren, have entries.
+115|4770|N|0|||none||Later descendants.
+116|611|A|0|other|tour|family_word|392;392.1;393|The Berry family met on the road were a father and two daughters of about twenty, all with entries.
+117|3878|E|0|own|tour|kin_word|3878.2;3878.3;3878.4|Three daughters aged about 12 to 17 have entries with birth years.
+118|2044|N|0|||none||The hit is the French possessive 'son'.
+119|1468|N|0|||none||General remark about fathers and sons.
+120|4393|A|0|own|resident|kin_word|4393.2|Widow and a son acting as a dealer in 1802-04; the son has an entry.

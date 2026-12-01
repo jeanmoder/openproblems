@@ -1,0 +1,1 @@
+select pid, sentence, kind, stage, wt, desk, year, cites, fwci, title, people, n_authors, usd, awards, funders, topic, n_same from academia.v2_problem where not meta and rep and first and usd > 0 order by usd desc limit 300

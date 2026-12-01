@@ -1,0 +1,100 @@
+{
+ "statement": "inv(L -> R) = inv(L) + inv(R) for all tournaments with |L| + |R| <= 10",
+ "verified": true,
+ "main": {
+  "classes_by_inversion_number": {
+   "1": {
+    "0": 1
+   },
+   "2": {
+    "0": 1
+   },
+   "3": {
+    "0": 1,
+    "1": 1
+   },
+   "4": {
+    "0": 1,
+    "1": 3
+   },
+   "5": {
+    "0": 1,
+    "1": 8,
+    "2": 3
+   },
+   "6": {
+    "0": 1,
+    "1": 22,
+    "2": 33
+   },
+   "7": {
+    "0": 1,
+    "1": 57,
+    "2": 376,
+    "3": 22
+   }
+  },
+  "s2_ok": true,
+  "s3_ok": true,
+  "s3_direct_tests": 5,
+  "s3_by_monotonicity": 407,
+  "five_vertex_classes_inv2": 3,
+  "seconds": 4.2
+ },
+ "pairs_5_5": [
+  {
+   "i": 0,
+   "j": 0,
+   "no_3_family": true,
+   "seconds": 31.2
+  },
+  {
+   "i": 0,
+   "j": 1,
+   "no_3_family": true,
+   "seconds": 31.1
+  },
+  {
+   "i": 0,
+   "j": 2,
+   "no_3_family": true,
+   "seconds": 30.8
+  },
+  {
+   "i": 1,
+   "j": 0,
+   "no_3_family": true,
+   "seconds": 26.2
+  },
+  {
+   "i": 1,
+   "j": 1,
+   "no_3_family": true,
+   "seconds": 26.2
+  },
+  {
+   "i": 1,
+   "j": 2,
+   "no_3_family": true,
+   "seconds": 26.3
+  },
+  {
+   "i": 2,
+   "j": 0,
+   "no_3_family": true,
+   "seconds": 26.3
+  },
+  {
+   "i": 2,
+   "j": 1,
+   "no_3_family": true,
+   "seconds": 26.5
+  },
+  {
+   "i": 2,
+   "j": 2,
+   "no_3_family": true,
+   "seconds": 27.1
+  }
+ ]
+}

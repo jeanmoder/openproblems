@@ -1,0 +1,31 @@
+{
+ "harvest_utc": "2026-11-27T22:15:53Z",
+ "db": "nuccore",
+ "queries": {
+  "Q1_platys_organism": {
+   "query": "\"Anaplasma platys\"[Organism]",
+   "count": 1251
+  },
+  "Q2_platys_like": {
+   "query": "(\"Anaplasma platys-like\"[All Fields]) OR (\"platys-like\"[All Fields])",
+   "count": 130
+  },
+  "QUNION_harvest": {
+   "query": "(\"Anaplasma platys\"[Organism]) OR ((\"Anaplasma platys-like\"[All Fields]) OR (\"platys-like\"[All Fields]))",
+   "count": 1375
+  },
+  "Q3_cinensis_sensitivity": {
+   "query": "\"Anaplasma cinensis\"[All Fields]",
+   "count": 72
+  }
+ },
+ "uids": {
+  "Q1": 1251,
+  "Q2": 130,
+  "union": 1375,
+  "Q1_only": 1245,
+  "Q2_only": 124,
+  "both": 6,
+  "Q3_cinensis": 72
+ }
+}

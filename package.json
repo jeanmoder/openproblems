@@ -1,0 +1,25 @@
+{
+  "name": "openproblems",
+  "version": "0.1.0",
+  "type": "module",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "start": "node server.mjs",
+    "dev": "node --watch server.mjs",
+    "smoke": "node scripts/smoke.mjs",
+    "data": "uv run scripts/build.py all",
+    "data:pages": "scripts/build2.sh",
+    "pages": "node scripts/pages.mjs"
+  },
+  "dependencies": {
+    "@aws-sdk/client-dynamodb": "^3.1178.0",
+    "@aws-sdk/client-s3": "^3.1178.0",
+    "@aws-sdk/client-sesv2": "^3.1180.0",
+    "@aws-sdk/lib-dynamodb": "^3.1178.0",
+    "@duckdb/node-api": "^2.0.1-r.1"
+  },
+  "license": "MIT",
+  "description": "A map of open research problems, and a place to post problems, bounties and solutions."
+}
