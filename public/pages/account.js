@@ -143,7 +143,7 @@ export async function account() {
     verifying.length ? [h('h3', {}, 'solutions I am verifying'), verifying.map((c) => solutionRow(c, true))] : null,
     w.verify?.owed?.length ? [h('h3', {}, 'owed to me for verifying ', h('span', { class: 'muted' }, 'paid to you directly, whatever your verdict was')),
       w.verify.owed.map((x) => h('div', { class: 'prop' }, h('div', {}, tag(x.status === 'declared' ? 'said to be paid' : x.status, x.status === 'paid' ? 'k-ok' : x.status === 'due' || x.status === 'declared' ? 'k-stage' : 'k-hard'), ' ', h('b', {}, money(x.amount)), ' from ', member(x.by_name, x.by_uid), ' · ', a('work/case/' + x.case + '#verify-money', math(x.title))),
-        ['due', 'declared'].includes(x.status) ? h('div', { class: 'm' }, x.status === 'due' ? 'due by ' + when(x.due) + '. ' : '', a('work/case/' + x.case + '#verify-money', 'say when it has arrived →')) : null)),
+        ['due', 'declared'].includes(x.status) ? h('div', { class: 'm' }, x.status === 'due' && x.due ? 'due by ' + when(x.due) + '. ' : '', a('work/case/' + x.case + '#verify-money', 'say when it has arrived →')) : null)),
       !u.payee?.link && !u.payee?.note ? h('p', { class: 'note' }, 'say how you are to be paid, under “getting paid” below: nothing is due to you until you do.') : null] : null,
     w.verify?.owe?.length ? [h('h3', {}, 'verifications I promised to pay for'),
       w.verify.owe.map((v) => { const due = v.shares.filter((x) => x.status === 'due').length; return h('div', { class: 'prop' }, h('div', {}, tag(money(v.amount) + ' to each verifier', 'k-bounty'), ' ', a('work/case/' + v.case + '#verify-money', math(v.title))),

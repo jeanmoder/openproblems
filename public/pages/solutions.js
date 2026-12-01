@@ -30,7 +30,7 @@ function verifyMoney(c, redraw) {
   const u = session.user, waiting = WAITING.includes(c.status), list = c.verify || [], act = (path, body) => post(path, body).then(redraw).catch((e) => alert(e.message));
   const share = (v, s) => {
     const why = h('textarea', { maxlength: 600, placeholder: 'what the verdict left unchecked that your rules asked for. that it went against the solution is not a reason' });
-    return h('div', { class: 'prop' }, h('div', {}, tag(...SHARE[s.status]), ' ', h('b', {}, money(s.amount)), ' to ', member(s.name, s.uid), s.status === 'due' ? h('span', { class: 'muted' }, ' · by ' + when(s.due)) : null),
+    return h('div', { class: 'prop' }, h('div', {}, tag(...SHARE[s.status]), ' ', h('b', {}, money(s.amount)), ' to ', member(s.name, s.uid), s.status === 'due' && s.due ? h('span', { class: 'muted' }, ' · by ' + when(s.due)) : null),
       s.said ? h('div', { class: 'm' }, 'said when paying: ', s.said) : null,
       s.dispute ? h('div', { class: 'b pre' }, h('b', {}, member(v.by_name, v.by_uid), ' disputes it: '), s.dispute) : null,
       v.mine && s.status === 'due' ? [
