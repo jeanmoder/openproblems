@@ -168,7 +168,7 @@ export async function problem(pid) {
     crumbBar(p.crumbs, 'open problem'),
     h('h2', { class: 'statement' }, math(p.sentence)),
     problemButtons('q/' + p.pid, ab),
-    p.prev && h('p', { class: 'note' }, 'the sentence before: ', math(p.prev), p.prev.length >= 318 ? '…' : ''),
+    p.prev && h('p', { class: 'note' }, 'the sentence before: ', math(p.prev), p.prev.length >= 258 ? '…' : ''),
     p.ctx && h('p', { class: 'note' }, 'the abstract goes on: ', math(p.ctx), p.ctx.length >= 318 ? '…' : ''),
     h('div', { class: 'out' }, voteBtn('problem:' + p.pid, ab.votes, ab.mine), tag(p.kind), tag(p.stage, 'k-stage'), p.wt !== 'unspecified' && tag(p.wt), p.desk && tag('needs no lab or fieldwork (screened)'), p.meta && tag(WHY[p.why] || 'not listed'), p.n_same > 1 && tag(`stated in ${full(p.n_same)} papers`)),
     h('h3', {}, 'the paper'),
