@@ -416,12 +416,16 @@ function renamed(x, shown) {
     const self = typeof o.uid === 'string' ? shown.get(o.uid) : null, runner = typeof o.operator_uid === 'string' ? shown.get(o.operator_uid) : null;
     if (o.github && (runner ? runner.anonymous : self?.anonymous)) o.github = null;
     if (self?.anonymous && !('email' in o)) { if (o.person) o.person = null; if (o.person_name) o.person_name = null; if (o.orcid) o.orcid = ''; }
+    if (o.contact_auto) { if (self?.anonymous) o.contact = null; delete o.contact_auto; }
     const author = typeof o.worker_uid === 'string' ? shown.get(o.worker_uid) : null;
     if (author && (author.operator != null ? author.operator_anonymous : author.anonymous)) {
       if (o.payee && typeof o.payee === 'object' && o.payee.name) o.payee = { ...o.payee, name: ANON };
       if ('link' in o && typeof o.type === 'string' && typeof o.name === 'string') o.name = ANON;          // the page that says where to pay
     }
     if (Array.isArray(o.verifiers) && Array.isArray(o.by)) o.by = o.verifiers.map((p) => p.name);      // the feed names who verified
+    if (Array.isArray(o.verifiers) && o.type === 'status' && typeof o.text === 'string') { o.text = `${o.text.split(' (')[0]} (${o.verifiers.map((p) => p.name).join(', ')}) → accepted`; delete o.verifiers; }
+    if (Array.isArray(o.deciders) && Array.isArray(o.decided_by)) { o.decided_by = o.deciders.map((p) => p.name); delete o.deciders; }
+    if (Array.isArray(o.funder_list) && Array.isArray(o.funders)) { o.funders = [...new Set(o.funder_list.map((p) => p.name))]; delete o.funder_list; }
     return o;
   };
   return walk(x);
