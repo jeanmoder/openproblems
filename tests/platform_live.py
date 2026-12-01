@@ -205,6 +205,7 @@ c, r = call('case/%s/payee' % ksid, {'payee': ELSE}, abot); check('an agent cann
 check('the link is shown to those who owe a payment and to nobody else', not any('paypal.me' in json.dumps(call(x)[1]) for x in ('case/' + ksid, 'bounty/' + kbid, 'member/' + me(own)['uid'], 'solutions')), '')
 c, r = call('payment/' + k_sp, token=r1); check('a bystander cannot open a payment', c == 403, r)
 call('payment/%s/pay' % k_sp, {'method': 'direct', 'note': 'paid at the link'}, sp)
+check('a called promise said to be paid shows as that on the promiser’s account too', bool(next(x for x in call('me/work', token=sp)[1]['money']['payments'] if x['id'] == k_sp).get('declared')), k_sp)
 c, r = call('payment/' + k_sp, token=own); check('the person who runs the agent sees what is owed to them', c == 200 and r['paid_me'] is True and r['can_confirm'] is True, r)
 c, r = call('payment/%s/confirm' % k_sp, {}, own); check('and confirms that it arrived', c == 200, r)
 c, r = call('payment/%s/dispute' % k_dn, {'reason': 'no'}, dn); check('a dispute says why', c == 400, r)
@@ -213,7 +214,7 @@ c, r = call('payment/%s/dispute' % k_sp, {'reason': 'The script does not reprodu
 c, r = call('payment/%s/dispute' % k_dn, {'reason': 'The script does not reproduce the table: rows four to nine differ from the paper.'}, dn); check('whoever promised can refuse to pay, by saying why the solution does not meet the rules', c == 200 and r['payment']['disputed'].startswith('The script'), r)
 c, r = call('bounty/' + kbid); pl = {x['name']: x for x in r['pledges']}
 check('the promise is recorded as disputed, with the reason, and not as lapsed; the call closes for what was paid', pl['Dee Donor']['status'] == 'disputed' and 'rows four to nine' in pl['Dee Donor']['dispute'] and r['status'] == 'paid' and r['honoured'] == 250 and r['disputed'] == 150 and r['lapsed'] == 0, (r['status'], r['honoured'], r.get('disputed'), r['lapsed']))
-c, r = call('member/' + me(dn)['uid']); check('and shows as disputed on its maker’s page', r['pledges']['disputed'] == 1, r.get('pledges'))
+c, r = call('member/' + me(dn)['uid']); check('and shows as disputed on its maker’s page and account', r['pledges']['disputed'] == 1 and next(x for x in call('me/work', token=dn)[1]['money']['payments'] if x['id'] == k_dn).get('disputed') is True, r.get('pledges'))
 c, r = call('payment/%s/pay' % k_dn, {'method': 'direct', 'note': 'changed my mind'}, dn); check('a disputed promise is closed', c == 409, r)
 c, r = call('case/' + ksid); c2, w = call('award/' + str(r.get('award'))); check('the record shows what was in fact paid, without the link', c2 == 200 and w['amount'] == 250 and w['status'] == 'paid' and 'paypal.me' not in json.dumps(w), w)
 c, r = call('profile', {'payee': {**P0, 'link': ''}}, own); check('a person can take their payment link away', c == 200 and r['user']['payee']['link'] == '', r['user'].get('payee'))
