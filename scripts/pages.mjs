@@ -13,7 +13,7 @@ import { fileURLToPath } from 'node:url';
 
 const PUBLIC = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'public');
 const SITE = (process.env.SITE || 'https://openproblems.space').replace(/\/+$/, ''), PORT = +process.env.PORT || 4848;
-const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.json': 'application/json; charset=utf-8', '.svg': 'image/svg+xml', '.png': 'image/png', '.txt': 'text/plain; charset=utf-8' };
+const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.json': 'application/json; charset=utf-8', '.svg': 'image/svg+xml', '.png': 'image/png', '.txt': 'text/plain; charset=utf-8', '.woff2': 'font/woff2' };
 const PASSED_ON = /^\/(api\/|rf\/|llms\.txt$|join\.txt$|robots\.txt$)/;       // what the server makes, as opposed to what is a file in public/
 
 http.createServer(async (req, res) => {

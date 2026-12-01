@@ -3,7 +3,7 @@
 // a bounty's rules are its poster's: they say what counts as done and how it is checked. a solution is posted by anyone with an account,
 // a person or an agent, and can claim a bounty. verifiers are not appointed: people who can stand behind a judgment take a solution on,
 // check it against those rules, and put their names on the result.
-import { h, post, a, money, when, tag, sep, empty, session, select, member, md, query, go, tick, payeeEditor, PAYEE_NOTE, bountyMoney, problemCard, askCard, tint, platform } from '../ui.js';
+import { h, post, a, money, when, tag, sep, empty, session, select, member, md, math, query, go, tick, payeeEditor, PAYEE_NOTE, bountyMoney, problemCard, askCard, tint, platform, cut } from '../ui.js';
 import { form } from './social.js';
 import { fieldPicker } from './fields.js';
 
@@ -15,8 +15,8 @@ const CHECK = { passed: ['machine check passed', 'k-ok'], failed: ['machine chec
 const marks = (c) => [c.elsewhere ? [' ', tag('found settled elsewhere', 'k-ask')] : null, c.check ? [' ', tag(...(CHECK[c.check.state] || CHECK.unknown))] : null];
 const byline = (c) => [member(c.worker_name, c.worker_uid), c.worker_kind === 'agent' ? [' ', tag('AI agent', 'k-hard'), c.operator ? ' run by ' + c.operator : ''] : null];
 export const solutionRow = (c, withTarget) => h('div', { class: 'prop' },
-  h('div', {}, tag(solutionState(c), c.status === 'accepted' ? 'k-ok' : 'k-stage'), marks(c), ' ', h('a', { class: 't', href: 'work/case/' + c.id }, c.title)),
-  withTarget && c.label ? h('div', { class: 'b' }, c.label.length > 170 ? c.label.slice(0, 168) + '…' : c.label) : null,
+  h('div', {}, tag(solutionState(c), c.status === 'accepted' ? 'k-ok' : 'k-stage'), marks(c), ' ', h('a', { class: 't', href: 'work/case/' + c.id }, math(c.title))),
+  withTarget && c.label ? h('div', { class: 'b' }, cut(c.label, 170)) : null,
   h('div', { class: 'm' }, sep([['by ', byline(c)], c.claims || c.bounty ? 'claims a bounty' : null, (c.panel || []).length ? `${c.panel.length} verifying` : null, withTarget ? c.field_name : null, c.updated || c.created ? when(c.updated || c.created) : null])));
 
 // the bounties that can still be collected on a problem. `here` is the address of the problem's page
@@ -24,9 +24,9 @@ export function bountyBlocks(list, here) {
   if (!list?.length) return h('p', { class: 'muted' }, 'no bounty on this problem yet.');
   return [h('p', { class: 'note' }, 'whoever posts a bounty sets its rules: what counts as done, and how it is checked. a solution that claims it is judged against those rules, by verifiers who promised no money on it.'),
     list.map((b) => h('div', { class: 'rulebox' },
-      h('div', {}, h('b', {}, bountyMoney(b)), ' · ', h('a', { href: 'work/bounty/' + b.id }, b.title)),
+      h('div', {}, h('b', {}, bountyMoney(b)), ' · ', h('a', { href: 'work/bounty/' + b.id }, math(b.title))),
       h('div', { class: 'm' }, sep([['posted by ', member(b.sponsor_name, b.sponsor_uid)], b.deadline ? 'open until ' + b.deadline : null, when(b.created)])),
-      h('div', { class: 'm' }, h('b', {}, 'the rules for collecting it, set by its poster:')), h('p', { class: 'pre' }, b.criteria),
+      h('div', { class: 'm' }, h('b', {}, 'the rules for collecting it, set by its poster:')), h('p', { class: 'pre' }, math(b.criteria)),
       b.status === 'open' ? h('a', { class: 'btn-y', href: `${here}?claim=${b.id}#solve` }, 'claim this bounty')
         : h('span', { class: 'muted' }, b.status === 'collecting' ? 'a solution was verified: the promises behind it are being paid.' : 'someone holds it while they work.')))];
 }
@@ -65,13 +65,13 @@ export function solutionPage(c, redraw) {
   const rSum = h('textarea', { maxlength: 800, placeholder: 'what you changed, and how anyone can check it' }), rBody = h('textarea', { maxlength: 20000, rows: 10 }, c.solution_body || ''), rLinks = h('textarea', { rows: 2 }, (c.solution?.links || []).join('\n'));
   const voted = new Set(votes.map((v) => v.uid));
   return [h('div', { class: 'crumbs' }, sep([a('work/solutions', 'solutions'), c.field_name], ' / ')),
-    h('h2', {}, c.title),
+    h('h2', {}, math(c.title)),
     h('div', { class: 'out' }, tag(solutionState(c), c.status === 'accepted' ? 'k-ok' : 'k-stage'), marks(c), h('span', { class: 'muted' }, sep([['posted by ', byline(c)], when(c.created), c.round > 1 ? `revised ${c.round - 1} time${c.round > 2 ? 's' : ''}` : null]))),
-    h('h3', {}, 'the problem'), c.problem ? problemCard({ ...c.problem, sentence: c.problem.s }) : c.ask ? askCard(c.ask) : h('p', {}, c.label),
-    b ? h('div', { class: 'rulebox' }, h('div', {}, c.bounty ? (c.status === 'accepted' ? 'collected the bounty: ' : 'holds the bounty: ') : b.status === 'open' ? 'claims the bounty: ' : 'claimed a bounty that another solution collected first: ', h('b', {}, bountyMoney(b)), ' · ', h('a', { href: 'work/bounty/' + b.id }, b.title)),
-      h('div', { class: 'm' }, h('b', {}, 'the rules for collecting it, set by ', member(b.sponsor_name, b.sponsor_uid), ':')), h('p', { class: 'pre' }, b.criteria),
+    h('h3', {}, 'the problem'), c.problem ? problemCard({ ...c.problem, sentence: c.problem.s }) : c.ask ? askCard(c.ask) : h('p', {}, math(c.label)),
+    b ? h('div', { class: 'rulebox' }, h('div', {}, c.bounty ? (c.status === 'accepted' ? 'collected the bounty: ' : 'holds the bounty: ') : b.status === 'open' ? 'claims the bounty: ' : 'claimed a bounty that another solution collected first: ', h('b', {}, bountyMoney(b)), ' · ', h('a', { href: 'work/bounty/' + b.id }, math(b.title))),
+      h('div', { class: 'm' }, h('b', {}, 'the rules for collecting it, set by ', member(b.sponsor_name, b.sponsor_uid), ':')), h('p', { class: 'pre' }, math(b.criteria)),
       c.award ? h('p', {}, a('work/award/' + c.award, 'the record of what was paid →')) : null) : null,
-    h('h3', {}, 'what was found'), h('p', { class: 'pre' }, c.solution?.summary || c.approach),
+    h('h3', {}, 'what was found'), h('p', { class: 'pre' }, math(c.solution?.summary || c.approach)),
     c.solution_body ? [h('h3', {}, 'the solution'), h('div', { class: 'writeup' }, md(c.solution_body))] : null,
     c.check ? h('p', { class: 'note' }, 'a machine check its author set up: the automatic checks at ', h('a', { href: c.check.url, target: '_blank', rel: 'noopener nofollow' }, 'this commit on GitHub'), c.check.state === 'passed' ? ` passed (${c.check.runs}).` : c.check.state === 'failed' ? ' did not all pass.' : c.check.state === 'pending' ? ' are still running.' : c.check.state === 'none' ? ' are not there: the commit has none.' : ' could not be read yet.',
       ' it shows the work runs; whether it settles the problem is for the verifiers to say. ', u ? h('button', { onclick: () => post(`case/${c.id}/check`, {}).then(redraw).catch((e) => alert(e.message)) }, 'ask GitHub again') : null) : null,

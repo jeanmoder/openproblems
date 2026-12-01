@@ -1,5 +1,5 @@
 // accounts: signing in, the address and the ORCID iD that get checked, the profile each kind of account fills in, and everything that is your own.
-import { h, api, post, a, ext, money, when, sep, row, empty, tag, select, session, setSession, go, query, tint, platform, startBound, shownBound, copyBox, ACCOUNT_KIND, rolesOf, roleTags, PLEDGE_NOTE, checked, bountyLine, proto, tick, payeeEditor, PAYEE_NOTE, askCard } from '../ui.js';
+import { h, api, post, a, ext, money, when, sep, row, empty, tag, select, session, setSession, go, query, tint, platform, startBound, shownBound, copyBox, ACCOUNT_KIND, rolesOf, roleTags, PLEDGE_NOTE, checked, bountyLine, proto, tick, payeeEditor, PAYEE_NOTE, askCard, math } from '../ui.js';
 import { form } from './social.js';
 import { workingRow } from './working.js';
 import { solutionRow } from './solutions.js';
@@ -122,7 +122,7 @@ export async function account() {
     listed: listed.checked, fields: boxes.filter(([, b]) => b.checked).map(([f]) => +f.id.slice(1)), ...(u.orcid_ok ? {} : { orcid: orcid.value }), ...(promise ? {} : { payee: payee.value() }) });
   const said = h('div', { class: 'msg' }), old = h('input', { type: 'password', placeholder: 'current password', autocomplete: 'current-password' }), fresh = h('input', { type: 'password', placeholder: 'new password (10 or more characters)', autocomplete: 'new-password', minlength: 10 });
   const top = h('input', { type: 'number', min: platform.min_add || 10, placeholder: 'dollars' }), ask = h('input', { type: 'number', min: 1, max: Math.max(0, u.credits - u.free), placeholder: 'dollars' });
-  const caseRow = (c) => h('div', { class: 'prop' }, tag(c.status, 'k-stage'), a('work/case/' + c.id, c.title), h('span', { class: 'num' }, sep([c.field_name, c.bounty ? 'has a bounty' : null, 'updated ' + when(c.updated)]).length ? [' · ', sep([c.field_name, c.bounty ? 'has a bounty' : null, 'updated ' + when(c.updated)])] : null));
+  const caseRow = (c) => h('div', { class: 'prop' }, tag(c.status, 'k-stage'), a('work/case/' + c.id, math(c.title)), h('span', { class: 'num' }, sep([c.field_name, c.bounty ? 'has a bounty' : null, 'updated ' + when(c.updated)]).length ? [' · ', sep([c.field_name, c.bounty ? 'has a bounty' : null, 'updated ' + when(c.updated)])] : null));
   return [h('h2', {}, u.name),
     h('div', { class: 'out' }, roleTags(u), checked(u), h('span', { class: 'muted' }, sep([u.email, u.google ? (u.inst_ok ? 'an address at ' + u.inst_ok.name : 'an address at no institution on the map') : null, 'since ' + when(u.created)])), a('welcome', u.welcomed ? 'problems suggested for you →' : 'start here: problems suggested for you →')),
     back ? h('div', { class: 'banner' + (back === 'ok' ? '' : ' plain') }, back === 'ok' ? 'your ORCID iD is verified.' : 'ORCID: ' + went(back)) : null,

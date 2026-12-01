@@ -1,5 +1,5 @@
 // problems people submit themselves: the list, most upvoted first, the form that adds one, and the page of one.
-import { h, api, post, a, full, money, when, sep, empty, tag, voteBtn, pager, select, query, setQuery, session, go, tint, platform, ACCOUNT_KIND, BOUNTY_KIND, askCard, member, tick } from '../ui.js';
+import { h, api, post, a, full, money, when, sep, empty, tag, voteBtn, pager, select, query, setQuery, session, go, tint, platform, ACCOUNT_KIND, BOUNTY_KIND, askCard, member, tick, math } from '../ui.js';
 import { signInFirst, form, aboutBlock, reviewBlock } from './social.js';
 import { workForms } from './forms.js';
 import { problemWork, problemButtons } from './onproblem.js';
@@ -37,13 +37,13 @@ export async function askPage(id) {
   tint(q.crumbs);
   return [
     h('div', { class: 'crumbs' }, h('span', { class: 'swatch' }), sep([a('work/problems', 'submitted problems'), q.field_name && a('n/f' + q.field, q.field_name)], ' / ')),
-    h('h2', { class: 'statement' }, q.statement),
+    h('h2', { class: 'statement' }, math(q.statement)),
     open ? problemButtons('work/problem/' + q.id, ab) : null,
     h('div', { class: 'out' }, voteBtn(q.target, ab.votes, ab.mine), tag('submitted by a person, not taken from a paper', 'k-ask'), open ? null : tag(q.status === 'hidden' ? 'taken down' : q.status, 'k-stage'),
       h('span', { class: 'muted' }, sep([['by ', member(q.by_name, q.by_uid), q.by_kind ? ` (${ACCOUNT_KIND[q.by_kind] || q.by_kind})` : '', SAID[q.relation] ? ', who ' + SAID[q.relation] : ''], when(q.created)]))),
     open ? null : h('div', { class: 'banner plain' }, q.status === 'hidden' ? ['an admin took this problem down', q.closed_why ? ': ' + q.closed_why : '', '. only its author and the admins can see it.'] : 'its author withdrew this problem. nothing new can be put on it.'),
-    q.context ? [h('h3', {}, 'why it matters, and what is known'), h('p', { class: 'pre' }, q.context)] : null,
-    q.done ? [h('h3', {}, 'what would count as an answer'), h('p', { class: 'pre' }, q.done)] : null,
+    q.context ? [h('h3', {}, 'why it matters, and what is known'), h('p', { class: 'pre' }, math(q.context))] : null,
+    q.done ? [h('h3', {}, 'what would count as an answer'), h('p', { class: 'pre' }, math(q.done))] : null,
     q.links.length ? [h('h3', {}, 'links'), h('ul', { class: 'plain' }, q.links.map((l) => h('li', {}, h('a', { href: l, target: '_blank', rel: 'noopener nofollow' }, l))))] : null,
     h('p', { class: 'note' }, 'this is its author’s statement. nobody has checked that it is open, new or well posed; the review below is where people who know the field say so.'),
 

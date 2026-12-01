@@ -1,5 +1,6 @@
 // openproblems — shared pieces of the page: element builder, API, formatting, and the rows everything is made of.
 // No framework. Everything shown comes from /api; nothing is invented client-side.
+import { splitMath } from './tex.js';
 export const EXPECTS = 8;                                             // the API version this page was written against
 export const BASE = new URL(document.baseURI).pathname;               // '/' or '/prefix/'
 export const $ = (s, r = document) => r.querySelector(s);
@@ -24,6 +25,46 @@ const pushed = new Set(JSON.parse(store.get('op.pushed') || '[]'));
 export const session = { token: store.get('op.token'), user: null, listeners: [] };
 export const setSession = (token, user) => { session.token = token || null; session.user = user || null; store.set('op.token', token || null); session.listeners.forEach((f) => f()); };
 
+// ---- mathematics. a text that carries TeX is shown typeset: $x^2$ and \( … \) within a line, $$ … $$ and \[ … \] set apart (tex.js finds
+// it and tells it from money). the typesetting is KaTeX, served from this site's own files and fetched only when a page first shows some.
+// until it has come, and whenever a formula is not valid TeX, the formula stands as it was written ----
+let texReady = null;
+const loadTex = () => (texReady ||= new Promise((ok) => {
+  document.head.append(h('link', { rel: 'stylesheet', href: 'vendor/katex/katex.min.css' }));
+  const s = h('script', { src: 'vendor/katex/katex.min.js' });
+  s.onload = () => { document.head.append(h('script', { src: 'vendor/katex/copy-tex.min.js' })); ok(window.katex || null); };      // copying a formula copies its TeX
+  s.onerror = () => ok(null);
+  document.head.append(s);
+}));
+const setMath = (p) => {
+  const src = p.display ? `$$${p.math}$$` : `$${p.math}$`, el = h('span', { class: p.display ? 'tex display' : 'tex', 'data-tex': src }, src);
+  loadTex().then((katex) => {
+    if (!katex) return;
+    try { const box = document.createElement('span'); katex.render(p.math, box, { displayMode: p.display, throwOnError: true, trust: false, strict: 'ignore', maxExpand: 300, maxSize: 12 }); el.replaceChildren(...box.childNodes); el.title = p.math; }
+    catch { /* not TeX that can be set: it stays as written */ }
+  });
+  return el;
+};
+// a text with its mathematics typeset: a string when it has none, else its pieces in order
+export function math(text) {
+  const parts = splitMath(text);
+  return parts.some((p) => p.math !== undefined) ? parts.map((p) => (p.math === undefined ? p.text : setMath(p))) : text == null ? '' : String(text);
+}
+// the same, cut to about n characters for a line in a list. a formula is never cut in two: one that does not fit is left out whole
+export function cut(text, n) {
+  const s = String(text ?? '');
+  if (s.length <= n) return math(s);
+  const out = []; let used = 0;
+  for (const p of splitMath(s)) {
+    const len = p.math === undefined ? p.text.length : p.math.length + 2;
+    if (used + len <= n) { out.push(p.math === undefined ? p.text : setMath(p)); used += len; continue; }
+    if (p.math === undefined) out.push(p.text.slice(0, Math.max(0, n - used - 1)));
+    break;
+  }
+  return [...out, '…'];
+}
+// an element's words with each formula as it was written, for where only plain text can go (the title of the tab)
+export const plain = (el) => { if (!el) return ''; const c = el.cloneNode(true); c.querySelectorAll('.tex').forEach((x) => x.replaceWith(x.dataset.tex || '')); return c.textContent; };
 export function h(tag, attrs, ...kids) {
   const el = document.createElement(tag);
   for (const [k, v] of Object.entries(attrs || {})) {
@@ -105,15 +146,15 @@ export const proto = (demo) => (demo ? tag('prototype: no money moved', 'k-demo'
 export const member = (name, uid) => (uid ? a('work/member/' + uid, name) : name || '');
 // what has been checked about an account, as small labels
 export const checked = (u) => [u.email_ok ? tag(u.google ? 'address confirmed by Google' : 'address confirmed', 'k-ok') : tag('address not confirmed'), u.inst_ok ? tag('at ' + u.inst_ok.name, 'k-ok') : null, u.orcid_ok ? tag('ORCID iD verified', 'k-ok') : u.orcid ? tag('ORCID iD self-declared') : null, u.reviewer ? tag('reviewer', 'k-stage') : null, u.admin ? tag('admin', 'k-stage') : null];
-export const bountyLine = (b) => h('div', { class: 'prop' }, h('div', {}, tag(b.status, 'k-stage'), tag(BOUNTY_KIND[b.kind] || b.kind, 'k-' + b.kind), h('a', { class: 't', href: 'work/bounty/' + b.id }, b.title), h('span', { class: 'num' }, ' · ', bountyMoney(b)), ' ', proto(b.demo)),
-  h('div', { class: 'm' }, sep([b.sponsor_name && 'from ' + b.sponsor_name, b.field_name, b.label && a(targetHref(b.target), b.label.length > 90 ? b.label.slice(0, 88) + '…' : b.label), b.deadline && 'by ' + b.deadline])));
+export const bountyLine = (b) => h('div', { class: 'prop' }, h('div', {}, tag(b.status, 'k-stage'), tag(BOUNTY_KIND[b.kind] || b.kind, 'k-' + b.kind), h('a', { class: 't', href: 'work/bounty/' + b.id }, math(b.title)), h('span', { class: 'num' }, ' · ', bountyMoney(b)), ' ', proto(b.demo)),
+  h('div', { class: 'm' }, sep([b.sponsor_name && 'from ' + b.sponsor_name, b.field_name, b.label && a(targetHref(b.target), cut(b.label, 90)), b.deadline && 'by ' + b.deadline])));
 export const peopleLine = (people, total, label = 'on it: ') => (people?.length ? h('div', { class: 'm' }, label, sep(people.slice(0, 8).map((x) => (x.id ? a('p/' + x.id, x.name) : x.name)), ', '), (total || 0) > Math.min(people.length, 8) ? ' and others' : '') : null);
 const KIND_CLASS = { 'never studied': 'k-never', unknown: 'k-unknown', 'conflicting evidence': 'k-conflict', 'missing resource': 'k-resource', 'unmet need': 'k-need', 'hard problem': 'k-hard', 'next step': 'k-next' };
 // the unit of the whole site: one stated problem, with who is on it and what is behind it
 export function problemCard(p, o = {}) {
   const s = p.s ?? p.sentence;
   return h('div', { class: 'prop problem' },
-    h('div', { class: 'b' }, voteBtn('problem:' + p.pid, p.v || 0), ' ', p.money > 0 ? tag(money(p.money) + ' bounty', 'k-bounty') : null, tag(p.kind, KIND_CLASS[p.kind]), p.stage && p.stage !== 'stated' ? tag(p.stage, 'k-stage') : null, a('q/' + p.pid, s)),
+    h('div', { class: 'b' }, voteBtn('problem:' + p.pid, p.v || 0), ' ', p.money > 0 ? tag(money(p.money) + ' bounty', 'k-bounty') : null, tag(p.kind, KIND_CLASS[p.kind]), p.stage && p.stage !== 'stated' ? tag(p.stage, 'k-stage') : null, a('q/' + p.pid, math(s))),
     peopleLine(p.people, p.n ?? p.n_authors),
     h('div', { class: 'm' }, sep([p.usd > 0 && h('b', {}, usd(p.usd) + ' traced'), p.title && h('span', {}, '“', p.title.length > 110 ? p.title.slice(0, 108) + '…' : p.title, '”'), p.year, p.cites != null && p.cites < 10 ? `${full(p.cites)} citation${p.cites === 1 ? '' : 's'}` : p.fwci ? 'cited ' + times(p.fwci) + ' the norm' : null,
       p.n_same > 1 ? h('b', {}, `stated in ${full(p.n_same)} papers`) : null,
@@ -123,9 +164,9 @@ export function problemCard(p, o = {}) {
 }
 // a problem someone submitted themselves: the same unit, with its author where a paper's authors would be
 export const askCard = (q) => h('div', { class: 'prop problem' },
-  h('div', { class: 'b' }, voteBtn(q.target, q.v || 0), ' ', q.money > 0 ? tag(money(q.money) + ' bounty', 'k-bounty') : null, tag('posted by a person', 'k-ask'), q.status && q.status !== 'open' ? tag(q.status, 'k-stage') : null, a('work/problem/' + q.id, q.statement)),
+  h('div', { class: 'b' }, voteBtn(q.target, q.v || 0), ' ', q.money > 0 ? tag(money(q.money) + ' bounty', 'k-bounty') : null, tag('posted by a person', 'k-ask'), q.status && q.status !== 'open' ? tag(q.status, 'k-stage') : null, a('work/problem/' + q.id, math(q.statement))),
   h('div', { class: 'm' }, sep([['by ', member(q.by_name, q.by_uid)], q.field_name, q.w ? `${q.w} working on it` : null, q.b ? `${q.b} open bount${q.b === 1 ? 'y' : 'ies'}` : null, q.c ? `${q.c} case${q.c === 1 ? '' : 's'} under way` : null, when(q.created), q.status === 'open' || !q.status ? a('work/problem/' + q.id + '#bounty', 'post a bounty') : null])));
-export const paperLine = (g) => h('div', { class: 'm' }, h('a', { href: 'https://openalex.org/W' + g.wid, target: '_blank', rel: 'noopener' }, g.title), ' · ',
+export const paperLine = (g) => h('div', { class: 'm' }, h('a', { href: 'https://openalex.org/W' + g.wid, target: '_blank', rel: 'noopener' }, math(g.title)), ' · ',
   sep([g.author_name ? [g.author ? a('p/' + g.author, g.author_name) : g.author_name, g.n_authors > 1 ? ' et al.' : ''] : null, g.type === 'preprint' ? 'preprint' : null, g.source_name, g.year, g.cites != null && full(g.cites) + ' citations', g.fwci ? 'cited ' + times(g.fwci) + ' the norm' : null]));
 export const journalRow = (s) => row(nm('j/' + s.id, s.name), h('span', { class: 'sub' }, [s.type !== 'journal' && s.type, s.publisher, country(s.country), s.is_oa ? 'open access' : null].filter(Boolean).join(' · ')),
   h('span', { class: 'num' }, s.n != null ? short(s.n) : 'h ' + full(s.h)), ext(s.homepage));
@@ -179,7 +220,8 @@ export const setQuery = (k, v) => { const sp = query(); if (v) sp.set(k, v); els
 export const kv = (pairs) => h('dl', { class: 'kv' }, pairs.filter(([, v]) => v != null && v !== '' && v !== false).flatMap(([k, v]) => [h('dt', {}, k), h('dd', {}, v)]));
 
 // ---- result write-ups: a small markdown reader that builds elements and never sets HTML, so a write-up cannot inject anything ----
-const inline = (s) => {
+const inline = (s) => splitMath(s).flatMap((p) => (p.math === undefined ? inlineText(p.text) : [setMath(p)]));
+const inlineText = (s) => {
   const out = [], re = /(``[^`]+``|`[^`]+`)|\*\*([^*]+)\*\*|\*([^*\s][^*]*)\*|\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)|(https?:\/\/[^\s<>)\]]*[^\s<>)\].,;:'"])/g;
   let i = 0;
   for (let m; (m = re.exec(s));) {
@@ -200,6 +242,11 @@ export function md(text) {
     const l = L[i];
     if (blank(l)) { i++; continue; }
     if (/^```/.test(l)) { const b = []; for (i++; i < L.length && !/^```/.test(L[i]); i++) b.push(L[i]); i++; out.push(h('pre', {}, b.join('\n'))); continue; }
+    if (/^\s*(\$\$|\\\[)/.test(l)) {                 // a formula set apart, which may run over several lines
+      const dollars = /^\s*\$\$/.test(l), b = [l], shut = () => (dollars ? (b.join('\n').match(/\$\$/g) || []).length >= 2 : b.join('\n').includes('\\]'));
+      while (!shut() && i + 1 < L.length && b.length < 80) b.push(L[++i]);
+      i++; out.push(h('div', { class: 'texblock' }, inline(b.join('\n')))); continue;
+    }
     if (/^ {4}\S/.test(l)) { const b = []; while (i < L.length && (/^ {4}/.test(L[i]) || (blank(L[i]) && /^ {4}\S/.test(L[i + 1] || '')))) b.push(L[i++].slice(4)); out.push(h('pre', {}, b.join('\n'))); continue; }
     if ((m = /^(#{1,4})\s+(.*)$/.exec(l))) { out.push(h('h' + Math.min(5, m[1].length + 2), {}, inline(m[2]))); i++; continue; }
     if (/^\s*\|/.test(l) && /^\s*\|?[\s:|-]*-{2,}[\s:|-]*$/.test(L[i + 1] || '')) {

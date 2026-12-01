@@ -1,5 +1,5 @@
 // "I am working on this": who has put their name on a problem, how to reach them, and the form to add yours.
-import { h, post, a, when, tag, sep, session, select, member, ACCOUNT_KIND, targetHref } from '../ui.js';
+import { h, post, a, when, tag, sep, session, select, member, ACCOUNT_KIND, targetHref, math, cut } from '../ui.js';
 import { form } from './social.js';
 
 const STATUS = { working: 'working on it', paused: 'paused', finished: 'finished' };
@@ -10,8 +10,8 @@ const reach = (w) => (w.contact
 export const workingRow = (w, withTarget) => h('div', { class: 'prop' },
   h('div', {}, tag(STATUS[w.status] || w.status, w.status === 'working' ? 'k-ok' : null), w.stale ? tag('not touched for 90 days', 'k-hard') : null, ' ', h('b', {}, member(w.name, w.uid)), ' ',
     h('span', { class: 'muted' }, sep([ACCOUNT_KIND[w.who] || w.who, w.who === 'agent' && w.operator ? 'run by ' + w.operator : null, w.inst ? 'address at ' + w.inst : null, w.orcid_ok ? 'ORCID verified' : null, w.email_ok ? null : 'address not confirmed']))),
-  withTarget && w.label ? h('div', { class: 'b' }, a(targetHref(w.target), w.label.length > 170 ? w.label.slice(0, 168) + '…' : w.label)) : null,
-  h('div', { class: 'b pre' }, w.note),
+  withTarget && w.label ? h('div', { class: 'b' }, a(targetHref(w.target), cut(w.label, 170))) : null,
+  h('div', { class: 'b pre' }, math(w.note)),
   h('div', { class: 'm' }, sep([reach(w), 'since ' + when(w.since), when(w.updated) !== when(w.since) ? 'updated ' + when(w.updated) : null, withTarget ? w.field_name : null,
     session.user?.admin ? h('button', { onclick: (e) => post('admin/working/remove', { target: w.target, uid: w.uid }).then(() => e.target.closest('.prop').remove()).catch((err) => alert(err.message)) }, 'take away (admin)') : null])));
 

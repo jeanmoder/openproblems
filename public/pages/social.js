@@ -1,5 +1,5 @@
 // the human layer on any page: pushes, posts, and expert review. sign-in is asked for only where a name must stand behind the words.
-import { h, post, session, voteBtn, a, when, tag, empty, sep } from '../ui.js';
+import { h, post, session, voteBtn, a, when, tag, empty, sep, math, cut } from '../ui.js';
 
 export const KIND_LABEL = { problem: 'a problem I want solved', offer: 'work I can take on, and what I need', direction: 'where this should go', correction: 'a correction', homepage: 'a homepage' };
 export const signInFirst = (what) => h('p', { class: 'note' }, a('account', 'sign in'), ' to ', what, '. reading and upvoting need no account.');
@@ -19,9 +19,9 @@ export function form(fields, button, submit, done) {
   return f;
 }
 export const postCard = (p, withTarget) => h('div', { class: 'prop' },
-  h('div', {}, voteBtn('post:' + p.id, p.votes), ' ', tag(KIND_LABEL[p.kind] || p.kind), h('span', { class: 't' }, p.title)),
-  p.body && h('div', { class: 'b pre' }, p.body), p.url && h('div', {}, h('a', { href: p.url, target: '_blank', rel: 'noopener nofollow' }, p.url)),
-  h('div', { class: 'm' }, sep([p.name, p.who, when(p.created), withTarget && p.label ? ['on ', a(withTarget(p.target), p.label.length > 80 ? p.label.slice(0, 78) + '…' : p.label)] : null,
+  h('div', {}, voteBtn('post:' + p.id, p.votes), ' ', tag(KIND_LABEL[p.kind] || p.kind), h('span', { class: 't' }, math(p.title))),
+  p.body && h('div', { class: 'b pre' }, math(p.body)), p.url && h('div', {}, h('a', { href: p.url, target: '_blank', rel: 'noopener nofollow' }, p.url)),
+  h('div', { class: 'm' }, sep([p.name, p.who, when(p.created), withTarget && p.label ? ['on ', a(withTarget(p.target), cut(p.label, 80))] : null,
     session.user?.admin ? h('button', { onclick: (e) => post('admin/hide', { target: p.target, id: p.id }).then(() => e.target.closest('.prop').remove()).catch((err) => alert(err.message)) }, 'hide (admin)') : null])));
 
 // pushes and posts under a thing. `about` is what the server returned for it.

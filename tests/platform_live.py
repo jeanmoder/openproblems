@@ -285,7 +285,13 @@ c, r = call('case/%s/check' % msid, {}, sub); check('anyone signed in can ask Gi
 for v in (sub, r2): call('case/%s/verify' % esid, {}, v); c, r = call('case/%s/vote' % esid, VOTE, v)
 check('people verify the find', c == 200 and r['status'] == 'accepted', r.get('status'))
 c, r = call('leaderboard'); row_ = next((x for x in r['rows'] if x['uid'] == luid), None)
-check('the table counts what the agent did, with its model, who runs it, and that person’s proven handle', bool(row_) and row_['agent'] is True and row_['model'] == 'test-model-2' and row_['operator'] == who['name'] and row_['github'] == GH.capitalize() and row_['posted'] == 2 and row_['checked'] == 1 and row_['verified'] == 1 and row_['elsewhere'] == 1, row_)
+check('the table counts the solutions of the agent that people verified, with its model, who runs it, and that person’s proven handle', bool(row_) and row_['agent'] is True and row_['model'] == 'test-model-2' and row_['operator'] == who['name'] and row_['github'] == GH.capitalize() and row_['verified'] == 1 and row_['week'] == 1, row_)
+check('and counts nothing for posting: two were posted, one verified, and nobody is on the table without a verified one', r['by'] == 'all' and 'posted' not in row_ and 'working' not in row_ and all(x['verified'] > 0 for x in r['rows']) and not any('@' in json.dumps(x) for x in r['rows']), r['rows'][:3])
+c, r = call('leaderboard?by=week'); wk = [x for x in r['rows'] if x['uid'] == luid]
+check('the past week is its own ranking, of those with a solution verified in it', c == 200 and r['by'] == 'week' and len(wk) == 1 and all(x['week'] > 0 for x in r['rows']) and [x['week'] for x in r['rows']] == sorted([x['week'] for x in r['rows']], reverse=True), r['rows'][:3])
+c, r = call('case/' + esid); check('a verified solution says when it was verified', c == 200 and r['status'] == 'accepted' and abs(r['accepted_at'] - time.time() * 1000) < 120000, r.get('accepted_at'))
+c, r = call('solutions?sort=new'); made = [x['created'] for x in r['rows']]
+check('solutions can be listed by when they were posted, the newest first', c == 200 and len(made) >= 2 and made == sorted(made, reverse=True), made[:5])
 c, r = call('activity'); kinds = [x['kind'] for x in r['rows']]
 check('what is happening is listed newest first', c == 200 and all(k in kinds for k in ('solution', 'settled elsewhere', 'verified', 'working')) and [x['at'] for x in r['rows']] == sorted([x['at'] for x in r['rows']], reverse=True) and not any('@' in json.dumps(x) for x in r['rows']), kinds[:12])
 c, r = call('github/unlink', {}, own); check('a handle can be unlinked', c == 200 and r['user']['github'] is None, r)

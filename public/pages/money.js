@@ -1,6 +1,6 @@
 // money, where everyone can see it: a bounty and who put up what, paying, an award, the fund's own ledger; and the people with accounts.
 // the admin page at the end is where a person records what happened outside the site: a transfer arrived, an award was paid.
-import { h, api, post, a, ext, full, money, when, sep, row, head, empty, tag, select, lazy, query, setQuery, session, go, tint, targetHref, platform, BOUNTY_KIND, BOUNTY_NOTE, PLEDGE_NOTE, ACCOUNT_KIND, roleTags, checked, bountyLine, bountyMoney, proto, member, tick, payeeEditor, PAYEE_NOTE, askCard } from '../ui.js';
+import { h, api, post, a, ext, full, money, when, sep, row, head, empty, tag, select, lazy, query, setQuery, session, go, tint, targetHref, platform, BOUNTY_KIND, BOUNTY_NOTE, PLEDGE_NOTE, ACCOUNT_KIND, roleTags, checked, bountyLine, bountyMoney, math, proto, member, tick, payeeEditor, PAYEE_NOTE, askCard } from '../ui.js';
 import { signInFirst, form } from './social.js';
 import { workingRow } from './working.js';
 import { solutionRow } from './solutions.js';
@@ -19,12 +19,12 @@ function promiseBounty(b, id) {
   const amt = h('input', { type: 'number', min: platform.min_add || 10, placeholder: 'dollars' }), [anonRow, anon] = tick('do not show my name'), [agreeRow, agree] = tick(['I have read the ', a('rules', 'bounty rules')]);
   const why = h('input', { maxlength: 300, placeholder: 'why it is being closed (shown on the bounty)' });
   const STATE = { open: 'open', collecting: 'verified: being paid', paid: 'paid', cancelled: 'closed' };
-  return [h('div', { class: 'crumbs' }, sep([a('work/bounties', 'bounties'), b.field_name], ' / ')), h('h2', { class: 'statement' }, b.title),
+  return [h('div', { class: 'crumbs' }, sep([a('work/bounties', 'bounties'), b.field_name], ' / ')), h('h2', { class: 'statement' }, math(b.title)),
     h('div', { class: 'out' }, tag(STATE[b.status] || b.status, b.status === 'paid' ? 'k-ok' : 'k-stage'), h('b', {}, open || collecting ? bountyMoney(b) : b.amount > 0 ? money(b.amount) + ' paid' : 'nothing was paid'),
       h('span', { class: 'muted' }, sep([['posted by ', member(b.sponsor_name, b.sponsor_uid)], when(b.created)]))),
     b.closed_why ? h('p', {}, h('b', {}, 'closed: '), b.closed_why) : null,
-    h('h3', {}, 'the problem'), h('p', {}, a(here, b.label)),
-    h('div', { class: 'rulebox' }, h('div', { class: 'm' }, h('b', {}, 'the rules for collecting it, set by its poster:')), h('p', { class: 'pre' }, b.criteria)),
+    h('h3', {}, 'the problem'), h('p', {}, a(here, math(b.label))),
+    h('div', { class: 'rulebox' }, h('div', { class: 'm' }, h('b', {}, 'the rules for collecting it, set by its poster:')), h('p', { class: 'pre' }, math(b.criteria))),
     open ? h('p', {}, h('a', { class: 'btn-y', href: `${here}?claim=${id}#solve` }, 'claim this bounty'), h('span', { class: 'muted' }, ' post a solution that meets these rules. people verify it, and the first one verified collects.')) : null,
     collecting ? h('div', { class: 'banner' }, `a solution was verified, so the promises are called. they are due by ${when(b.call_due)}: ${money(b.honoured)} has been paid and ${money(b.pledged)} is still due.`) : null,
     b.my_pledge?.status === 'called' && b.my_pledge.payment ? h('div', { class: 'banner' }, `your promise of ${money(b.my_pledge.amount)} is due. `, a('work/pay/' + b.my_pledge.payment, 'pay it →')) : null,
@@ -54,14 +54,14 @@ export async function bountyPage(id) {
     [pAgreeRow, pAgree] = tick(['I have read the ', a('rules', 'rules for pledges'), `: if a result is accepted I will pay within ${b.call_days} days, and I will have no say in who wins`]);
   const amt = h('input', { type: 'number', min: platform.min_add || 10, placeholder: 'dollars' }), [anonRow, anon] = tick('do not show my name'), [agreeRow, agree] = tick(['I have read the ', a('rules', 'rules for gifts to the fund'), ': a gift is not returned, and I will have no say in who wins']);
   const why = h('input', { maxlength: 300, placeholder: 'why it is being closed (shown on the bounty)' }), more = h('input', { type: 'number', min: 1, placeholder: 'dollars from the pool' });
-  return [h('div', { class: 'crumbs' }, sep([a('work/bounties', 'bounties'), b.field_name], ' / ')), h('h2', { class: 'statement' }, b.title),
+  return [h('div', { class: 'crumbs' }, sep([a('work/bounties', 'bounties'), b.field_name], ' / ')), h('h2', { class: 'statement' }, math(b.title)),
     h('div', { class: 'out' }, tag(b.status, 'k-stage'), tag(BOUNTY_KIND[b.kind], 'k-' + b.kind),
       h('span', {}, b.status === 'awaiting funds' ? [h('b', {}, money(b.amount)), ` to come, ${money(b.funded)} received`]
         : live || collecting ? sep([b.funded > 0 || !b.pledged ? [h('b', {}, money(b.funded)), ' held'] : null, b.pledged > 0 ? [h('b', {}, money(b.pledged)), collecting ? ' of pledges due' : ' pledged, not paid in'] : null]) : b.amount > 0 ? h('b', {}, money(b.amount)) : 'nothing was paid in'), proto(b.demo),
       h('span', { class: 'muted' }, sep(['posted ' + when(b.created), b.deadline && 'due ' + b.deadline]))),
     h('p', { class: 'note' }, BOUNTY_NOTE[b.kind], '. ', a('rules', 'the rules')),
     b.closed_why ? h('p', {}, h('b', {}, b.status === 'rolled over' ? 'closed by the fund, and its money moved to the pool: ' : 'closed: '), b.closed_why) : null,
-    h('h3', {}, 'on'), h('p', {}, a(targetHref(b.target), b.label)),
+    h('h3', {}, 'on'), h('p', {}, a(targetHref(b.target), math(b.label))),
     h('h3', {}, 'what counts as done'), h('p', { class: 'pre' }, b.criteria),
     h('h3', {}, fund ? 'who gave' : 'who is buying'),
     b.funders.length ? h('ul', { class: 'rows', style: 'max-width:620px' }, b.funders.map((f) => row(h('span', { class: 'nm' }, member(f.name, f.uid)), h('span', { class: 'sub' }, when(f.at)), h('span', { class: 'num' }, money(f.amount)))))
@@ -153,7 +153,7 @@ export async function awardPage(id) {
     h('div', { class: 'letter' }, w.demo ? h('span', { class: 'stamp' }, 'prototype: no money moved') : null,
       h('div', { class: 'muted' }, fund ? 'an award from gifts to the fund' : 'payment for commissioned work'), h('h3', {}, fund ? (w.fund_legal || 'openproblems fund') : 'openproblems'),
       h('div', {}, 'Award ', h('b', {}, w.number), ' · ', money(w.amount)),
-      h('dl', { class: 'kv' }, [['awarded to', to], ['amount', money(w.amount)], ['for', w.title], ['on the problem', a(targetHref(w.target), w.label)], ['what counted as done', w.criteria],
+      h('dl', { class: 'kv' }, [['awarded to', to], ['amount', money(w.amount)], ['for', math(w.title)], ['on the problem', a(targetHref(w.target), math(w.label))], ['what counted as done', math(w.criteria)],
         [fund ? 'accepted by the panel' : 'accepted by the buyer', w.decided_by.join(', ')], [fund ? 'the money was given by' : 'bought by', w.funders.join(', ')], ['awarded', when(w.created)],
         ['status', w.status === 'paid' ? 'paid ' + when(w.paid) : w.status === 'declined' ? 'not taken up' + (w.declined_why ? ': ' + w.declined_why : '') : 'awarded, not yet paid']].filter(([, v]) => v).flatMap(([k, v]) => [h('dt', {}, k), h('dd', {}, v)])),
       h('p', { class: 'note' }, fund ? 'this is an award from gifts to the fund. the people who gave decided nothing about it and are owed nothing in return; a panel the fund appointed accepted the result against criteria published beforehand.'
@@ -202,7 +202,7 @@ export async function memberPage(uid) {
     u.field_names.length ? [h('h3', {}, 'fields'), h('p', {}, u.field_names.join(' · '))] : null,
     u.working?.length ? [h('h3', {}, 'working on'), u.working.map((x) => workingRow(x, true))] : null,
     h('h3', {}, 'cases ', h('span', { class: 'muted' }, u.accepted ? `${full(u.accepted)} accepted` : 'none accepted yet')),
-    u.cases.length ? u.cases.map((c) => h('div', { class: 'prop' }, tag(c.status, 'k-stage'), a('work/case/' + c.id, c.title), h('span', { class: 'num' }, sep([c.field_name, when(c.updated)]).length ? [' · ', sep([c.field_name, when(c.updated)])] : null))) : empty('no cases yet'),
+    u.cases.length ? u.cases.map((c) => h('div', { class: 'prop' }, tag(c.status, 'k-stage'), a('work/case/' + c.id, math(c.title)), h('span', { class: 'num' }, sep([c.field_name, when(c.updated)]).length ? [' · ', sep([c.field_name, when(c.updated)])] : null))) : empty('no cases yet'),
     u.asks?.length ? [h('h3', {}, 'problems they submitted'), u.asks.map(askCard)] : null,
     u.pledges && u.pledges.standing + u.pledges.called + u.pledges.honoured + u.pledges.lapsed + (u.pledges.disputed || 0) ? [h('h3', {}, 'promises ', h('span', { class: 'muted' }, 'to pay when a solution is verified')),
       h('p', {}, sep([u.pledges.standing ? `${full(u.pledges.standing)} standing` : null, u.pledges.called ? `${full(u.pledges.called)} called and due` : null, u.pledges.honoured ? `${full(u.pledges.honoured)} honoured` : null, u.pledges.lapsed ? h('b', {}, `${full(u.pledges.lapsed)} called and left unpaid`) : null, u.pledges.disputed ? h('b', {}, `${full(u.pledges.disputed)} disputed`) : null]))] : null,
@@ -228,12 +228,12 @@ export async function adminPage() {
     h('h3', {}, 'balances to return'),
     q.refunds.length ? q.refunds.map((r) => h('div', { class: 'prop' }, h('div', {}, h('b', {}, money(r.amount)), ` · ${r.by_name} · asked ${when(r.created)}`), withRef('record as returned', (bank) => act(`admin/refund/${r.id}/done`, { bank })))) : empty('none waiting'),
     h('h3', {}, 'pledges being collected ', h('span', { class: 'muted' }, 'a result was accepted, and the award waits for the pledges')),
-    q.calls.length ? q.calls.map((b) => h('div', { class: 'prop' }, h('div', {}, a('work/bounty/' + b.id, b.title), ` · ${money(b.honoured)} paid, ${money(b.pledged)} still due by ${when(b.call_due)}`),
+    q.calls.length ? q.calls.map((b) => h('div', { class: 'prop' }, h('div', {}, a('work/bounty/' + b.id, math(b.title)), ` · ${money(b.honoured)} paid, ${money(b.pledged)} still due by ${when(b.call_due)}`),
       h('div', { class: 'out' }, h('button', { onclick: () => act(`admin/bounty/${b.id}/collect`) }, 'close the call now'), h('span', { class: 'muted' }, 'unpaid pledges lapse, and the award is made for what is in')))) : empty('none'),
     h('div', { class: 'facts' }, h('b', {}, money(q.pool)), ' in the fund’s pool. to put it on a problem, open the problem and post a fund bounty “from the pool”, or add it to an open fund bounty from that bounty’s page.'),
 
     h('h3', {}, 'results waiting to be judged'),
-    o.waiting.length ? o.waiting.map((c) => h('div', { class: 'prop' }, tag(c.status, 'k-stage'), a('work/case/' + c.id, c.title), h('span', { class: 'num' }, ` · ${c.seats} on the panel${c.bounty ? ' · has a bounty' : ''}${c.field_name ? ' · ' + c.field_name : ''}`))) : empty('none'),
+    o.waiting.length ? o.waiting.map((c) => h('div', { class: 'prop' }, tag(c.status, 'k-stage'), a('work/case/' + c.id, math(c.title)), h('span', { class: 'num' }, ` · ${c.seats} on the panel${c.bounty ? ' · has a bounty' : ''}${c.field_name ? ' · ' + c.field_name : ''}`))) : empty('none'),
     h('p', { class: 'note' }, 'open a case to appoint its panel. a fund bounty is decided only by its panel; a case with no bounty can be accepted by a panel or by an admin.'),
 
     h('h3', {}, 'problems people submitted ', h('span', { class: 'muted' }, 'newest first. nobody checks one before it shows')),

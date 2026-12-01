@@ -1,5 +1,5 @@
 // openproblems — the shell: routes, navigation without reloads, the signed-in state, and a plain notice when something is off.
-import { $, h, api, BASE, EXPECTS, session, setSession, go, empty, money, platform, BOUNTY_KIND } from './ui.js';
+import { $, h, api, BASE, EXPECTS, session, setSession, go, empty, money, platform, BOUNTY_KIND, plain } from './ui.js';
 import * as map from './pages/map.js';
 import * as work from './pages/work.js';
 import * as acct_ from './pages/account.js';
@@ -12,6 +12,7 @@ import * as agents from './pages/agents.js';
 import * as welcome from './pages/welcome.js';
 import * as postPage from './pages/post.js';
 import * as agentwork from './pages/agentwork.js';
+import * as latest from './pages/latest.js';
 
 const routes = [
   [/^$/, map.home, ''], [/^n\/([dfst]\d+)(?:\/(\w+))?$/, map.node, ''], [/^k\/(.+)$/, map.keyword, ''], [/^q\/(\d+)$/, map.problem, ''], [/^p\/(\d+)$/, map.person, 'people'], [/^explore$/, map.explore, 'explore'],
@@ -22,6 +23,7 @@ const routes = [
   [/^journals$/, ref.journals, 'journals'], [/^j\/(\d+)$/, ref.journal, 'journals'], [/^universities(?:\/(\w+))?$/, ref.universities, 'universities'], [/^u\/(\d+)$/, ref.university, 'universities'],
   [/^conferences$/, ref.conferences, 'conferences'], [/^people$/, ref.people, 'people'], [/^agents$/, agents.page, 'agents'],
   [/^s\/([^/]+)(?:\/(\w+))?$/, ref.search, '-'], [/^about$/, ref.about, 'about'],
+  [/^latest(?:\/bounties)?$/, latest.latestPage('bounties'), 'latest/bounties'], [/^latest\/problems$/, latest.latestPage('problems'), 'latest/problems'], [/^latest\/solutions$/, latest.latestPage('solutions'), 'latest/solutions'], [/^leaderboard$/, latest.leaderboardPage, 'leaderboard'],
 ];
 const page = $('#page'), notice = $('#notice');
 const say = (text) => { notice.hidden = !text; notice.textContent = text || ''; };
@@ -39,7 +41,7 @@ async function route() {
     if (lastPath !== rel) scrollTo(0, 0);
     if (location.hash.length > 1 && location.hash !== '#open') { const at = document.getElementById(location.hash.slice(1)); if (at) { at.open = true; at.scrollIntoView({ block: 'start' }); } }      // a link can point at one box on a page, such as #bounty
     lastPath = rel;
-    const t = page.querySelector('h2')?.textContent;
+    const t = plain(page.querySelector('h2'));
     document.title = t ? (t.length > 70 ? t.slice(0, 68) + '…' : t) + ' — openproblems' : 'openproblems';
   } catch (e) { if (mine === turn) page.replaceChildren(empty(e.status === 404 ? 'nothing at this address' : e.message)); }
 }

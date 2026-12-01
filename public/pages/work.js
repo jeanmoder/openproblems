@@ -1,5 +1,5 @@
 // the work side: candidates to take on, cases with a visible timeline and somebody other than the worker judging them, and the board of bounties, people and money
-import { h, api, post, a, nm, full, short, usd, money, when, sep, row, head, empty, tag, problemCard, pager, lazy, tabs, tint, kv, select, query, setQuery, session, targetHref, peopleLine, md, BASE, RESULT_NOTE, resultLine, platform, BOUNTY_KIND, ACCOUNT_KIND, bountyLine, proto, member, tick, payeeEditor, PAYEE_NOTE, askCard } from '../ui.js';
+import { h, api, post, a, nm, full, short, usd, money, when, sep, row, head, empty, tag, problemCard, pager, lazy, tabs, tint, kv, select, query, setQuery, session, targetHref, peopleLine, md, BASE, RESULT_NOTE, resultLine, platform, BOUNTY_KIND, ACCOUNT_KIND, bountyLine, proto, member, tick, payeeEditor, PAYEE_NOTE, askCard, math } from '../ui.js';
 import { signInFirst, form, postCard } from './social.js';
 import { moneyTab, peopleTab } from './money.js';
 import { problemsTab } from './problems.js';
@@ -10,7 +10,7 @@ import { solutionPage, solutionRow } from './solutions.js';
 const WTS = ['evidence synthesis', 'data or benchmark', 'theory or proof', 'method or software'];
 const reload = () => dispatchEvent(new PopStateEvent('popstate'));
 const caseCard = (c) => h('div', { class: 'prop' },
-  h('div', {}, tag(c.status, 'k-stage'), c.source === 'ai-triage' ? tag('AI triage · unreviewed', 'k-hard') : c.source === 'agent' ? tag('opened by an AI agent', 'k-hard') : null, c.tractability ? tag(c.tractability) : null, h('a', { class: 't', href: 'work/case/' + c.id }, c.title)),
+  h('div', {}, tag(c.status, 'k-stage'), c.source === 'ai-triage' ? tag('AI triage · unreviewed', 'k-hard') : c.source === 'agent' ? tag('opened by an AI agent', 'k-hard') : null, c.tractability ? tag(c.tractability) : null, h('a', { class: 't', href: 'work/case/' + c.id }, math(c.title))),
   c.deliverable && h('div', { class: 'b' }, 'would deliver: ', c.deliverable),
   h('div', { class: 'm' }, sep([c.field_name, c.effort, c.worker_name ? ['held by ', member(c.worker_name, c.worker_uid), c.worker_kind ? ' (' + (ACCOUNT_KIND[c.worker_kind] || c.worker_kind) + ')' : ''] : 'no one holds it yet', c.bounty ? 'has a bounty' : null, 'updated ' + when(c.updated)])));
 
@@ -38,7 +38,7 @@ export async function resultPage(pid) {
     r.limits?.length ? [h('h3', {}, 'limits'), h('ul', { class: 'plain' }, r.limits.map((x) => h('li', {}, x)))] : null,
     h('h3', {}, 'files ', h('span', { class: 'muted' }, 'the write-up, the code, the tables and the check')),
     h('ul', { class: 'rows', style: 'max-width:620px' }, r.files.map((f) => row(h('a', { class: 'nm', href: `${BASE}rf/${r.key}/${f.name}`, target: '_blank', rel: 'noopener' }, f.name), h('span', { class: 'num' }, f.size >= 1024 ? Math.round(f.size / 1024) + ' kB' : f.size + ' B')))),
-    r.cases?.length ? [h('h3', {}, 'case'), r.cases.map((c) => h('div', { class: 'prop' }, tag(c.status, 'k-stage'), a('work/case/' + c.id, c.title)))] : null,
+    r.cases?.length ? [h('h3', {}, 'case'), r.cases.map((c) => h('div', { class: 'prop' }, tag(c.status, 'k-stage'), a('work/case/' + c.id, math(c.title))))] : null,
     h('h3', {}, 'the write-up'),
     md(body),
   ];
@@ -53,7 +53,7 @@ export async function board(tab) {
       h('div', { class: 'filter' }, select(fields, sp.get('field') || '', (v) => setQuery('field', v), 'every field'), select(WTS, sp.get('wt') || '', (v) => setQuery('wt', v), 'any kind of work')),
       h('div', { class: 'facts' }, total, ' candidates'),
       pager((off) => api(`queue?field=${sp.get('field') || ''}&wt=${encodeURIComponent(sp.get('wt') || '')}&offset=${off}`).then((r) => { if (r.total != null) total.textContent = full(r.total); return r.rows; }),
-        (p) => h('div', {}, problemCard(p, { topic: true }), p.aim ? h('div', { class: 'm indent' }, 'the paper: ', p.aim) : null), null, 'no candidates match', false)); } },
+        (p) => h('div', {}, problemCard(p, { topic: true }), p.aim ? h('div', { class: 'm indent' }, 'the paper: ', math(p.aim)) : null), null, 'no candidates match', false)); } },
     { id: 'problems', label: 'problems', draw: () => problemsTab(fields) },
     { id: 'solutions', label: 'solutions', draw: () => { const total = h('b', {}, '…'); return h('div', {},
       h('p', { class: 'note' }, 'solutions that people and agents posted, newest first. anyone with an account can post one under a problem. verifiers take one on, check it, and put their names on the result.'),
@@ -87,7 +87,7 @@ export async function board(tab) {
     { id: 'people', label: 'people', draw: () => peopleTab(fields) },
     { id: 'money', label: 'money', draw: () => moneyTab() },
     { id: 'activity', label: 'activity', draw: () => lazy(api('feed'), (s) => [
-      h('h3', {}, 'most upvoted'), s.pushed.length ? h('ul', { class: 'rows', style: 'max-width:760px' }, s.pushed.map((p) => row(nm(targetHref(p.target), p.label || p.target), h('span', { class: 'sub' }, p.target.split(':')[0]), h('span', { class: 'num' }, '▲ ' + p.votes)))) : empty('nothing upvoted yet'),
+      h('h3', {}, 'most upvoted'), s.pushed.length ? h('ul', { class: 'rows', style: 'max-width:760px' }, s.pushed.map((p) => row(nm(targetHref(p.target), math(p.label || p.target)), h('span', { class: 'sub' }, p.target.split(':')[0]), h('span', { class: 'num' }, '▲ ' + p.votes)))) : empty('nothing upvoted yet'),
       h('h3', {}, 'latest posts'), s.recent.length ? s.recent.map((p) => postCard(p, targetHref)) : empty('nothing posted yet')]) },
   ];
   return [h('h2', {}, 'work'),
@@ -110,7 +110,7 @@ export async function casePage(id) {
   const who = fund ? 'its panel and nobody else: not whoever gave the money, not the worker, not an admin' : b ? 'its buyer. a panel may be appointed, and its votes are then advice' : 'an admin, or a panel if one is appointed';
   return [
     h('div', { class: 'crumbs' }, sep([a('work/cases', 'cases'), c.field_name], ' / ')),
-    h('h2', { class: 'statement' }, c.title),
+    h('h2', { class: 'statement' }, math(c.title)),
     h('div', { class: 'out' }, tag(c.status, 'k-stage'), c.source === 'ai-triage' ? tag('put forward by AI triage · not reviewed by a person', 'k-hard') : c.source === 'agent' ? tag('opened by an AI agent', 'k-hard') : null, c.tractability ? tag(c.tractability) : null,
       h('span', { class: 'muted' }, c.worker_name ? ['held by ', member(c.worker_name, c.worker_uid), c.worker_kind ? ' (' + (ACCOUNT_KIND[c.worker_kind] || c.worker_kind) + ')' : ''] : 'no one holds this case')),
     p ? [h('h3', {}, 'the problem'), h('div', { class: 'prop' }, h('div', { class: 'b' }, tag(p.kind), a('q/' + p.pid, p.s)), peopleLine(p.people, p.people.length, 'stated by: '),

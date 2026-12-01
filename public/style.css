@@ -169,6 +169,7 @@ summary{cursor:pointer;text-decoration:underline;text-underline-offset:2px}
 .btn-y.plain{background:transparent}
 .btn-y.big{font-size:26px;padding:18px 64px;margin:0;text-align:center}
 .signup{margin:10px 0 14px}
+.tex.display{display:block;margin:8px 0;text-align:center;overflow-x:auto}.texblock{margin:8px 0}.katex{font-size:1.08em}
 .copybox{display:flex;gap:8px;align-items:stretch;max-width:760px;margin:6px 0 18px}
 .copybox .copy{flex:1;min-width:0;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;padding:8px 10px;border:1.5px solid var(--ink);background:#fffbe0;color:var(--ink)}
 .copybox .btn-y{margin:0}

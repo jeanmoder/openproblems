@@ -1,5 +1,5 @@
 // the map: home, a node of the tree with its sections, a microfield, a single open problem, a person, and the explorer
-import { h, api, post, a, nm, ext, full, short, usd, times, country, when, LEVEL, CHILD, growth, sep, row, head, empty, tag, voteBtn, problemCard, askCard, copyBox, paperLine, journalRow, uniRow, activeRow, awardRow, callRow,
+import { h, api, post, a, nm, ext, full, short, usd, times, country, when, LEVEL, CHILD, growth, sep, row, head, empty, tag, voteBtn, problemCard, askCard, copyBox, math, paperLine, journalRow, uniRow, activeRow, awardRow, callRow,
   yearBars, pager, lazy, tabs, crumbBar, tint, kv, select, query, setQuery, kwHref, peopleLine, session, resultLine, money, go, platform, BOUNTY_KIND, BOUNTY_NOTE, tick, payeeEditor, PAYEE_NOTE } from '../ui.js';
 import { aboutBlock, reviewBlock, signInFirst, form, field } from './social.js';
 import { workForms } from './forms.js';
@@ -149,10 +149,10 @@ export async function keyword(slug) {
     h('h3', {}, 'open problems ', h('span', { class: 'muted' }, 'stated on papers here, most significant first')),
     kinds.length > 1 ? h('div', { class: 'chips' }, kinds.map((x) => h('a', { class: 'chip' + (fk === x ? ' on' : ''), href: kwHref(k.slug) + (fk === x ? '' : '?kind=' + encodeURIComponent(x)) }, x))) : null,
     probs.length ? probs.map((p) => problemCard(p)) : empty('no paper here states one in its abstract yet — post the first below'),
-    k.questions?.length ? [h('h3', {}, 'research questions ', h('span', { class: 'muted' }, 'as the authors posed them in titles, since 2022')), k.questions.map((g) => h('div', { class: 'prop' }, h('div', { class: 'b' }, g.title), paperLine({ ...g, title: 'paper' })))] : null,
+    k.questions?.length ? [h('h3', {}, 'research questions ', h('span', { class: 'muted' }, 'as the authors posed them in titles, since 2022')), k.questions.map((g) => h('div', { class: 'prop' }, h('div', { class: 'b' }, math(g.title)), paperLine({ ...g, title: 'paper' })))] : null,
     k.dirs?.length ? [h('h3', {}, 'directions ', h('span', { class: 'muted' }, 'what it is being combined with, by momentum')), h('ul', { class: 'rows' }, head('theme', 'growth'), k.dirs.map((d) => row(nm(kwHref(d.slug), d.name),
       h('span', { class: 'sub' }, `${full(d.w21 + d.w22)} joint papers in 2021–22 → ${full(d.w24 + d.w25)} in 2024–25`), h('span', { class: 'num' }, growth(d)))))] : null,
-    k.papers?.length ? [h('h3', {}, 'being worked on now ', h('span', { class: 'muted' }, 'papers and preprints since 2024, with what each says it does')), k.papers.map((g) => h('div', { class: 'prop' }, paperLine(g), g.aim && h('div', { class: 'b' }, g.aim)))] : null,
+    k.papers?.length ? [h('h3', {}, 'being worked on now ', h('span', { class: 'muted' }, 'papers and preprints since 2024, with what each says it does')), k.papers.map((g) => h('div', { class: 'prop' }, paperLine(g), g.aim && h('div', { class: 'b' }, math(g.aim))))] : null,
     k.people?.length ? [h('h3', {}, 'who ', h('span', { class: 'muted' }, 'most active here since 2023')), k.people.map(activeRow)] : null,
     k.awards?.length ? [h('h3', {}, 'the awards behind it ', h('span', { class: 'muted' }, 'running first')), k.awards.map((w) => awardRow(w))] : null,
     h('p', {}, a('work/problems' + (fieldOf(k.crumbs) ? '?field=' + fieldOf(k.crumbs) : '') + '#open', 'submit a problem you want solved here →'), h('span', { class: 'muted' }, ' in your own words, under your name: others can upvote it, put money on it, or take it on')),
@@ -166,15 +166,15 @@ export async function problem(pid) {
   tint(p.crumbs);
   return [
     crumbBar(p.crumbs, 'open problem'),
-    h('h2', { class: 'statement' }, p.sentence),
+    h('h2', { class: 'statement' }, math(p.sentence)),
     problemButtons('q/' + p.pid, ab),
-    p.prev && h('p', { class: 'note' }, 'the sentence before: ', p.prev, p.prev.length >= 318 ? '…' : ''),
-    p.ctx && h('p', { class: 'note' }, 'the abstract goes on: ', p.ctx, p.ctx.length >= 318 ? '…' : ''),
+    p.prev && h('p', { class: 'note' }, 'the sentence before: ', math(p.prev), p.prev.length >= 318 ? '…' : ''),
+    p.ctx && h('p', { class: 'note' }, 'the abstract goes on: ', math(p.ctx), p.ctx.length >= 318 ? '…' : ''),
     h('div', { class: 'out' }, voteBtn('problem:' + p.pid, ab.votes, ab.mine), tag(p.kind), tag(p.stage, 'k-stage'), p.wt !== 'unspecified' && tag(p.wt), p.desk && tag('needs no lab or fieldwork (screened)'), p.meta && tag(WHY[p.why] || 'not listed'), p.n_same > 1 && tag(`stated in ${full(p.n_same)} papers`)),
     h('h3', {}, 'the paper'),
     h('p', {}, h('a', { href: 'https://openalex.org/W' + p.wid, target: '_blank', rel: 'noopener' }, p.title), ' ', ext('https://scholar.google.com/scholar?q=' + encodeURIComponent(p.title || ''), 'scholar ↗')),
     h('div', { class: 'facts' }, sep([p.source_name, p.year, p.type, [h('b', {}, full(p.cites)), ' citations'], p.fwci && p.cites >= 10 ? `cited ${times(p.fwci)} the norm for its field and year` : null])),
-    p.aim && h('p', {}, h('b', {}, 'what it says it does. '), p.aim),
+    p.aim && h('p', {}, h('b', {}, 'what it says it does. '), math(p.aim)),
     h('h3', {}, 'who is on it ', h('span', { class: 'muted' }, p.stage === 'addressed in this paper' ? 'the authors go on to address this in the paper' : p.stage === 'left open' ? 'the authors state it and leave it open' : 'the authors of the paper that states it')),
     p.people?.length ? [h('ul', { class: 'rows', style: 'max-width:520px' }, p.people.map((x) => row(x.id ? nm('p/' + x.id, x.name) : h('span', { class: 'nm' }, x.name)))), p.n_authors > p.people.length ? h('div', { class: 'm' }, `and ${p.n_authors - p.people.length} more authors`) : null,
       h('p', { class: 'note' }, 'each person’s page shows how they can be reached, where they have said so publicly.')] : empty('its authors are not among the people on this map'),
@@ -220,7 +220,7 @@ export async function person(id) {
     p.bio || p.self_kws?.length ? [h('h3', {}, 'in their own words ', h('span', { class: 'muted' }, 'from their ORCID record')), p.bio && h('p', { class: 'pre' }, p.bio), p.self_kws?.length ? h('p', {}, p.self_kws.join(' · ')) : null] : null,
     p.recent ? [h('h3', {}, 'working on now ', h('span', { class: 'muted' }, `${full(p.recent.n)} works since 2023, ${full(p.recent.preprints)} of them preprints`)),
       p.recent.kws?.length ? h('p', {}, p.recent.kws.join(' · ')) : null,
-      p.recent.latest.map((w) => h('div', { class: 'prop' }, h('div', { class: 'm' }, h('a', { href: 'https://openalex.org/W' + w.wid, target: '_blank', rel: 'noopener' }, w.title), ' · ', sep([w.type, w.year])), w.aim && h('div', { class: 'b' }, w.aim)))] : null,
+      p.recent.latest.map((w) => h('div', { class: 'prop' }, h('div', { class: 'm' }, h('a', { href: 'https://openalex.org/W' + w.wid, target: '_blank', rel: 'noopener' }, math(w.title)), ' · ', sep([w.type, w.year])), w.aim && h('div', { class: 'b' }, math(w.aim))))] : null,
     p.problems?.length ? [h('h3', {}, 'open problems on their papers ', h('span', { class: 'muted' }, `${full(p.n_prob)} in all; the most significant`)), p.problems.map((x) => h('div', { class: 'prop' }, h('div', { class: 'b' }, tag(x.kind), x.stage !== 'stated' && tag(x.stage, 'k-stage'), a('q/' + x.pid, x.s)), h('div', { class: 'm' }, sep([x.title, x.year]))))] : null,
     p.awards?.length ? [h('h3', {}, 'awards held as lead ', h('span', { class: 'muted' }, `${full(p.n_awards)} on record${p.award_usd > 0 ? ', ' + usd(p.award_usd) + ' declared' : ''} · matched by name and institution where the award has no ORCID`)), p.awards.map((w) => awardRow(w))] : null,
     p.topics?.length ? [h('h3', {}, 'topics ', h('span', { class: 'muted' }, 'by works')), h('ul', { class: 'rows', style: 'max-width:620px' }, p.topics.map((t) => row(nm('n/' + t.id, t.name), h('span', { class: 'num' }, full(t.n)))))] : null,
