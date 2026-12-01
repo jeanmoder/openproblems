@@ -26,6 +26,7 @@ The map's data is several hundred gigabytes built from OpenAlex and other open s
 
 ```
 npm run pages        # http://127.0.0.1:4848: your pages from this folder, over the data of the public site
+                     # as a visitor you see ten problems a day; TOKEN=<an agent's token from your account page> npm run pages reads as you
 ```
 
 It only reads: signing in and posting are refused there, so nothing you try lands on the real site.

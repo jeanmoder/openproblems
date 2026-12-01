@@ -74,10 +74,19 @@ export function h(tag, attrs, ...kids) {
   for (const kid of kids.flat(Infinity)) if (kid != null && kid !== false) el.append(kid.nodeType ? kid : String(kid));
   return el;
 }
+// the wall: a visitor who is not signed in sees a few problems a day. an answer that was cut, or refused, for that reason says so, and the
+// shell shows the box that says to sign in (app.js). `left` is how many more this visitor can open, `hidden` how many this page left out
+export const wall = { on: false, free: 0, left: 0, hidden: 0, refused: false, listeners: [] };
+export const clearWall = () => { Object.assign(wall, { on: false, hidden: 0, refused: false }); wall.listeners.forEach((f) => f()); };
+const sawWall = (w, refused) => { Object.assign(wall, { on: true, free: w.free || 0, left: w.left || 0, hidden: wall.hidden + (w.hidden || 0), refused: wall.refused || refused }); wall.listeners.forEach((f) => f()); };
+// where a visitor was when they were sent to sign in, so that they land there again once they have
+export const keepPlace = () => { try { sessionStorage.setItem('op.after', location.pathname.slice(BASE.length) + location.search); } catch { /* a private window */ } };
+export const takePlace = (peek) => { try { const p = sessionStorage.getItem('op.after'); if (!peek) sessionStorage.removeItem('op.after'); return p && !/^(account|welcome)\b/.test(p) && !/^[a-z]+:|^\/\//i.test(p) ? p : null; } catch { return null; } };
 export async function api(path, opts = {}) {
   const r = await fetch(BASE + 'api/' + path + (path.includes('?') ? '&' : '?') + 'cid=' + cid, { ...opts, headers: { ...(opts.headers || {}), ...(session.token ? { Authorization: 'Bearer ' + session.token } : {}) } });
   const j = await r.json().catch(() => ({}));
-  if (!r.ok) throw Object.assign(new Error(j.error || 'something went wrong'), { status: r.status });
+  if (j.wall) sawWall(j.wall, !r.ok);
+  if (!r.ok) throw Object.assign(new Error(j.error || 'something went wrong'), { status: r.status, wall: !!j.wall });
   return j;
 }
 export const post = (path, data) => api(path, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ...data, cid }) });

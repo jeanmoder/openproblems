@@ -7,6 +7,7 @@
 #   deploy/push.sh caddy      write the web server's configuration on the machine again (deploy/caddyfile.sh) and switch to it
 #   deploy/push.sh ssh        just open a shell on the machine
 #   deploy/push.sh logs       the server's last lines
+#   deploy/push.sh smoke      check on the machine that every kind of page answers
 # ssh to the machine is open only to the address this was last run from; each run moves it to where you are now.
 set -euo pipefail
 cd "$(dirname "$0")/.."
@@ -29,6 +30,8 @@ case "${1:-}" in
     on_machine "set -e; cd openproblems; sudo rm -f /etc/openproblems-origin.key.old; sudo deploy/caddy.sh ${IP//./-}.sslip.io"
     echo "the key is replaced: the machine and Cloudflare share a new one, and the old one opens nothing."; exit 0 ;;
   secrets) upload; secrets; echo "the server is restarting with them."; exit 0 ;;
+  # the check that every kind of page answers, made on the machine itself: there it is not a visitor, so a wall (FREE_PROBLEMS) does not cut its lists
+  smoke) on_machine "cd openproblems && node scripts/smoke.mjs http://127.0.0.1:\$(sudo grep -E '^PORT=' /etc/openproblems.env | cut -d= -f2 || echo 4848)"; exit 0 ;;
 esac
 upload
 on_machine "cd openproblems && sudo deploy/update.sh"

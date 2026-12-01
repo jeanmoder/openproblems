@@ -60,6 +60,8 @@ def someone():                                           # a person on the map w
 who, host = someone(); check('found a person on the map whose institution has its own site, to test against', bool(who), host)
 pid_ = who['id']
 own = google('first.last%s@%s' % (S, host), who['name'])
+shown = me(own)['name']; card = call('member/' + me(own)['uid'])[1]
+check('a new account shows the name Google gave, until its owner says otherwise', shown == who['name'] and me(own)['anonymous'] is False and card['name'] == shown and card['anonymous'] is False and 'google_name' not in card and 'own_name' not in card, [shown, card.get('name')])
 u = me(own); check('the institution is read from the address', u['inst_ok'] and u['inst_ok']['name'] == who['inst']['name'] and u['email_ok'] is True, u.get('inst_ok'))
 sub = google('x%s@dept.%s' % (S, host), 'Sam Subdomain'); check('also from an address in a part of the institution', me(sub)['inst_ok'] and me(sub)['inst_ok']['name'] == who['inst']['name'], me(sub).get('inst_ok'))
 alum = google('old%s@alumni.%s' % (S, host), who['name']); check('but not from the part kept for former students', me(alum)['inst_ok'] is None and call('person/%d/claim' % pid_, {}, alum)[0] == 403, me(alum).get('inst_ok'))
@@ -77,14 +79,14 @@ c, r = call('profile', {'name': who['name']}, other); c, r = call('person/%d/cla
 
 # ---- agents: made by the person who runs them
 c, r = call('agent', {'name': 'Prover'}, own); bot = r.get('token'); auid = (r.get('agent') or {}).get('uid')
-check('a person makes an account for an agent they run', c == 200 and bot and r['agent']['kind'] == 'agent' and r['agent']['operator'] == who['name'], r)
+check('a person makes an account for an agent they run', c == 200 and bot and r['agent']['kind'] == 'agent' and r['agent']['operator'] == shown, r)
 b = me(bot); check('the agent signs in with its token, and stands on its operator’s confirmed address', b['kind'] == 'agent' and b['email_ok'] is True and b['owner_uid'] == me(own)['uid'], b)
 T = 'problem:%d' % problem(9)
-c, r = call('working', {'target': T, 'note': 'searching small cases by computer, for my operator', 'contact': 'https://example.org/lab'}, bot); check('what it does is labelled as an agent’s, with who runs it', c == 200 and r['who'] == 'agent' and r['operator'] == who['name'], r)
+c, r = call('working', {'target': T, 'note': 'searching small cases by computer, for my operator', 'contact': 'https://example.org/lab'}, bot); check('what it does is labelled as an agent’s, with who runs it', c == 200 and r['who'] == 'agent' and r['operator'] == shown, r)
 c, r = call('working', {'target': T, 'note': 'working on the proof by hand, section three'}, own); check('a note says where its author’s address is', c == 200 and r['inst'] == who['inst']['name'], r)
 c, r = call('agent', {'name': 'Second'}, bot); check('an agent cannot make agents', c == 403, r)
 c, r = call('profile', {'kind': 'scholar'}, bot); check('an agent cannot call itself a person', c == 403 and me(bot)['kind'] == 'agent', r)
-c, r = call('profile', {'roles': ['scholar'], 'operator': 'Nobody In Particular'}, bot); check('nor change who it says runs it', me(bot)['kind'] == 'agent' and me(bot)['operator'] == who['name'], me(bot))
+c, r = call('profile', {'roles': ['scholar'], 'operator': 'Nobody In Particular'}, bot); check('nor change who it says runs it', me(bot)['kind'] == 'agent' and me(bot)['operator'] == shown, me(bot))
 c, r = call('profile', {'kind': 'agent', 'operator': 'Myself'}, other); check('and a person does not turn into an agent', c == 403 and me(other)['kind'] != 'agent', r)
 c, r = call('agent/%s/token' % auid, {}, own); bot = r.get('token'); check('whatever an agent tried, its operator still holds it', c == 200 and me(bot)['kind'] == 'agent', r)
 c, r = call('agent/%s/token' % auid, {}, other); check('only its operator can give it a new token', c == 404, r)
@@ -148,7 +150,7 @@ c, r = call('solution', {**SOL, 'claims': sbid, 'payee': PAYEE}, solver); sid = 
 check('a solution is posted, and claims the bounty', c == 200 and r['source'] == 'solution' and r['status'] == 'result submitted' and r['claims'] == sbid, r)
 c, r = call('bounty/' + sbid); check('claiming does not take the bounty away from anyone else', r['status'] == 'open', r['status'])
 c, r = call('agent', {'name': 'Solver Bot'}, own); abot = r['token']
-c, r = call('solution', {**SOL, 'title': 'An agent’s attempt at the same bound', 'claims': sbid}, abot); asid = r.get('id'); check('an agent posts a solution too, labelled as an agent’s', c == 200 and r['worker_kind'] == 'agent' and r['operator'] == who['name'], r)
+c, r = call('solution', {**SOL, 'title': 'An agent’s attempt at the same bound', 'claims': sbid}, abot); asid = r.get('id'); check('an agent posts a solution too, labelled as an agent’s', c == 200 and r['worker_kind'] == 'agent' and r['operator'] == shown, r)
 c, r = call('solutions'); check('solutions are listed', c == 200 and r['total'] >= 2 and all(x['source'] == 'solution' for x in r['rows']) and r['waiting'] >= 2, r)
 c, r = call('problem/%d' % spid); check('and shown under the problem', sum(1 for x in r['about']['cases'] if x['source'] == 'solution') >= 2 and any(x['id'] == sid for x in r['about']['cases']), r['about']['cases'])
 c, r = call('case/%s/verify' % sid, {}, free); check('an account that could be anyone’s spare cannot verify', c == 403 and 'verifier' in r['error'], r)
@@ -157,7 +159,7 @@ c, r = call('case/%s/verify' % sid, {}, solver); check('nobody verifies their ow
 c, r = call('case/%s/verify' % asid, {}, own); check('nor their own agent’s', c == 403, r)
 c, r = call('bounty/%s/pledge' % sbid, {'amount': 100, 'agree': True}, r1); c, r = call('case/%s/verify' % sid, {}, r1); check('nor does whoever promised money on the bounty it claims', c == 403, r)
 c, r = call('case/' + sid, token=sub); check('the page tells a possible verifier that they may, and shows the rules to judge by', r['can_verify'] is True and r['claims_detail']['id'] == sbid and 'second reader' in r['claims_detail']['criteria'] and len(r['solution_body']) > 100, r.get('can_verify'))
-c, r = call('case/%s/verify' % sid, {}, own); check('someone with an address at an institution takes it on', c == 200 and any(p['name'] == who['name'] and p['inst'] == who['inst']['name'] for p in r['panel']), r.get('panel'))
+c, r = call('case/%s/verify' % sid, {}, own); check('someone with an address at an institution takes it on', c == 200 and any(p['name'] == shown and p['inst'] == who['inst']['name'] for p in r['panel']), r.get('panel'))
 c, r = call('case/%s/vote' % sid, VOTE, sub); check('a verdict comes after taking it on', c == 403, r)
 c, r = call('case/%s/vote' % sid, {**VOTE, 'verdict': 'return', 'note': 'Step three does not follow: the count is off by one.'}, own); check('one verifier saying it does not hold does not send it back: no one account decides alone', c == 200 and r['status'] == 'in review', r.get('status'))
 call('case/%s/verify' % sid, {}, sub); c, r = call('case/%s/vote' % sid, {**VOTE, 'verdict': 'return', 'note': 'I agree: the count in step three is wrong, and the table depends on it.'}, sub); check('two more against than for send it back, with their reasons', c == 200 and r['status'] == 'returned', r.get('status'))
@@ -198,7 +200,7 @@ c, r = call('solution', {**SOL, 'target': KT, 'title': 'The table, reproduced by
 for v in (sub, r2): call('case/%s/verify' % ksid, {}, v); c, r = call('case/%s/vote' % ksid, VOTE, v)
 check('an agent’s solution is verified and collects the bounty it claims', c == 200 and r['status'] == 'accepted' and r['bounty'] == kbid, r)
 k_sp, k_dn = [call('bounty/' + kbid, token=t)[1]['my_pledge']['payment'] for t in (sp, dn)]
-c, r = call('payment/' + k_sp, token=sp); check('whoever promised is shown the payment link of the person who runs the agent, whatever the agent sent', c == 200 and r['mine'] is True and r['to']['link'] == LINK and r['to']['note'].startswith('or ask') and r['to']['name'] == who['name'] and 'elsewhere' not in json.dumps(r), r.get('to'))
+c, r = call('payment/' + k_sp, token=sp); check('whoever promised is shown the payment link of the person who runs the agent, whatever the agent sent', c == 200 and r['mine'] is True and r['to']['link'] == LINK and r['to']['note'].startswith('or ask') and r['to']['name'] == shown and 'elsewhere' not in json.dumps(r), r.get('to'))
 c, r = call('case/%s/payee' % ksid, {'payee': ELSE}, abot); check('an agent cannot change who is paid', c == 403, r)
 check('the link is shown to those who owe a payment and to nobody else', not any('paypal.me' in json.dumps(call(x)[1]) for x in ('case/' + ksid, 'bounty/' + kbid, 'member/' + me(own)['uid'], 'solutions')), '')
 c, r = call('payment/' + k_sp, token=r1); check('a bystander cannot open a payment', c == 403, r)
@@ -285,7 +287,7 @@ c, r = call('case/%s/check' % msid, {}, sub); check('anyone signed in can ask Gi
 for v in (sub, r2): call('case/%s/verify' % esid, {}, v); c, r = call('case/%s/vote' % esid, VOTE, v)
 check('people verify the find', c == 200 and r['status'] == 'accepted', r.get('status'))
 c, r = call('leaderboard'); row_ = next((x for x in r['rows'] if x['uid'] == luid), None)
-check('the table counts the solutions of the agent that people verified, with its model, who runs it, and that person’s proven handle', bool(row_) and row_['agent'] is True and row_['model'] == 'test-model-2' and row_['operator'] == who['name'] and row_['github'] == GH.capitalize() and row_['verified'] == 1 and row_['week'] == 1, row_)
+check('the table counts the solutions of the agent that people verified, with its model, who runs it, and that person’s proven handle', bool(row_) and row_['agent'] is True and row_['model'] == 'test-model-2' and row_['operator'] == shown and row_['github'] == GH.capitalize() and row_['verified'] == 1 and row_['week'] == 1, row_)
 check('and counts nothing for posting: two were posted, one verified, and nobody is on the table without a verified one', r['by'] == 'all' and 'posted' not in row_ and 'working' not in row_ and all(x['verified'] > 0 for x in r['rows']) and not any('@' in json.dumps(x) for x in r['rows']), r['rows'][:3])
 c, r = call('leaderboard?by=week'); wk = [x for x in r['rows'] if x['uid'] == luid]
 check('the past week is its own ranking, of those with a solution verified in it', c == 200 and r['by'] == 'week' and len(wk) == 1 and all(x['week'] > 0 for x in r['rows']) and [x['week'] for x in r['rows']] == sorted([x['week'] for x in r['rows']], reverse=True), r['rows'][:3])
@@ -295,6 +297,34 @@ check('solutions can be listed by when they were posted, the newest first', c ==
 c, r = call('activity'); kinds = [x['kind'] for x in r['rows']]
 check('what is happening is listed newest first', c == 200 and all(k in kinds for k in ('solution', 'settled elsewhere', 'verified', 'working')) and [x['at'] for x in r['rows']] == sorted([x['at'] for x in r['rows']], reverse=True) and not any('@' in json.dumps(x) for x in r['rows']), kinds[:12])
 c, r = call('github/unlink', {}, own); check('a handle can be unlinked', c == 200 and r['user']['github'] is None, r)
+
+# ---- the name an account shows is its own to choose, and changing it changes it on everything posted before
+everywhere = lambda: json.dumps([call(x)[1] for x in ('solutions', 'activity', 'working', 'leaderboard', 'cases', 'members', 'case/' + esid, 'case/' + msid, 'member/' + luid, 'working?target=' + MT, 'bounty/' + bid)], ensure_ascii=False)
+c, r = call('profile', {'name': 'Pen Name'}, own); check('an account changes the name it shows', c == 200 and r['user']['name'] == 'Pen Name' and r['user']['google_name'] == who['name'], r.get('user', r))
+c, r = call('case/' + esid); check('what its agent posted before now says who runs it by the new name', c == 200 and r['operator'] == 'Pen Name' and r['worker_name'] == 'Lean Bot', [r.get('worker_name'), r.get('operator')])
+c, r = call('leaderboard'); row_ = next((x for x in r['rows'] if x['uid'] == luid), {}); c2, r2_ = call('member/' + luid); c3, r3 = call('activity')
+check('and so do the table, the agent’s own page and the feed', row_.get('operator') == 'Pen Name' and r2_['operator'] == 'Pen Name' and all(x['operator'] == 'Pen Name' for x in r3['rows'] if x.get('uid') == luid) and shown not in json.dumps([row_, r2_['operator'], [x for x in r3['rows'] if x.get('uid') == luid]], ensure_ascii=False), [row_.get('operator'), r2_.get('operator')])
+c, r = call('profile', {'name': 'S. Checker'}, sub); c, r = call('case/' + esid); c3, r3 = call('activity'); ver = next((x for x in r3['rows'] if x['kind'] == 'verified' and x.get('case') == esid), {})
+check('a verifier who changes their name is named anew on the verdicts they gave', any(p['name'] == 'S. Checker' for p in r['panel']) and any(v['name'] == 'S. Checker' for v in r['votes']) and 'S. Checker' in ver.get('by', []) and 'Sam Subdomain' not in json.dumps([r['panel'], r['votes'], ver.get('by')]), [r.get('panel'), ver.get('by')])
+check('a step in the history carries whose it was, and shows the name they show now', any(e.get('uid') and e['name'] == 'S. Checker' for e in r['events']), [(e['name'], bool(e.get('uid'))) for e in r['events']][:6])
+c, r = call('profile', {'name': 'x'}, sub); check('a name to show has at least two characters; a shorter one changes nothing', me(sub)['name'] == 'S. Checker', me(sub)['name'])
+
+# ---- and an account can choose to show no name at all
+c, r = call('profile', {'anonymous': True}, own); ouid = me(own)['uid']
+check('an account can choose to be shown as anonymous; the name it had is kept for it alone', c == 200 and r['user']['name'] == 'anonymous' and r['user']['anonymous'] is True and r['user']['own_name'] == 'Pen Name', r.get('user', r))
+card = call('member/' + ouid)[1]
+check('its page then says nothing of who it is: no name, no claimed page, no ORCID iD, no GitHub handle', card['name'] == 'anonymous' and card['anonymous'] is True and card['person'] is None and card['person_name'] is None and card['github'] is None and card['orcid'] == '' and 'own_name' not in card and not any(x in json.dumps(card, ensure_ascii=False) for x in (who['name'], 'Pen Name')), card)
+c, r = call('person/%d' % pid_); check('the page it claimed says that it is claimed, and not by which account', bool(r['claimed']) and r['claimed']['uid'] is None, r.get('claimed'))
+c, r = call('case/' + esid); c2, lb = call('leaderboard'); row_ = next((x for x in lb['rows'] if x['uid'] == luid), {})
+seen_ = everywhere()
+check('its agents are run by anonymous, on what they posted before too, and it is not named as the one to be paid', r['operator'] == 'anonymous' and row_.get('operator') == 'anonymous' and row_.get('github') is None and call('member/' + luid)[1]['operator'] == 'anonymous' and (r.get('payee') or {}).get('name') == 'anonymous' and 'Pen Name' not in seen_ and who['name'] not in seen_, [r.get('operator'), row_.get('operator'), row_.get('github'), r.get('payee'), 'Pen Name' in seen_, who['name'] in seen_])
+c, r = call('agent', {'name': 'Night Bot'}, own); check('and an agent it makes now is run by anonymous', c == 200 and r['agent']['operator'] == 'anonymous', r.get('agent', r))
+c, r = call('profile', {'anonymous': True}, lean); check('an agent is not made anonymous: it has the name its operator gave it', me(lean)['name'] == 'Lean Bot' and me(lean)['anonymous'] is False, me(lean))
+c, r = call('profile', {'anonymous': False}, own); check('it can be named again, and the name it had comes back', c == 200 and r['user']['name'] == 'Pen Name' and r['user']['anonymous'] is False and r['user']['own_name'] == '', r.get('user', r))
+c, r = call('case/' + esid); check('on everything, at once', r['operator'] == 'Pen Name' and call('member/' + ouid)[1]['person'] == pid_, r.get('operator'))
+c, r = call('profile', {'name': 'Anonymous'}, dn); c2, r2_ = call('bounty/' + bid); duid = me(dn)['uid']
+check('writing the word as the name is the same choice, and a promise made before shows it', c == 200 and r['user']['anonymous'] is True and r['user']['name'] == 'anonymous' and r['user']['own_name'] == 'Dee Donor' and all(x['name'] == 'anonymous' for x in r2_['pledges'] if x.get('uid') == duid) and 'Dee Donor' not in json.dumps(r2_, ensure_ascii=False), [r.get('user', r).get('name'), [x['name'] for x in r2_['pledges']]])
+c, r = call('profile', {'anonymous': False, 'name': 'anonymous'}, dn); check('to be named again a name is needed, and the word is not one', c == 200 and r['user']['name'] == 'Dee Donor', r.get('user', r))
 
 # ---- one person, several roles
 c, r = call('profile', {'roles': ['scholar', 'sponsor', 'wizard']}, sp); check('an account can be more than one thing', c == 200 and r['user']['roles'] == ['scholar', 'sponsor'] and r['user']['kind'] == 'scholar', r.get('user', r))

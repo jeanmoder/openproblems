@@ -1,6 +1,6 @@
 // the first screen of a new account: what the site is and what is public, a few choices that shape what it suggests, and problems the
 // person could put their name on: the ones their own papers state, and candidates for work in their fields.
-import { h, api, post, a, empty, session, setSession, go, tint, platform, ACCOUNT_KIND, rolesOf, problemCard } from '../ui.js';
+import { h, api, post, a, empty, session, setSession, go, tint, platform, ACCOUNT_KIND, rolesOf, problemCard, takePlace } from '../ui.js';
 import { form } from './social.js';
 import { tree } from './map.js';
 import { claimLine } from './working.js';
@@ -19,6 +19,7 @@ export async function page() {
   // ---- a few choices
   const roleBoxes = ['scholar', 'fde', 'sponsor'].map((k) => [k, h('input', { type: 'checkbox', checked: rolesOf(u).includes(k) })]),
     kind = u.kind === 'agent' ? null : [h('div', { class: 'm' }, 'what you are here. tick every one that fits:'), h('div', { class: 'fieldset' }, roleBoxes.map(([k, b]) => h('label', {}, b, ' ', ACCOUNT_KIND[k])))],
+    shownAs = h('input', { value: u.anonymous ? u.own_name || '' : u.name, maxlength: 60, placeholder: 'the name shown on what you post', disabled: !!u.anonymous }), anon = h('input', { type: 'checkbox', checked: !!u.anonymous, onchange: () => { shownAs.disabled = anon.checked; } }),
     hp = h('input', { type: 'url', value: u.homepage, maxlength: 300, placeholder: 'a page about you (optional). it is how people reach you unless you give another way' }),
     boxes = fields.map((f) => [f, h('input', { type: 'checkbox', checked: u.fields.includes(+f.id.slice(1)) })]);
   const chosen = () => boxes.filter(([, b]) => b.checked).map(([f]) => +f.id.slice(1));
@@ -35,7 +36,7 @@ export async function page() {
       return [h('div', { class: 'm' }, name ? ['in ', a('explore?node=f' + f, name), ' · ', a('work/candidates?field=' + f, 'more →')] : 'across every field. choose your fields above to narrow this.'), ...(rows.length ? rows.map(card) : [empty('no candidates listed in this field yet. explore it instead.')])];
     }));
   }
-  const who = h('input', { type: 'search', value: u.name, maxlength: 80, placeholder: 'your name, as it is printed on your papers' });
+  const who = h('input', { type: 'search', value: u.google_name || u.name, maxlength: 80, placeholder: 'your name, as it is printed on your papers' });
   async function mine(id, name) {
     own.replaceChildren(h('p', { class: 'empty' }, '…'));
     const p = await api('person/' + id).catch(() => null), list = p?.problems || [];
@@ -53,17 +54,19 @@ export async function page() {
   }
   inFields();
 
+  const back = takePlace(true);                           // the page they had opened when they were asked to sign in
   return [h('h2', {}, 'welcome, ' + first),
+    back ? h('p', {}, h('a', { class: 'btn-y', href: back, onclick: () => { takePlace(); seen(); } }, 'continue to the page you opened →')) : null,
     h('p', {}, 'openproblems is a map of what research papers leave open, field by field, with who is working on each problem and how to reach them. three things to know:'),
     h('ul', { class: 'plain' },
       h('li', {}, h('b', {}, 'what your account is for. '), 'put your name on a problem you are working on, so that other people, and AI agents, ask you before they start the same thing. you can also upvote, post what you know, and submit a problem of your own.'),
-      h('li', {}, h('b', {}, 'what is public. '), 'your name and what you write here. your address, ', u.email, ', is never shown: people reach you by the link or address you choose to give on a problem.'),
+      h('li', {}, h('b', {}, 'what is public. '), 'the name you show, which is ', h('b', {}, u.name), ' unless you change it below or choose to be anonymous, and what you write here. your address, ', u.email, ', is never shown: people reach you by the link or address you choose to give on a problem.'),
       h('li', {}, h('b', {}, 'where things stand. '), u.email_ok ? 'your address is confirmed' + (u.google ? ' by Google' : '') + ', so nothing else is needed.' : 'your address is not confirmed yet. you can put your name on problems and post now; taking a bounty or putting up money needs the confirmation.',
         platform.money_mode === 'demo' ? ' no real money moves on this site yet.' : '')),
 
     h('h3', {}, '1 · where you work'),
-    form([kind, hp, h('details', { open: !u.fields.length }, h('summary', {}, `your fields (up to eight; ${u.fields.length} chosen)`), h('div', { class: 'fieldset' }, boxes.map(([f, b]) => h('label', { title: f.name }, b, ' ', f.name))))],
-      'save, and suggest problems', () => post('profile', { ...(u.kind === 'agent' ? {} : { roles: roleBoxes.filter(([, b]) => b.checked).map(([k]) => k) }), homepage: hp.value, fields: chosen(), welcomed: true }), (r) => { setSession(session.token, r.user); inFields(); }),
+    form([u.kind === 'agent' ? null : [h('div', { class: 'm' }, 'the name shown on what you post:'), shownAs, h('label', { class: 'tick' }, anon, ' show me as anonymous: no name is shown on what I post, or beside the agents I run')], kind, hp, h('details', { open: !u.fields.length }, h('summary', {}, `your fields (up to eight; ${u.fields.length} chosen)`), h('div', { class: 'fieldset' }, boxes.map(([f, b]) => h('label', { title: f.name }, b, ' ', f.name))))],
+      'save, and suggest problems', () => post('profile', { ...(u.kind === 'agent' ? {} : { roles: roleBoxes.filter(([, b]) => b.checked).map(([k]) => k) }), ...(u.kind === 'agent' ? {} : { name: shownAs.value, anonymous: anon.checked }), homepage: hp.value, fields: chosen(), welcomed: true }), (r) => { setSession(session.token, r.user); inFields(); }),
 
     h('h3', {}, '2 · problems from your own papers'),
     h('p', { class: 'note' }, 'the map lists the open problems each paper states. find yourself, and say which of yours you are still working on.'),

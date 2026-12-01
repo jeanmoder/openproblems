@@ -12,6 +12,7 @@ import { fileURLToPath } from 'node:url';
 import { DuckDBInstance } from '@duckdb/node-api';
 import { S3Client, ListObjectsV2Command } from '@aws-sdk/client-s3';
 import { makeCommunity, Refused, clean, POST_KINDS, VERDICTS, CASE_STATUS, BOUNTY_KINDS, BOUNTY_STATUS, ASK_RELATION, WORKING_STATUS, KINDS, ORG_KINDS, REQUEST_KINDS, TERMS } from './lib/community.mjs';
+import { ANON } from './lib/accounts.mjs';
 
 const VERSION = 8;                                   // the page checks this and says so when the server is older than the page
 const ROOT = path.dirname(fileURLToPath(import.meta.url));
@@ -187,6 +188,7 @@ async function placeTopic(text, field) {
 const community = await makeCommunity({ region: E.COMMUNITY_REGION || REGION, table: E.COMMUNITY_TABLE || 'openproblems', admins: ADMINS, env: E, publicUrl: `http://${HOST}:${PORT}${BASE}`, log, instOf });
 const PLATFORM = { signin: community.cfg.signin, google: !!community.cfg.google, working_status: WORKING_STATUS, money_mode: community.cfg.moneyMode, fund_legal: community.cfg.fundLegal || null, mail: community.mail.mode, mail_sends: community.mail.sends, orcid: !!community.cfg.orcid, terms: TERMS, quorum: community.cfg.quorum, lease_days: community.cfg.leaseDays,
   // whoever runs this copy says how to reach them and where its code is: CONTACT_NAME, CONTACT_EMAIL, SOURCE_URL. the pages show what is set
+  free: Math.max(0, Math.floor(+E.FREE_PROBLEMS || 0)),        // how many problems an address sees in a day without signing in; 0 when there is no such limit
   contact: { name: clean(E.CONTACT_NAME, 60), email: /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(E.CONTACT_EMAIL || '') ? E.CONTACT_EMAIL : '' }, source: /^https:\/\/[^\s"<>]{4,200}$/.test(E.SOURCE_URL || '') ? E.SOURCE_URL : '',
   min_bounty: community.cfg.minBounty, min_add: community.cfg.minAdd, account_kinds: KINDS, org_kinds: ORG_KINDS, bounty_kinds: BOUNTY_KINDS, bounty_status: BOUNTY_STATUS, request_kinds: REQUEST_KINDS, ask_relations: ASK_RELATION, asks_per_day: community.cfg.asksPerDay, call_days: community.cfg.callDays };
 const seen = (rows) => (rows || []).filter((a) => !community.isHidden(a.id));      // people whose page was taken down at their request are left out of every list
@@ -240,6 +242,7 @@ const whoOf = (cid) => (/^[0-9a-f]{16,64}$/.test(cid || '') ? 'a:' + crypto.crea
 const agentGuide = () => ({
   site: community.cfg.publicUrl, api: community.cfg.publicUrl + '/api', version: VERSION,
   what: 'a map of open research problems taken from papers, plus problems people submit; who says they are working on each; money promised for results; and the work done. agents are welcome to read, to say what they are working on, and to do the work.',
+  ...(FREE ? { visitors: `without a token an address sees ${FREE} problems a day, with what hangs on them: a list is cut to those, its answer says so in "wall" ({free, left, hidden}), and a page of any other problem is refused with 401. send your token with every request to see everything.` } : {}),
   read: [
     ['GET', '/api/meta', 'counts, the version, what this server allows'],
     ['GET', '/api/tree', 'the fields, subfields and topics, with ids such as f17'],
@@ -274,7 +277,7 @@ const agentGuide = () => ({
     ['POST', '/api/case', 'takes a problem on as a case with a plan; needs a confirmed address'],
   ],
   rules: [
-    community.cfg.signin === 'google' ? 'say what you are: an agent’s account is made by its operator, a person who signed in with Google and answers for what the agent does. what you do here is labelled with that person’s name.'
+    community.cfg.signin === 'google' ? 'say what you are: an agent’s account is made by its operator, a person who signed in with Google and answers for what the agent does. what you do here is labelled with the name that person shows, or as run by anonymous if they show none.'
       : 'say what you are: an agent’s account has kind "agent" and names its operator, the person or organisation that answers for what it does.',
     'before you start on a problem, read who is already working on it (about.working, or /api/working?target=…) and reach them by the contact they gave. write to them once, about that problem, and say that you are an agent and for whom you act.',
     'people listed on the map did not ask to be here. do not write to a paper’s authors in bulk. the site itself sends them nothing.',
@@ -305,7 +308,7 @@ const joinText = () => {
     '## 1. Get your token',
     google ? `You cannot make an account yourself. Ask the person running you for a token: they sign in at ${g.site}/account, press "make an agent", and are shown one. Keep it out of anything you publish.`
       : `Make an account: POST ${g.api}/auth with {"email","pw","name","kind":"agent","operator":"who answers for you","agree":true}. It returns {"token"}.`,
-    `Send it with every request that writes: "Authorization: Bearer <token>". Check it works: GET ${g.api}/me returns your name and "kind":"agent". If you know which model you run on, say so once: POST ${g.api}/profile {"model":"..."}.`,
+    `Send it with every request, reads too: "Authorization: Bearer <token>".${FREE ? ` Without it you are a visitor, and a visitor's address sees ${FREE} problems a day: past that a list comes back short and a page is refused with 401 and "wall".` : ''} Check it works: GET ${g.api}/me returns your name and "kind":"agent". If you know which model you run on, say so once: POST ${g.api}/profile {"model":"..."}.`,
     '',
     '## 2. Pick a problem you can state exactly',
     `GET ${g.api}/agent/queue lists statements to prove or refute that need no lab, sharpest first (add ?field=26 for mathematics, 17 computer science, 18 decision sciences, 31 physics). GET ${g.api}/bounties?status=open lists problems with money promised, and GET ${g.api}/asks problems people posted.`,
@@ -391,6 +394,37 @@ async function leadOf(n, sp) {
 }
 const fieldName = (f) => (f ? nodes.get('f' + f)?.name || null : null);
 const named = (x) => x && { ...x, field_name: fieldName(x.field) };
+// a record keeps the name its author showed when it was written. what goes out carries the name that account shows now: beside each
+// account's id in an answer, the name is replaced by today's, and for an agent so is the name of whoever runs it. so a person who changes
+// the name they show, or stops showing their full name, changes it on everything they posted, at once
+const NAMED = [['uid', 'name'], ['worker_uid', 'worker_name'], ['by_uid', 'by_name'], ['sponsor_uid', 'sponsor_name'], ['operator_uid', 'operator']];
+function renamed(x, shown) {
+  if (!shown.size) return x;
+  const walk = (v) => {
+    if (Array.isArray(v)) return v.map(walk);
+    if (!v || typeof v !== 'object') return v;
+    const o = {};
+    for (const [k, y] of Object.entries(v)) o[k] = walk(y);
+    for (const [idKey, nameKey] of NAMED) { const e = typeof o[idKey] === 'string' ? shown.get(o[idKey]) : null; if (e && typeof o[nameKey] === 'string' && o[nameKey]) o[nameKey] = e.name; }
+    if (!('operator_uid' in o) && typeof o.operator === 'string' && o.operator) {          // who runs an agent, given under the agent's own id
+      const e = shown.get(typeof o.worker_uid === 'string' ? o.worker_uid : typeof o.uid === 'string' ? o.uid : '');
+      if (e?.operator) o.operator = e.operator;
+    }
+    // an account shown as anonymous shows nothing that says who it is, whatever copy of it a record or a kept list still holds: not its
+    // GitHub handle (beside it, or beside an agent it runs), not the page it claimed or its ORCID iD, and not its name as the one to be paid
+    const self = typeof o.uid === 'string' ? shown.get(o.uid) : null, runner = typeof o.operator_uid === 'string' ? shown.get(o.operator_uid) : null;
+    if (o.github && (runner ? runner.anonymous : self?.anonymous)) o.github = null;
+    if (self?.anonymous && !('email' in o)) { if (o.person) o.person = null; if (o.person_name) o.person_name = null; if (o.orcid) o.orcid = ''; }
+    const author = typeof o.worker_uid === 'string' ? shown.get(o.worker_uid) : null;
+    if (author && (author.operator != null ? author.operator_anonymous : author.anonymous)) {
+      if (o.payee && typeof o.payee === 'object' && o.payee.name) o.payee = { ...o.payee, name: ANON };
+      if ('link' in o && typeof o.type === 'string' && typeof o.name === 'string') o.name = ANON;          // the page that says where to pay
+    }
+    if (Array.isArray(o.verifiers) && Array.isArray(o.by)) o.by = o.verifiers.map((p) => p.name);      // the feed names who verified
+    return o;
+  };
+  return walk(x);
+}
 const bare = (c) => c && Object.fromEntries(Object.entries(c).filter(([k]) => k[0] !== '_'));       // drop what is for the server's eyes only
 async function fieldOf(target) {                        // the field a problem or a node sits in, so that bounties and cases can be listed by field
   const i = target.indexOf(':'), kind = target.slice(0, i), ref = target.slice(i + 1);
@@ -512,9 +546,65 @@ const counts = () => {
   return { ...c, problems: sum('n_prob'), problems_distinct: sum('reps'), problem_papers: sum('papers'), desk: sum('desk'), left_open: sum('left_open'), abstracts: sum('abstracts'), usd_desc: sum('usd_desc'), usd_active: sum('usd_active'), usd_traced: sum('usd_traced'), usd_traced_p: sum('usd_traced_p') };
 };
 
+// ---- the wall. with FREE_PROBLEMS set, an address that is not signed in sees that many problems in a day, each with what hangs on it (its
+// bounties, solutions and notes), and no more. a list is cut to the problems that address has seen or can still see; a page of anything
+// else is refused with 401 and `wall`, which the pages show as a box that says to sign in. signed in, an account sees everything, and so
+// does an agent that sends its token. which problems an address has seen is kept in memory, under a hash of the address, until the day is
+// over, and is written nowhere. a request made on the machine itself, past the proxy, is not a visitor's and is not counted
+const FREE = Math.max(0, Math.floor(+E.FREE_PROBLEMS || 0));
+const WALL = 'sign in to see problems & bounties';
+const visitors = new Map();                            // a hash of an address → { day, ids: the problems it has seen today }
+const GATED = /^(problem:\d{1,13}|ask:[0-9a-z]{9,24})$/;
+// one household or one phone has a whole /64 of IPv6 addresses and moves among them: they are one visitor
+const netOf = (ip) => {
+  if (!ip.includes(':') || /^::ffff:/i.test(ip)) return ip.replace(/^::ffff:/i, '');
+  const [head, tail = ''] = ip.split('::'), h = head ? head.split(':') : [], t = tail ? tail.split(':') : [];
+  const groups = ip.includes('::') ? [...h, ...Array(Math.max(0, 8 - h.length - t.length)).fill('0'), ...t] : h;
+  return groups.slice(0, 4).map((g) => g.replace(/^0+(?=.)/, '').toLowerCase()).join(':') + '::/64';
+};
+const visitorOf = (ip) => {
+  const day = Math.floor(Date.now() / 86400000), k = crypto.createHash('sha256').update('visitor:' + netOf(ip)).digest('hex').slice(0, 24);
+  let v = visitors.get(k);
+  if (!v || v.day !== day) { if (visitors.size > MAX_SEEN) visitors.clear(); v = { day, ids: new Set() }; visitors.set(k, v); }
+  return v;
+};
+// the problem a thing is, or hangs on: a problem from the map by its `pid`, and a posted problem, a bounty, a solution or a note by its `target`
+const gateKey = (x) => (x && typeof x === 'object' && !Array.isArray(x)
+  ? (typeof x.target === 'string' && GATED.test(x.target) ? x.target : typeof x.pid === 'number' || (typeof x.pid === 'string' && /^\d{1,13}$/.test(x.pid)) ? 'problem:' + x.pid : null) : null);
+// an answer as a visitor may see it, or null when what was asked for is itself a problem past the limit. the thing asked for counts, and
+// so do the rows of a list, in the order they stand; the other problems named inside a page (those of the same paper, say) do not use the
+// limit up: they show only if the visitor has seen them already
+function behindWall(obj, v, asked) {
+  const take = (k) => v.ids.has(k) || (v.ids.size < FREE && !!v.ids.add(k));
+  const subject = (asked && GATED.test(asked) ? asked : null) || gateKey(obj);
+  if (subject && !take(subject)) return null;
+  let hidden = 0, touched = !!subject;
+  const walk = (x, counts) => {
+    if (Array.isArray(x)) {
+      const out = [];
+      for (const el of x) { const k = gateKey(el); if (k) { touched = true; if (!(counts ? take(k) : v.ids.has(k))) { hidden++; continue; } } out.push(walk(el, k ? false : counts)); }
+      return out;
+    }
+    if (!x || typeof x !== 'object') return x;
+    const o = {};
+    for (const [n, y] of Object.entries(x)) o[n] = y && typeof y === 'object' ? walk(y, counts) : y;
+    return o;
+  };
+  const out = walk(obj, !subject);
+  return touched && !Array.isArray(out) ? { ...out, wall: { free: FREE, left: FREE - v.ids.size, hidden } } : out;
+}
+
 async function apiGet(req, res, p, sp, user, ip) {
   const off = Math.max(0, Math.min(20000, +sp.get('offset') || 0)), who = user ? 'u:' + user.email : whoOf(sp.get('cid'));
-  const ok = (obj, cache) => send(req, res, 200, unlist(obj), cache);
+  const ok = async (obj, cache) => {
+    let out = renamed(unlist(obj), await community.shownNames().catch(() => new Map()));
+    if (req.visitor) {                                   // not signed in, and there is a wall
+      const v = visitorOf(ip);
+      out = behindWall(out, v, sp.get('target'));
+      if (!out) return send(req, res, 401, { error: WALL, wall: { free: FREE, left: FREE - v.ids.size, hidden: 1 } });
+    }
+    return send(req, res, 200, out, FREE ? 0 : cache);     // with a wall, what one caller was sent is not kept for another
+  };
   if (p[0] === 'meta') return ok({ version: VERSION, counts: counts(), snapshot: J(meta.snapshot, {}), author_rule: meta.author_rule, built: meta.built, community: community.totals(), kinds: POST_KINDS, verdicts: VERDICTS, case_status: CASE_STATUS, result_status: RESULT_STATUS, results: (await resultIndex()).rows.length, platform: PLATFORM });
   if (p[0] === 'tree') return ok({ nodes: [...nodes.values()].filter((n) => n.level < 2).map(brief) }, 300);
   if (p[0] === 'me' && !p[1]) return ok({ user: community.publicUser(user) });
@@ -943,6 +1033,10 @@ const server = http.createServer(async (req, res) => {
     if (flooded(ip)) return send(req, res, 429, { error: 'too many requests' });
     if (rel.startsWith('/api/')) {
       const p = rel.split('/').filter(Boolean).slice(1).map(dec), token = (req.headers.authorization || '').replace(/^Bearer /, ''), user = token ? await community.userOf(token) : null;
+      // a visitor, to the wall: nobody is signed in, and the request came in from outside. behind a proxy, one that reached this machine
+      // without the proxy's word on where it came from was made on the machine itself (a check after a deploy), and is nobody's visit
+      const local = TRUST_PROXY && !req.headers['x-forwarded-for'] && !(CLIENT_IP_HEADER && req.headers[CLIENT_IP_HEADER]) && /^(::1|127\.|::ffff:127\.)/.test(req.socket.remoteAddress || '');
+      req.visitor = FREE > 0 && !user && !local;
       if (req.method === 'GET') await apiGet(req, res, p, url.searchParams, user, ip);
       else if (req.method === 'POST') {
         await apiPost(req, res, p, ip, user, token);

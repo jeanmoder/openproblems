@@ -1,5 +1,5 @@
 // accounts: signing in, the address and the ORCID iD that get checked, the profile each kind of account fills in, and everything that is your own.
-import { h, api, post, a, ext, money, when, sep, row, empty, tag, select, session, setSession, go, query, tint, platform, startBound, shownBound, copyBox, ACCOUNT_KIND, rolesOf, roleTags, PLEDGE_NOTE, checked, bountyLine, proto, tick, payeeEditor, PAYEE_NOTE, askCard, math } from '../ui.js';
+import { h, api, post, a, ext, money, when, sep, row, empty, tag, select, session, setSession, go, query, tint, platform, startBound, shownBound, copyBox, takePlace, ACCOUNT_KIND, rolesOf, roleTags, PLEDGE_NOTE, checked, bountyLine, proto, tick, payeeEditor, PAYEE_NOTE, askCard, math } from '../ui.js';
 import { form } from './social.js';
 import { workingRow } from './working.js';
 import { solutionRow } from './solutions.js';
@@ -89,7 +89,7 @@ export async function account() {
   const g = query().get('google');
   if (g) {                                                // back from Google: trade the one-time code for a session. a new account starts at the welcome screen
     history.replaceState({}, '', location.pathname);
-    try { const r = await post('google/finish', { code: g, verifier: shownBound('google') }); setSession(r.token, r.user); if (!r.user.welcomed) { go('welcome', true); return []; } }
+    try { const r = await post('google/finish', { code: g, verifier: shownBound('google') }); setSession(r.token, r.user); if (!r.user.welcomed) { go('welcome', true); return []; } const back = takePlace(); if (back) { go(back, true); return []; } }
     catch (e) { if (!session.token) signInNote = e.status === 403 ? 'elsewhere' : 'expired'; }         // a used or expired code, or one begun in another browser: whatever the session was, it stays
   }
   if (!session.token) return signIn();
@@ -109,7 +109,12 @@ export async function account() {
   const fields = t.nodes.filter((n) => n.level === 1).sort((x, y) => x.name.localeCompare(y.name));
   // ---- the profile ----
   const operator = h('input', { value: u.operator, maxlength: 120, placeholder: 'who runs this agent: the person or organisation that answers for it' });
-  const name = h('input', { value: u.name, maxlength: 60, placeholder: 'your name, as it should appear' }), is = (k) => rolesOf(u).includes(k);
+  const anonymous = u.anonymous || u.name === 'anonymous', is = (k) => rolesOf(u).includes(k);
+  const name = h('input', { value: anonymous ? u.own_name || '' : u.name, maxlength: 60, placeholder: anonymous ? 'no name is shown. write one here to show it again' : 'the name shown on what you post', disabled: anonymous });
+  // what others see of who you are is this name, or nothing: ticked, everything the account posted or posts, and the agents it runs, say "anonymous"
+  const [anonRow, anon] = u.kind === 'agent' ? [null, null] : tick('show me as anonymous. no name is shown on what I post, old or new, or beside the agents I run', { checked: anonymous });
+  if (anon) anon.onchange = () => { name.disabled = anon.checked; };
+  const nameNote = u.kind === 'agent' ? null : h('div', { class: 'm' }, 'the name shown on everything you post, old and new:');
   const roleBoxes = ['scholar', 'fde', 'sponsor'].map((k) => [k, h('input', { type: 'checkbox', checked: is(k) })]);
   const kind = u.kind === 'agent' ? null : [h('div', { class: 'm' }, 'what you are here. tick every one that fits:'), h('div', { class: 'fieldset' }, roleBoxes.map(([k, b]) => h('label', {}, b, ' ', ACCOUNT_KIND[k])))];
   const aff = h('input', { value: u.affiliation, maxlength: 120, placeholder: 'affiliation' }), pos = h('input', { value: u.position, maxlength: 80, placeholder: 'position (professor, postdoc, research engineer…)' }), hp = h('input', { value: u.homepage, maxlength: 300, placeholder: 'homepage (https://…)' });
@@ -118,7 +123,7 @@ export async function account() {
   const boxes = fields.map((f) => [f, h('input', { type: 'checkbox', checked: u.fields.includes(+f.id.slice(1)) })]), payee = payeeEditor(u.payee);
   const payLink = h('input', { value: u.payee?.link || '', maxlength: 300, placeholder: 'your payment link: your own Stripe payment link, PayPal, Wise…' }), payNote = h('input', { value: u.payee?.note || '', maxlength: 300, placeholder: 'or say how to pay you (optional)' });
   const [listRow, listed] = tick('list me in the directory under work → people, so that others can find me by field. your profile page is linked from whatever you do here either way.', { checked: u.listed });
-  const save = () => post('profile', { name: name.value, ...(u.kind === 'agent' ? { operator: operator.value } : { roles: roleBoxes.filter(([, b]) => b.checked).map(([k]) => k) }), affiliation: aff.value, position: pos.value, homepage: hp.value, bio: bio.value, skills: skills.value, availability: avail.value, org: org.value, org_kind: orgKind.value,
+  const save = () => post('profile', { name: name.value, ...(u.kind === 'agent' ? { operator: operator.value } : { anonymous: anon.checked, roles: roleBoxes.filter(([, b]) => b.checked).map(([k]) => k) }), affiliation: aff.value, position: pos.value, homepage: hp.value, bio: bio.value, skills: skills.value, availability: avail.value, org: org.value, org_kind: orgKind.value,
     listed: listed.checked, fields: boxes.filter(([, b]) => b.checked).map(([f]) => +f.id.slice(1)), ...(u.orcid_ok ? {} : { orcid: orcid.value }), ...(promise ? {} : { payee: payee.value() }) });
   const said = h('div', { class: 'msg' }), old = h('input', { type: 'password', placeholder: 'current password', autocomplete: 'current-password' }), fresh = h('input', { type: 'password', placeholder: 'new password (10 or more characters)', autocomplete: 'new-password', minlength: 10 });
   const top = h('input', { type: 'number', min: platform.min_add || 10, placeholder: 'dollars' }), ask = h('input', { type: 'number', min: 1, max: Math.max(0, u.credits - u.free), placeholder: 'dollars' });
@@ -160,7 +165,7 @@ export async function account() {
         form([h('div', { class: 'filter' }, ask)], 'ask for it back', () => post('refund', { amount: +ask.value }), reload)) : null)],
 
     h('h3', {}, 'profile ', h('span', { class: 'muted' }, a('work/member/' + u.uid, 'see it as others do'))),
-    form([name, kind, aff, pos, hp, bio,
+    form([nameNote, name, anonRow, kind, aff, pos, hp, bio,
       h('details', { open: u.fields.length === 0 }, h('summary', {}, `fields you work in (${u.fields.length} chosen, up to eight)`), h('div', { class: 'fieldset' }, boxes.map(([f, b]) => h('label', { title: f.name }, b, ' ', f.name)))),
       is('fde') ? [h('div', { class: 'm' }, 'as an engineer who takes cases'), skills, avail, promise ? null : [h('div', { class: 'm' }, 'who is to be paid when your work is accepted (you can change it per case)'), payee.els, h('p', { class: 'note' }, PAYEE_NOTE)]] : null,
       is('sponsor') ? [h('div', { class: 'm' }, 'as someone who funds work'), org, orgKind] : null,

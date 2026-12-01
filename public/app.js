@@ -1,5 +1,5 @@
 // openproblems — the shell: routes, navigation without reloads, the signed-in state, and a plain notice when something is off.
-import { $, h, api, BASE, EXPECTS, session, setSession, go, empty, money, platform, BOUNTY_KIND, plain } from './ui.js';
+import { $, h, api, BASE, EXPECTS, session, setSession, go, empty, money, platform, BOUNTY_KIND, plain, wall, clearWall, keepPlace } from './ui.js';
 import * as map from './pages/map.js';
 import * as work from './pages/work.js';
 import * as acct_ from './pages/account.js';
@@ -25,12 +25,23 @@ const routes = [
   [/^s\/([^/]+)(?:\/(\w+))?$/, ref.search, '-'], [/^about$/, ref.about, 'about'],
   [/^latest(?:\/bounties)?$/, latest.latestPage('bounties'), 'latest/bounties'], [/^latest\/problems$/, latest.latestPage('problems'), 'latest/problems'], [/^latest\/solutions$/, latest.latestPage('solutions'), 'latest/solutions'], [/^leaderboard$/, latest.leaderboardPage, 'leaderboard'],
 ];
-const page = $('#page'), notice = $('#notice');
+const page = $('#page'), notice = $('#notice'), wallBox = $('#wall');
+// the box a visitor sees when the page has problems on it and nobody is signed in: the one thing to do is to sign in
+const drawWall = () => {
+  if (!wallBox) return;                                // a page shell from before there was a wall
+  wallBox.hidden = !wall.on || !!session.token;
+  if (wallBox.hidden) return;
+  const n = wall.free, more = wall.left > 0 ? `without signing in you can see ${n} problems a day. ${wall.left} left.` : `without signing in you can see ${n} problems a day, and you have seen them. signing in is free.`;
+  wallBox.replaceChildren('sign in to see problems & bounties', h('span', {}, more));
+};
+wall.listeners.push(drawWall); session.listeners.push(drawWall);
+wallBox?.addEventListener('click', keepPlace);
 const say = (text) => { notice.hidden = !text; notice.textContent = text || ''; };
 let turn = 0, lastPath = null;
 async function route() {
   const mine = ++turn, rel = location.pathname.slice(BASE.length).replace(/\/+$/, '');
   let view = null, section = '-';
+  clearWall();
   for (const [re, fn, sec] of routes) { const m = re.exec(rel); if (m) { view = () => fn(...m.slice(1).map((x) => (x == null ? x : decodeURIComponent(x)))); section = sec; break; } }
   document.querySelectorAll('.links a').forEach((l) => l.classList.toggle('on', (l.getAttribute('href') === './' ? '' : l.getAttribute('href')) === section));
   try {
@@ -43,7 +54,7 @@ async function route() {
     lastPath = rel;
     const t = plain(page.querySelector('h2'));
     document.title = t ? (t.length > 70 ? t.slice(0, 68) + '…' : t) + ' — openproblems' : 'openproblems';
-  } catch (e) { if (mine === turn) page.replaceChildren(empty(e.status === 404 ? 'nothing at this address' : e.message)); }
+  } catch (e) { if (mine === turn) page.replaceChildren(...(e.wall ? [] : [empty(e.status === 404 ? 'nothing at this address' : e.message)])); }      // at the wall the box above says it all
 }
 addEventListener('popstate', route);
 document.addEventListener('click', (e) => {            // internal links change the address without reloading the page

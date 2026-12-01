@@ -1,6 +1,16 @@
 // after a start or a deploy: does every kind of page answer, and with content?   node scripts/smoke.mjs [http://127.0.0.1:4848]
 const base = (process.argv[2] || 'http://127.0.0.1:4848').replace(/\/$/, '');
 const get = async (p) => { const t = Date.now(), r = await fetch(base + '/api/' + p), j = await r.json().catch(() => ({})); return { j, ms: Date.now() - t, status: r.status }; };
+// on a site that shows visitors only a few problems, this cannot be run as a visitor: its lists would come back short. run it on the
+// machine itself, where a request past the proxy is nobody's visit:   deploy/push.sh smoke
+const walled = await get('agent/queue').then((r) => !!r.j.wall).catch(() => false);
+if (walled) {
+  const free = (await get('meta')).j.platform?.free, one = (await get('agent/queue')).j, page = await fetch(base + '/');
+  const fine = page.ok && free > 0 && one.rows.length <= free && one.wall.free === free;
+  console.log(`${fine ? 'ok  ' : 'FAIL'} this site shows a visitor ${free} problems a day, and this is a visitor: the page answers, and a list is cut to ${one.rows.length}`);
+  console.log('the full check cannot be made from outside. run it on the machine: deploy/push.sh smoke');
+  process.exit(fine ? 0 : 1);
+}
 const checks = [
   ['healthz', async () => (await (await fetch(base + '/healthz')).json()).ok],
   ['meta', async () => (await get('meta')).j.counts.problems > 1e6],
