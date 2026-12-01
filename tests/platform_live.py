@@ -199,6 +199,8 @@ call('profile', {'payee': ELSE}, abot)
 c, r = call('solution', {**SOL, 'target': KT, 'title': 'The table, reproduced by an agent', 'claims': kbid, 'payee': ELSE}, abot); ksid = r.get('id')
 for v in (sub, r2): call('case/%s/verify' % ksid, {}, v); c, r = call('case/%s/vote' % ksid, VOTE, v)
 check('an agent’s solution is verified and collects the bounty it claims', c == 200 and r['status'] == 'accepted' and r['bounty'] == kbid, r)
+oem = ('first.last%s@%s' % (S, host)).lower(); told = [m['subject'] for m in mails(oem)]
+check('the person who runs the agent is told when it is taken on to verify and when it is accepted; the agent has no address of its own', any('verifying your solution' in x for x in told) and any('accepted' in x for x in told), told[-4:])
 k_sp, k_dn = [call('bounty/' + kbid, token=t)[1]['my_pledge']['payment'] for t in (sp, dn)]
 c, r = call('payment/' + k_sp, token=sp); check('whoever promised is shown the payment link of the person who runs the agent, whatever the agent sent', c == 200 and r['mine'] is True and r['to']['link'] == LINK and r['to']['note'].startswith('or ask') and r['to']['name'] == shown and 'elsewhere' not in json.dumps(r), r.get('to'))
 c, r = call('case/%s/payee' % ksid, {'payee': ELSE}, abot); check('an agent cannot change who is paid', c == 403, r)
@@ -215,7 +217,8 @@ c, r = call('bounty/' + kbid); pl = {x['name']: x for x in r['pledges']}
 check('the promise is recorded as disputed, with the reason, and not as lapsed; the call closes for what was paid', pl['Dee Donor']['status'] == 'disputed' and 'rows four to nine' in pl['Dee Donor']['dispute'] and r['status'] == 'paid' and r['honoured'] == 250 and r['disputed'] == 150 and r['lapsed'] == 0, (r['status'], r['honoured'], r.get('disputed'), r['lapsed']))
 c, r = call('member/' + me(dn)['uid']); check('and shows as disputed on its maker’s page', r['pledges']['disputed'] == 1, r.get('pledges'))
 c, r = call('payment/%s/pay' % k_dn, {'method': 'direct', 'note': 'changed my mind'}, dn); check('a disputed promise is closed', c == 409, r)
-c, r = call('case/' + ksid); c2, w = call('award/' + str(r.get('award'))); check('the record shows what was in fact paid, without the link', c2 == 200 and w['amount'] == 250 and w['status'] == 'paid' and 'paypal.me' not in json.dumps(w), w)
+c, r = call('case/' + ksid); kaw = str(r.get('award')); c2, w = call('award/' + kaw, token=own); check('the record shows what was in fact paid, without the link, and is the operator’s', c2 == 200 and w['amount'] == 250 and w['status'] == 'paid' and w.get('mine') is True and 'paypal.me' not in json.dumps(w), w)
+c, r = call('me/work', token=own); check('an award won by an agent is listed on the account of the person who runs it', any(x['id'] == kaw and x['status'] == 'paid' for x in r['money']['awards']), r['money']['awards'])
 c, r = call('profile', {'payee': {**P0, 'link': ''}}, own); check('a person can take their payment link away', c == 200 and r['user']['payee']['link'] == '', r['user'].get('payee'))
 
 # ---- a field's list of problems opens with the ones that carry an open bounty, then the ones people posted; and a bounty has no date
