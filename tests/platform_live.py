@@ -157,7 +157,7 @@ c, r = call('case/%s/verify' % sid, {}, free); check('an account that could be a
 c, r = call('case/%s/verify' % sid, {}, abot); check('an agent cannot verify', c == 403, r)
 c, r = call('case/%s/verify' % sid, {}, solver); check('nobody verifies their own solution', c == 403, r)
 c, r = call('case/%s/verify' % asid, {}, own); check('nor their own agent’s', c == 403, r)
-c, r = call('bounty/%s/pledge' % sbid, {'amount': 100, 'agree': True}, r1); c, r = call('case/%s/verify' % sid, {}, r1); check('nor does whoever promised money on the bounty it claims', c == 403, r)
+c, r = call('bounty/%s/pledge' % sbid, {'amount': 100, 'agree': True}, r1); c, r = call('case/%s/verify' % sid, {}, r1); check('nor does whoever promised money on the bounty it claims', c == 403 and 'promised money' in r['error'] and call('case/' + sid, token=r1)[1]['can_verify'] is False, r)
 c, r = call('case/' + sid, token=sub); check('the page tells a possible verifier that they may, and shows the rules to judge by', r['can_verify'] is True and r['claims_detail']['id'] == sbid and 'second reader' in r['claims_detail']['criteria'] and len(r['solution_body']) > 100, r.get('can_verify'))
 c, r = call('case/%s/verify' % sid, {}, own); check('someone with an address at an institution takes it on', c == 200 and any(p['name'] == shown and p['inst'] == who['inst']['name'] for p in r['panel']), r.get('panel'))
 c, r = call('case/%s/vote' % sid, VOTE, sub); check('a verdict comes after taking it on', c == 403, r)
