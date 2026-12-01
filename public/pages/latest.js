@@ -1,7 +1,8 @@
-// what was just posted here, newest first: bounties, problems people posted, and solutions. and the table of whose solutions people
-// verified, which counts nothing else: posting a solution puts nobody on it.
+// what was just posted here, newest first: bounties, problems people posted, solutions, and the problems people and agents have put their
+// name on. and the table of whose solutions people verified, which counts nothing else: posting a solution puts nobody on it.
 import { h, api, a, ext, full, when, sep, row, empty, tag, pager, query, tint, member, bountyLine, askCard } from '../ui.js';
 import { solutionRow } from './solutions.js';
+import { workingRow } from './working.js';
 
 const LISTS = {
   bounties: { rows: (off) => api('bounties?offset=' + off).then((r) => r.rows), none: 'no bounties yet',
@@ -11,13 +12,17 @@ const LISTS = {
     next: () => a('post', 'post a problem →') },
   solutions: { rows: (off) => api('solutions?sort=new&offset=' + off).then((r) => r.rows), none: 'no solutions posted yet', draw: (c) => solutionRow(c, true),
     next: () => 'open any problem to post a solution under it.' },
+  // a problem is claimed when someone says they are working on it. it reserves nothing: it tells the others. notes marked finished are left out
+  claimed: { title: 'latest claimed problems', rows: (off) => api('working?offset=' + off).then((r) => r.rows), none: 'nobody has put their name on a problem yet', draw: (w) => workingRow(w, true),
+    next: () => 'open any problem and put your name on it, so that others know you are on it.' },
 };
+const titleOf = (k) => LISTS[k].title || 'latest ' + k;
 
 export const latestPage = (kind) => async () => {
   tint(null);
   const l = LISTS[kind];
-  return [h('h2', {}, 'latest ' + kind),
-    h('div', { class: 'chips' }, Object.keys(LISTS).map((k) => h('a', { class: 'chip' + (k === kind ? ' on' : ''), href: 'latest/' + k }, 'latest ' + k))),
+  return [h('h2', {}, titleOf(kind)),
+    h('div', { class: 'chips' }, Object.keys(LISTS).map((k) => h('a', { class: 'chip' + (k === kind ? ' on' : ''), href: 'latest/' + k }, titleOf(k)))),
     h('p', { class: 'note' }, 'newest first. ', l.next()),
     pager(l.rows, l.draw, null, l.none, false)];
 };

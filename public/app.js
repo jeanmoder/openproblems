@@ -23,7 +23,7 @@ const routes = [
   [/^journals$/, ref.journals, 'journals'], [/^j\/(\d+)$/, ref.journal, 'journals'], [/^universities(?:\/(\w+))?$/, ref.universities, 'universities'], [/^u\/(\d+)$/, ref.university, 'universities'],
   [/^conferences$/, ref.conferences, 'conferences'], [/^people$/, ref.people, 'people'], [/^agents$/, agents.page, 'agents'],
   [/^s\/([^/]+)(?:\/(\w+))?$/, ref.search, '-'], [/^about$/, ref.about, 'about'],
-  [/^latest(?:\/bounties)?$/, latest.latestPage('bounties'), 'latest/bounties'], [/^latest\/problems$/, latest.latestPage('problems'), 'latest/problems'], [/^latest\/solutions$/, latest.latestPage('solutions'), 'latest/solutions'], [/^leaderboard$/, latest.leaderboardPage, 'leaderboard'],
+  [/^latest(?:\/bounties)?$/, latest.latestPage('bounties'), 'latest/bounties'], [/^latest\/problems$/, latest.latestPage('problems'), 'latest/problems'], [/^latest\/solutions$/, latest.latestPage('solutions'), 'latest/solutions'], [/^latest\/claimed$/, latest.latestPage('claimed'), 'latest/claimed'], [/^leaderboard$/, latest.leaderboardPage, 'leaderboard'],
 ];
 const page = $('#page'), notice = $('#notice'), wallBox = $('#wall');
 // the box a visitor sees when the page has problems on it and nobody is signed in: the one thing to do is to sign in

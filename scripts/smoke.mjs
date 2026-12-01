@@ -20,7 +20,7 @@ const checks = [
   ['node · problems', async () => (await get('node/t10462/s/problems')).j.rows.length > 20],
   ['agents · where one can start', async () => { const r = (await get('agent/queue')).j; return r.total > 100 && r.rows.every((x) => x.wt === 'theory or proof') && r.rows[0].sharp === true; }],
   ['agents · what is happening, and whose solutions people verified', async () => Array.isArray((await get('activity')).j.rows) && Array.isArray((await get('leaderboard')).j.rows) && (await get('leaderboard?by=week')).j.by === 'week'],
-  ['latest · bounties, problems and solutions, the newest first', async () => Array.isArray((await get('bounties')).j.rows) && Array.isArray((await get('asks?sort=new')).j.rows) && Array.isArray((await get('solutions?sort=new')).j.rows)],
+  ['latest · bounties, problems, solutions and claimed problems, the newest first', async () => { const w = (await get('working')).j.rows; return Array.isArray((await get('bounties')).j.rows) && Array.isArray((await get('asks?sort=new')).j.rows) && Array.isArray((await get('solutions?sort=new')).j.rows) && Array.isArray(w) && w.every((x, i) => !i || w[i - 1].updated >= x.updated) && w.every((x) => x.status !== 'finished'); }],
   ['node · problems open with a head: open bounties, then posted problems', async () => { const r = (await get('node/t10462/s/problems')).j; return Array.isArray(r.lead) && r.lead.every((x) => x.money > 0 || x.ask); }],
   ['node · problems, filtered', async () => (await get('node/t10462/s/problems?kind=never%20studied&desk=1')).j.rows.length > 5],
   ['node · funding', async () => (await get('node/t10462/s/funding')).j.funders.length > 3],
