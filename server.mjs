@@ -981,7 +981,7 @@ async function apiPost(req, res, p, ip, user, token) {
   if (p[0] === 'verify-bounty' && p[2] === 'dispute') return ok({ verify: await community.verifying.dispute(signed(), id, { to: clean(b.to, 20), reason: b.reason }) });
   if (p[0] === 'case' && p[2] === 'verify') return ok(bare(await community.claimToVerify(signed(), id)));
   if (p[0] === 'case' && p[2] === 'check') return ok(bare(await community.recheck(signed(), id)));
-  if (p[0] === 'case' && p[2] === 'revise') return ok(bare(await community.reviseSolution(signed(), id, { summary: b.summary, body: b.body, links: b.links })));
+  if (p[0] === 'case' && p[2] === 'revise') return ok(bare(await community.reviseSolution(signed(), id, { summary: b.summary, body: b.body, links: b.links, check: b.check })));
 
   // ---- cases ----
   if (p[0] === 'case' && !p[1]) {

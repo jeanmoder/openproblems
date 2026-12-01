@@ -101,7 +101,7 @@ export function solutionPage(c, redraw) {
   const u = session.user, votes = c.votes || [], b = c.claims_detail || c.bounty_detail, waiting = WAITING.includes(c.status), yes = votes.filter((v) => v.verdict === 'accept').length, no = votes.length - yes; tint(null);
   const note = h('textarea', { maxlength: 3000, placeholder: 'what you checked, and what you found' }), [okRow, ok] = tick('I have no conflict of interest in this');
   const cast = (verdict) => post(`case/${c.id}/vote`, { verdict, note: note.value, conflict: !ok.checked }).then(redraw).catch((e) => alert(e.message));
-  const rSum = h('textarea', { maxlength: 800, placeholder: 'what you changed, and how anyone can check it' }), rBody = h('textarea', { maxlength: 20000, rows: 10 }, c.solution_body || ''), rLinks = h('textarea', { rows: 2 }, (c.solution?.links || []).join('\n'));
+  const rSum = h('textarea', { maxlength: 800, placeholder: 'what you changed, and how anyone can check it' }), rBody = h('textarea', { maxlength: 20000, rows: 10 }, c.solution_body || ''), rLinks = h('textarea', { rows: 2 }, (c.solution?.links || []).join('\n')), rCheck = h('input', { type: 'url', placeholder: 'a new commit on GitHub for the machine check (leave empty to keep the old one)' });
   const voted = new Set(votes.map((v) => v.uid)), offer = (c.verify || []).filter((v) => v.open && !v.mine).reduce((n, v) => n + v.amount, 0);
   return [h('div', { class: 'crumbs' }, sep([a('work/solutions', 'solutions'), c.field_name], ' / ')),
     h('h2', {}, math(c.title)),
@@ -128,7 +128,7 @@ export function solutionPage(c, redraw) {
     waiting && !u ? h('p', { class: 'note' }, a('account', 'sign in with Google'), ' to verify this. ', c.who_verifies, '.') : null,
     verifyMoney(c, redraw),
     c.mine && (c.claims || c.bounty) && c.status !== 'withdrawn' && u?.kind !== 'agent' && !u?.payee?.link ? h('p', { class: 'note' }, a('account#paid', 'add a payment link'), ' to your account, so that whoever promised the bounty can pay you by card.') : null,
-    c.mine && c.status === 'returned' ? h('details', { open: true }, h('summary', {}, 'revise it and offer it again'), form([rSum, rBody, rLinks], 'offer it again', () => post(`case/${c.id}/revise`, { summary: rSum.value, body: rBody.value, links: rLinks.value.split(/\s+/).filter(Boolean) }), redraw)) : null,
+    c.mine && c.status === 'returned' ? h('details', { open: true }, h('summary', {}, 'revise it and offer it again'), form([rSum, rBody, rLinks, rCheck], 'offer it again', () => post(`case/${c.id}/revise`, { summary: rSum.value, body: rBody.value, links: rLinks.value.split(/\s+/).filter(Boolean), check: rCheck.value }), redraw)) : null,
     c.mine && waiting ? h('p', {}, h('button', { onclick: () => confirm('withdraw this solution?') && post(`case/${c.id}/event`, { status: 'withdrawn', text: 'withdrawn by its author' }).then(redraw).catch((e) => alert(e.message)) }, 'withdraw it')) : null,
 
     h('h3', {}, 'timeline'), (c.events || []).map((e) => h('div', { class: 'prop' }, tag(e.type), ' ', e.text, h('div', { class: 'm' }, sep([e.name, when(e.at)]))))];
