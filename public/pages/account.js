@@ -1,5 +1,5 @@
 // accounts: signing in, the address and the ORCID iD that get checked, the profile each kind of account fills in, and everything that is your own.
-import { h, api, post, a, ext, money, when, sep, row, empty, tag, select, session, setSession, go, query, tint, platform, startBound, shownBound, copyBox, takePlace, ACCOUNT_KIND, rolesOf, roleTags, PLEDGE_NOTE, checked, bountyLine, proto, tick, payeeEditor, PAYEE_NOTE, askCard, math } from '../ui.js';
+import { h, api, post, a, ext, money, when, sep, row, empty, tag, select, session, setSession, go, query, tint, platform, startBound, shownBound, copyBox, takePlace, ACCOUNT_KIND, rolesOf, roleTags, PLEDGE_NOTE, checked, bountyLine, proto, tick, payeeEditor, PAYEE_NOTE, askCard, math, member } from '../ui.js';
 import { form } from './social.js';
 import { workingRow } from './working.js';
 import { solutionRow } from './solutions.js';
@@ -141,6 +141,13 @@ export async function account() {
     h('h3', {}, promise ? 'my bounties' : 'money you put up'), w.bounties.length ? w.bounties.map(bountyLine) : empty(promise ? 'none yet. open any problem and post a bounty on it: a promise to pay whoever’s solution is verified. you set its rules.' : 'none yet'),
     h('h3', {}, 'my solutions'), mySolutions.length ? mySolutions.map((c) => solutionRow(c, true)) : empty('none yet. open a problem and post a solution, or claim a bounty with one.'),
     verifying.length ? [h('h3', {}, 'solutions I am verifying'), verifying.map((c) => solutionRow(c, true))] : null,
+    w.verify?.owed?.length ? [h('h3', {}, 'owed to me for verifying ', h('span', { class: 'muted' }, 'paid to you directly, whatever your verdict was')),
+      w.verify.owed.map((x) => h('div', { class: 'prop' }, h('div', {}, tag(x.status === 'declared' ? 'said to be paid' : x.status, x.status === 'paid' ? 'k-ok' : x.status === 'due' || x.status === 'declared' ? 'k-stage' : 'k-hard'), ' ', h('b', {}, money(x.amount)), ' from ', member(x.by_name, x.by_uid), ' · ', a('work/case/' + x.case + '#verify-money', math(x.title))),
+        ['due', 'declared'].includes(x.status) ? h('div', { class: 'm' }, x.status === 'due' ? 'due by ' + when(x.due) + '. ' : '', a('work/case/' + x.case + '#verify-money', 'say when it has arrived →')) : null)),
+      !u.payee?.link && !u.payee?.note ? h('p', { class: 'note' }, 'say how you are to be paid, under “getting paid” below: nothing is due to you until you do.') : null] : null,
+    w.verify?.owe?.length ? [h('h3', {}, 'verifications I promised to pay for'),
+      w.verify.owe.map((v) => { const due = v.shares.filter((x) => x.status === 'due').length; return h('div', { class: 'prop' }, h('div', {}, tag(money(v.amount) + ' to each verifier', 'k-bounty'), ' ', a('work/case/' + v.case + '#verify-money', math(v.title))),
+        h('div', { class: 'm' }, sep([`${v.taken} of ${v.verifiers} taken`, due ? h('b', {}, `${due} to pay now`) : null, v.status === 'open' ? null : v.status]))); })] : null,
     promise && u.kind !== 'agent' ? [h('h3', { id: 'paid' }, 'getting paid ', h('span', { class: 'muted' }, 'when a solution of yours, or of an agent you run, collects a bounty')),
       form([payLink, payNote], 'save', () => post('profile', { payee: { type: u.payee?.type || 'individual', name: u.payee?.name || u.name, country: u.payee?.country || '', link: payLink.value, note: payNote.value } }), (r) => { setSession(session.token, r.user); reload(); }),
       h('p', { class: 'note' }, 'whoever promised the bounty pays you there, directly. this site takes nothing and never holds money.')] : null,

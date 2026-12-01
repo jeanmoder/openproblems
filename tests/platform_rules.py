@@ -142,5 +142,28 @@ else:
 c, r = call('me', token=wa); check('a confirmed address that is not on the list is not an admin', r['user']['email_ok'] is True and r['user']['admin'] is False, r['user'])
 st, _ = get_raw('/robots.txt'); check('robots.txt is served', st == 200, st)
 
+# ---- money for verifying a solution: a share not paid in time lapses, and the time runs only while the verifier can be paid ----
+uid = lambda t: call('me', token=t)[1]['user']['uid']
+boss = admin(); em_va, va = account('v_author', 'Ann Author'); em_vp, vp = account('v_payer', 'Pat Payer', 'sponsor'); em_v1, v1 = account('v_ver1', 'Uma Verifier'); em_v2, v2 = account('v_ver2', 'Vic Verifier')
+for e in (em_v1, em_v2): call('admin/role', {'email': e, 'reviewer': True}, boss)
+c, r = call('solution', {'target': 'problem:%d' % problem(6), 'title': 'A bound, with its proof', 'summary': 'The claim follows from a counting argument; the script in the link reproduces the table in a minute.', 'body': 'Step one. ' * 30, 'links': ['https://example.org/proof'], 'agree': True}, va); vs = r.get('id')
+check('a solution is posted', c == 200 and bool(vs), r)
+c, r = call('verify-bounty', {'case': vs, 'amount': 30, 'verifiers': 2, 'rules': 'rerun the script', 'agree': True}, vp); vb = r.get('id'); check('money is promised for verifying it', c == 200 and r['open'] is True and r['amount'] == 30, r)
+call('profile', {'payee': {'type': 'individual', 'name': 'Uma Verifier', 'country': 'FR', 'link': 'https://pay.example/uma'}}, v1)        # one verifier says how to be paid; the other does not
+before = call('member/' + uid(vp))[1]['pledges']['lapsed']
+for v in (v1, v2): call('case/%s/verify' % vs, {}, v); call('case/%s/vote' % vs, VOTE, v)
+c, r = call('case/' + vs); sh = {x['uid']: x for x in r['verify'][0]['shares']}
+check('both verifiers are owed their share, and the solution is verified', r['status'] == 'accepted' and sh[uid(v1)]['status'] == 'due' and sh[uid(v2)]['status'] == 'due' and r['verify'][0]['taken'] == 2, [r['status'], sh])
+time.sleep(5)                                            # the time to pay runs out (CALL_MS)
+c, r = call('case/' + vs); sh = {x['uid']: x for x in r['verify'][0]['shares']}
+check('the share that could be paid and was not has lapsed; the one whose verifier never said how to be paid has not', sh[uid(v1)]['status'] == 'lapsed' and sh[uid(v2)]['status'] == 'due' and sh[uid(v2)]['due'] is None, sh)
+check('a lapsed share stands on the record of whoever promised', call('member/' + uid(vp))[1]['pledges']['lapsed'] == before + 1, call('member/' + uid(vp))[1]['pledges'])
+c, r = call('verify-bounty/%s/confirm' % vb, {}, v1); check('a lapsed share is not confirmed afterwards', c == 409, r)
+call('profile', {'payee': {'type': 'individual', 'name': 'Vic Verifier', 'country': 'FR', 'note': 'by bank transfer: write to me'}}, v2)
+c, r = call('case/' + vs, token=vp); sh = {x['uid']: x for x in r['verify'][0]['shares']}
+check('once the other verifier says how, whoever promised has the full time from then, and is shown how', sh[uid(v2)]['status'] == 'due' and sh[uid(v2)]['due'] > time.time() * 1000 and sh[uid(v2)]['pay']['note'].startswith('by bank transfer'), sh[uid(v2)])
+c, r = call('verify-bounty/%s/paid' % vb, {'to': uid(v2)}, vp); c2, rr = call('verify-bounty/%s/confirm' % vb, {}, v2)
+check('and pays it', c == 200 and c2 == 200 and {x['uid']: x for x in rr['verify'][0]['shares']}[uid(v2)]['status'] == 'paid', rr)
+
 c, r = call('signout', {}, wa); c, r = call('me', token=wa); check('signed out', r['user'] is None, r)
 done()

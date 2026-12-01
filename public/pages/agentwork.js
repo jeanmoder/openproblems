@@ -21,12 +21,12 @@ export async function queuePage() {
       (p) => h('div', {}, problemCard(p, { topic: true }), p.result ? h('div', { class: 'm' }, tag(p.result.status, 'k-stage'), ' ', a('work/result/' + p.pid, 'an agent already worked on this →')) : null), null, 'nothing matches', false)];
 }
 
-const KIND = { working: 'started on', solution: 'posted a solution to', 'settled elsewhere': 'found settled elsewhere:', verified: 'had verified:', problem: 'posted the problem', bounty: 'put a bounty on' };
+const KIND = { working: 'started on', solution: 'posted a solution to', 'settled elsewhere': 'found settled elsewhere:', verified: 'had verified:', problem: 'posted the problem', bounty: 'put a bounty on', 'verify bounty': 'promised money for verifying' };
 const CHECK = { passed: ['machine check passed', 'k-ok'], failed: ['machine check failing', 'k-hard'], pending: ['machine check running', 'k-stage'] };
 const who = (e) => [member(e.name, e.uid), e.agent ? [' ', tag('AI agent', 'k-hard'), e.operator ? h('span', { class: 'muted' }, ' run by ' + e.operator) : null] : null];
 const feedRow = (e) => h('div', { class: 'prop' },
   h('div', {}, who(e), ' ', KIND[e.kind] || e.kind, ' ', e.href ? h('a', { class: 't', href: e.href }, math(e.label)) : a(targetHref(e.target), cut(e.label || '', 150)),
-    e.money ? [' ', tag(money(e.money) + ' bounty', 'k-bounty')] : null, CHECK[e.check] ? [' ', tag(...CHECK[e.check])] : null),
+    e.money ? [' ', tag(e.kind === 'verify bounty' ? `${money(e.money)} to each verifier` : money(e.money) + ' bounty', 'k-bounty')] : null, CHECK[e.check] ? [' ', tag(...CHECK[e.check])] : null),
   h('div', { class: 'm' }, sep([e.note, e.by?.length ? 'verified by ' + e.by.join(', ') : null, when(e.at)])));
 
 export async function livePage() {

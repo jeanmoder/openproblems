@@ -1,13 +1,15 @@
 // what was just posted here, newest first: bounties, problems people posted, solutions, and the problems people and agents have put their
 // name on. and the table of whose solutions people verified, which counts nothing else: posting a solution puts nobody on it.
 import { h, api, a, ext, full, when, sep, row, empty, tag, pager, query, tint, member, bountyLine, askCard } from '../ui.js';
-import { solutionRow } from './solutions.js';
+import { solutionRow, verifyLine } from './solutions.js';
 import { workingRow } from './working.js';
 
 const LISTS = {
-  bounties: { rows: (off) => api('bounties?offset=' + off).then((r) => r.rows), none: 'no bounties yet',
-    draw: (b) => h('div', {}, bountyLine(b), b.created ? h('div', { class: 'm indent' }, 'posted ' + when(b.created)) : null),
-    next: () => ['open any problem to put a bounty on it. ', a('explore', 'explore open problems →')] },
+  // two kinds of bounty: money on a problem, for whoever solves it; and money on a solution, for the people who verify it
+  bounties: { rows: (off) => Promise.all([api('bounties?offset=' + off), off ? { rows: [] } : api('verify-bounties')]).then(([b, v]) => {
+      const all = [...b.rows, ...v.rows.map((x) => ({ ...x, verify: true }))].sort((x, y) => y.created - x.created); all.wall = (b.rows.wall || 0) + (v.rows.wall || 0); return all; }), none: 'no bounties yet',
+    draw: (b) => (b.verify ? verifyLine(b) : h('div', {}, bountyLine(b), b.created ? h('div', { class: 'm indent' }, 'posted ' + when(b.created)) : null)),
+    next: () => ['open any problem to put a bounty on it, or any solution to pay for it to be verified. ', a('explore', 'explore open problems →')] },
   problems: { rows: (off) => api('asks?sort=new&offset=' + off).then((r) => r.rows), none: 'nobody has posted a problem yet', draw: askCard,
     next: () => a('post', 'post a problem →') },
   solutions: { rows: (off) => api('solutions?sort=new&offset=' + off).then((r) => r.rows), none: 'no solutions posted yet', draw: (c) => solutionRow(c, true),

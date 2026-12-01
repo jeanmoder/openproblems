@@ -298,6 +298,55 @@ c, r = call('activity'); kinds = [x['kind'] for x in r['rows']]
 check('what is happening is listed newest first', c == 200 and all(k in kinds for k in ('solution', 'settled elsewhere', 'verified', 'working')) and [x['at'] for x in r['rows']] == sorted([x['at'] for x in r['rows']], reverse=True) and not any('@' in json.dumps(x) for x in r['rows']), kinds[:12])
 c, r = call('github/unlink', {}, own); check('a handle can be unlinked', c == 200 and r['user']['github'] is None, r)
 
+# ---- money for verifying a solution: promised to each of its first verifiers, and owed whatever the verdict
+VT = 'problem:%d' % call('agent/queue')[1]['rows'][3]['pid']
+c, r = call('solution', {**SOL, 'target': VT, 'title': 'A proof that wants checking'}, solver); vsid = r.get('id'); suid = me(solver)['uid']; ouid_ = me(own)['uid']
+VB = {'case': vsid, 'amount': 40, 'verifiers': 2, 'rules': 'check the counting argument line by line, and rerun the script', 'agree': True}
+call('profile', {'payee': {**P0, 'link': LINK}}, own)        # the verifier says how they are to be paid
+c, r = call('verify-bounty', VB); check('promising money for a verification needs a sign-in', c == 401, r)
+c, r = call('verify-bounty', VB, lean); check('an agent does not promise it: the person who runs it does', c == 403, r)
+c, r = call('verify-bounty', {**VB, 'agree': False}, solver); check('whoever promises ticks that it is owed whatever the verdict', c == 400 and 'whatever the verdict' in r['error'], r)
+c, r = call('verify-bounty', {**VB, 'amount': 2}, solver); c2, r2_ = call('verify-bounty', {**VB, 'verifiers': 9}, solver); check('it is a real amount, to at most five verifiers', c == 400 and c2 == 400, [r, r2_])
+c, r = call('verify-bounty', {**VB, 'case': sid}, solver); check('and only on a solution that is waiting to be verified', c == 409, r)
+honoured = call('member/' + suid)[1]['pledges']
+c, r = call('verify-bounty', VB, solver); vb = r.get('id')
+check('the author of a solution promises money to its first two verifiers', c == 200 and r['amount'] == 40 and r['verifiers'] == 2 and r['taken'] == 0 and r['open'] is True and r['by_uid'] == suid and r['shares'] == [], r)
+c, r = call('verify-bounty', VB, solver); check('one promise each: a second on the same solution is refused', c == 409, r)
+c, r = call('case/' + vsid); c2, l = call('verify-bounties'); c3, ss = call('solutions?sort=new'); c4, f = call('activity')
+check('it shows on the solution, among the open promises, beside the solution in a list, and in the feed', r['verify'][0]['id'] == vb and any(x['id'] == vb and x['case'] == vsid and x['target'] == VT for x in l['rows']) and next(x for x in ss['rows'] if x['id'] == vsid)['verify_money'] == 40 and any(x['kind'] == 'verify bounty' and x.get('case') == vsid and x['money'] == 40 for x in f['rows']), [r.get('verify'), len(l['rows'])])
+check('and stands on the record of whoever made it', call('member/' + suid)[1]['pledges']['standing'] == honoured['standing'] + 1, call('member/' + suid)[1]['pledges'])
+c, r = call('verify-bounty', {**VB, 'amount': 15, 'verifiers': 1, 'rules': ''}, sub); vb2 = r.get('id'); check('someone else can promise too, with their own terms', c == 200 and r['amount'] == 15 and r['verifiers'] == 1, r)
+c, r = call('case/%s/verify' % vsid, {}, sub); check('whoever promised money for a verification cannot be one of the verifiers', c == 403 and 'promised money for verifying' in r['error'] and call('case/' + vsid, token=sub)[1]['can_verify'] is False, r)
+c, r = call('case/' + vsid, token=own); check('a verifier is told what is promised, before taking it on', r['can_verify'] is True and sum(v['amount'] for v in r['verify'] if v['open']) == 55, r.get('verify'))
+call('case/%s/verify' % vsid, {}, own); c, r = call('verify-bounty', {**VB, 'amount': 20}, own); check('nor can a verifier pay for the verification they are doing', c == 403, r)
+c, r = call('case/%s/vote' % vsid, {**VOTE, 'verdict': 'return', 'note': 'The counting argument double-counts the boundary cases: see line 4.'}, own); r = call('case/' + vsid)[1]
+shares = lambda r_, i: {x['uid']: x for x in next(v for v in r_['verify'] if v['id'] == i)['shares']}
+check('a verdict against the solution is owed its share all the same, from each promise that has room', c == 200 and shares(r, vb)[ouid_]['status'] == 'due' and shares(r, vb)[ouid_]['amount'] == 40 and shares(r, vb2)[ouid_]['amount'] == 15 and next(v for v in r['verify'] if v['id'] == vb)['taken'] == 1, r.get('verify'))
+c, r = call('case/' + vsid); v0 = next(v for v in r['votes'] if v['uid'] == ouid_)
+check('the verdict is marked as paid for, with by whom, and nobody else is shown how the verifier is paid', sorted(x['amount'] for x in v0['paid']) == [15, 40] and {x['by_uid'] for x in v0['paid']} == {suid, me(sub)['uid']} and 'pay' not in shares(r, vb)[ouid_] and 'paypal' not in json.dumps(r), v0.get('paid'))
+c, r = call('case/' + vsid, token=solver); mine_ = shares(r, vb)[ouid_]
+check('whoever owes a share is shown the verifier’s own way to be paid', next(v for v in r['verify'] if v['id'] == vb)['mine'] is True and mine_['pay']['link'] == LINK and 'pay' not in shares(r, vb2)[ouid_], mine_.get('pay'))
+c, r = call('verify-bounty/%s/paid' % vb, {'to': ouid_, 'note': 'sent by PayPal on the 2nd'}, sub); check('only whoever promised says it is paid', c == 403, r)
+c, r = call('verify-bounty/%s/paid' % vb, {'to': ouid_, 'note': 'sent by PayPal on the 2nd'}, solver); check('they say they have paid', c == 200 and shares(r, vb)[ouid_]['status'] == 'declared' and shares(r, vb)[ouid_]['said'].startswith('sent by PayPal'), r)
+c, r = call('verify-bounty/%s/dispute' % vb, {'to': ouid_, 'reason': 'on reflection I would rather not pay for this one'}, solver); check('and cannot then dispute it', c == 409, r)
+c, r = call('verify-bounty/%s/confirm' % vb, {}, sub); check('only the verifier says that it arrived', c == 403, r)
+c, r = call('verify-bounty/%s/confirm' % vb, {}, own); check('the verifier says it arrived, and the promise is honoured', c == 200 and shares(r, vb)[ouid_]['status'] == 'paid' and call('member/' + suid)[1]['pledges']['honoured'] == honoured['honoured'] + 1, call('member/' + suid)[1]['pledges'])
+c, r = call('verify-bounty/%s/dispute' % vb2, {'to': ouid_, 'reason': 'too short'}, sub); check('a dispute has to say what was left unchecked', c == 400, r)
+c, r = call('verify-bounty/%s/dispute' % vb2, {'to': ouid_, 'reason': 'My rules were empty, but the verdict cites line 4 and the proof has only three lines.'}, sub)
+check('whoever promised can dispute a share by saying why, and it stands with the reason, on the solution and on their record', c == 200 and shares(r, vb2)[ouid_]['status'] == 'disputed' and 'three lines' in shares(call('case/' + vsid)[1], vb2)[ouid_]['dispute'] and call('member/' + me(sub)['uid'])[1]['pledges']['disputed'] >= 1, r)
+call('case/%s/verify' % vsid, {}, r2); c, r = call('case/%s/vote' % vsid, VOTE, r2); r2uid = me(r2)['uid']; r = call('case/' + vsid)[1]
+check('the second verifier takes the last place, and the promise is then full', c == 200 and shares(r, vb)[r2uid]['status'] == 'due' and next(v for v in r['verify'] if v['id'] == vb)['open'] is False and r2uid not in shares(r, vb2), r.get('verify'))
+c, r = call('case/' + vsid, token=solver); check('a verifier who has not said how to be paid is shown as that to whoever owes them', shares(r, vb)[r2uid]['pay'] == {'link': '', 'note': ''}, shares(r, vb)[r2uid].get('pay'))
+call('case/%s/verify' % vsid, {}, adm); c, r = call('case/%s/vote' % vsid, VOTE, adm); auid_ = me(adm)['uid']; r = call('case/' + vsid)[1]
+check('a third verifier is owed nothing: there was room for two, and their verdict is not marked as paid for', c == 200 and auid_ not in shares(r, vb) and next(v for v in r['votes'] if v['uid'] == auid_)['paid'] is None and r['status'] == 'in review', [r.get('status'), [v.get('paid') for v in r['votes']]])
+c, l = call('verify-bounties'); c2, ss = call('solutions?sort=new'); check('a promise with no room left is no longer on offer', not any(x['case'] == vsid for x in l['rows']) and next(x for x in ss['rows'] if x['id'] == vsid)['verify_money'] == 0, [x['id'] for x in l['rows']])
+c, r = call('me/work', token=own); c2, r2_ = call('me/work', token=solver)
+check('each side finds it on their own page: what they are owed, and what they owe', sorted(x['status'] for x in r['verify']['owed'] if x['case'] == vsid) == ['disputed', 'paid'] and any(v['id'] == vb and len(v['shares']) == 2 for v in r2_['verify']['owe']), [r.get('verify'), r2_.get('verify')])
+c, r = call('verify-bounty/%s/close' % vb, {}, solver); check('a full promise is not taken back: what is owed stays owed', c == 409, r)
+c, r = call('verify-bounty', {'case': msid, 'amount': 25, 'verifiers': 1, 'agree': True}, dn); vb3 = r.get('id'); c2, r2_ = call('verify-bounty/%s/close' % vb3, {}, sp); c3, r3 = call('verify-bounty/%s/close' % vb3, {}, dn)
+check('a promise nobody has verified under can be taken back, by whoever made it', c == 200 and c2 == 403 and c3 == 200 and r3['removed'] is True and call('case/' + msid)[1]['verify'] == [], [c, c2, r3])
+check('no address is given away in any of it', not any('@' in json.dumps(call(x)[1]) for x in ('case/' + vsid, 'verify-bounties', 'activity')) and '@' not in json.dumps(call('case/' + vsid, token=solver)[1]['verify']), '')
+
 # ---- the name an account shows is its own to choose, and changing it changes it on everything posted before
 everywhere = lambda: json.dumps([call(x)[1] for x in ('solutions', 'activity', 'working', 'leaderboard', 'cases', 'members', 'case/' + esid, 'case/' + msid, 'member/' + luid, 'working?target=' + MT, 'bounty/' + bid)], ensure_ascii=False)
 c, r = call('profile', {'name': 'Pen Name'}, own); check('an account changes the name it shows', c == 200 and r['user']['name'] == 'Pen Name' and r['user']['google_name'] == who['name'], r.get('user', r))

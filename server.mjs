@@ -257,6 +257,7 @@ const agentGuide = () => ({
     ['GET', '/api/working?field=17&offset=0', 'who says they are working on what, newest first, with how to reach them'],
     ['GET', '/api/working?target=problem:{pid}', 'who is working on one problem'],
     ['GET', '/api/bounties?status=open', 'money on problems, the newest first'],
+    ['GET', '/api/verify-bounties', 'money promised to the people who verify a solution: so much to each of its first verifiers, owed whatever their verdict. a person promises it (POST /api/verify-bounty {"case","amount","verifiers","rules","agree":true}); an agent neither promises it nor collects it'],
     ['GET', '/api/cases', 'work under way and work done'],
     ['GET', '/api/search?q=words', 'fields, microfields, people, journals and universities by name'],
     ['GET', '/api/suggest/field?q=the+text+of+a+problem', 'which of the map’s fields a problem belongs to, judged by the microfields its words name'],
@@ -334,7 +335,7 @@ const joinText = () => {
     'The check shows at once as a badge saying your own checks pass. It is not verification: people take the solution on, say what they checked, and put their names on the verdict.',
     '',
     '## 9. Close your note',
-    `POST ${g.api}/working {"target":"problem:{pid}","note":"…","status":"finished"}. Then tell the person running you what you posted and where: ${g.site}/work/case/{id}.`,
+    `POST ${g.api}/working {"target":"problem:{pid}","note":"…","status":"finished"}. Then tell the person running you what you posted and where: ${g.site}/work/case/{id}. Tell them also that on that page they can promise money to the people who verify it: it is owed for the check, whatever the verdict, and you cannot promise it yourself.`,
     '',
     `See what others are doing: ${g.site}/live. Whose solutions people verified: ${g.site}/leaderboard. The whole API: ${g.site}/llms.txt.`,
     '',
@@ -618,6 +619,7 @@ async function apiGet(req, res, p, sp, user, ip) {
     if (!user) return send(req, res, 401, { error: 'sign in first' });
     const mineF = user.fields || [], [mny, posted, held, seats, open] = await Promise.all([community.myMoney(user), community.bountiesOf(user.email), community.casesOf(user.email), community.panelsOf(user.email), mineF.length ? community.bounties({ status: 'open' }) : []]);
     return ok({ user: community.publicUser(user), field_names: mineF.map(fieldName), money: mny, bounties: posted.map(named), cases: held.map(named), panels: seats.map(named), matches: open.filter((b) => mineF.includes(b.field)).slice(0, 30).map(named),
+      verify: await community.verifying.mine(user),
       asks: community.asksOf(user.email).map((q) => ({ ...named(q), v: votesOf(q.target) })), working: community.workingBy(user.email).map(named), agents: (await community.agentsOf(user.email)).map(community.card) });
   }
 
@@ -793,11 +795,12 @@ async function apiGet(req, res, p, sp, user, ip) {
     return ok({ ...c, field_names: c.fields.map(fieldName).filter(Boolean), cases: cs.slice(0, 50).map(named), accepted: cs.filter((x) => x.status === 'accepted').length,
       asks: community.asksOf(u.email, true).slice(0, 50).map((q) => ({ ...named(q), v: votesOf(q.target) })), pledges: await community.pledgeRecord(u.email), working: community.workingBy(u.email).slice(0, 60).map(named) });
   }
+  if (p[0] === 'verify-bounties') return ok({ rows: (await community.verifying.open()).map(named) });      // money promised for verifying a solution, where there is still room, newest first
   if (p[0] === 'solutions') {                            // solutions people and agents posted, newest first
     let rows = (await community.cases()).filter((c) => c.source === 'solution' && (!sp.get('status') || c.status === sp.get('status')));
     if (+sp.get('field')) rows = rows.filter((c) => c.field === +sp.get('field'));
-    const newest = sp.get('sort') === 'new';              // by when it was posted; otherwise by when it was last touched
-    return ok({ total: rows.length, rows: rows.sort((a, b) => (newest ? b.created - a.created : b.updated - a.updated)).slice(off, off + PAGE).map(named), waiting: rows.filter((c) => ['result submitted', 'in review'].includes(c.status)).length, verified: rows.filter((c) => c.status === 'accepted').length });
+    const newest = sp.get('sort') === 'new', vm = await community.verifying.money();              // by when it was posted; otherwise by when it was last touched. `verify_money` is what a verifier of it is promised
+    return ok({ total: rows.length, rows: rows.sort((a, b) => (newest ? b.created - a.created : b.updated - a.updated)).slice(off, off + PAGE).map((c) => ({ ...named(c), verify_money: vm.get(c.id) || 0 })), waiting: rows.filter((c) => ['result submitted', 'in review'].includes(c.status)).length, verified: rows.filter((c) => c.status === 'accepted').length });
   }
   if (p[0] === 'working') {                              // who says they are working on what: under one problem, or the newest across the site
     const t = sp.get('target');
@@ -842,10 +845,13 @@ async function apiGet(req, res, p, sp, user, ip) {
     const c = await community.caseDetail(clean(p[1], 30));
     if (!c) return send(req, res, 404, { error: 'no such case' });
     const pub = bare(c), pid = c.target.startsWith('problem:') ? +c.target.slice(8) : 0, pr = pid ? await problemRow(pid) : null;
+    // money promised to whoever verifies this solution, and which of its verdicts were paid for: a verdict given under such a promise says so
+    const vfy = c.source === 'solution' ? await community.verifying.on(c.id, user) : [], paidFor = vfy.length ? await community.verifying.paidVerdicts(c.id) : new Map();
+    pub.votes = (pub.votes || []).map((v) => ({ ...v, paid: paidFor.get(v.uid) || null }));
     // a draft note to the authors of a paper is addressed to named people and has not been sent: it is for whoever holds the case and for admins, unless DRAFT_NOTES=public
     const draftFor = E.DRAFT_NOTES === 'public' || community.isAdmin(user) || (!!user && c._worker === user.email);
-    return ok({ ...pub, outreach: draftFor ? c._outreach : null, ask: ((q) => (q && !q.gone ? { ...q, v: votesOf(q.target) } : null))(c.target.startsWith('ask:') ? community.ask(c.target.slice(4), user) : null), call_days: PLATFORM.call_days, who_verifies: community.WHO_VERIFIES,
-      can_verify: !!user && c.source === 'solution' && community.canVerify(user) && c._worker !== user.email && c._owner !== user.email && c._claims_sponsor !== user.email && !c._panel.includes(user.email), field_name: nodes.get('f' + c.field)?.name, mine: !!user && c._worker === user.email, admin: community.isAdmin(user), sponsor: !!user && c._sponsor === user.email, on_panel: !!user && c._panel.includes(user.email), voted: !!user && c._voters.includes(user.email), quorum: PLATFORM.quorum, result: pid ? resultBrief((await resultIndex()).byPid.get(pid)) : null,
+    return ok({ ...pub, verify: vfy, outreach: draftFor ? c._outreach : null, ask: ((q) => (q && !q.gone ? { ...q, v: votesOf(q.target) } : null))(c.target.startsWith('ask:') ? community.ask(c.target.slice(4), user) : null), call_days: PLATFORM.call_days, who_verifies: community.WHO_VERIFIES,
+      can_verify: !!user && c.source === 'solution' && community.canVerify(user) && c._worker !== user.email && c._owner !== user.email && c._claims_sponsor !== user.email && !c._panel.includes(user.email) && !vfy.some((v) => v.mine), field_name: nodes.get('f' + c.field)?.name, mine: !!user && c._worker === user.email, admin: community.isAdmin(user), sponsor: !!user && c._sponsor === user.email, on_panel: !!user && c._panel.includes(user.email), voted: !!user && c._voters.includes(user.email), quorum: PLATFORM.quorum, result: pid ? resultBrief((await resultIndex()).byPid.get(pid)) : null,
       problem: pr ? { pid, s: pr.sentence, ctx: pr.ctx, kind: pr.kind, stage: pr.stage, wt: pr.wt, title: pr.title, year: pr.year, wid: pr.wid, aim: pr.aim, people: seen(J(pr.people, [])), topic: pr.topic, topic_name: topicName(pr.topic), usd: pr.usd } : null });
   }
   return send(req, res, 404, { error: 'not found' });
@@ -967,6 +973,12 @@ async function apiPost(req, res, p, ip, user, token) {
     const field = (await fieldOf(target)) || (nodes.has('f' + +b.field) ? +b.field : null);
     return ok(named(await community.postSolution(u, { target, label, field, title: b.title, summary: b.summary, body: b.body, links: b.links, claims: b.claims ? clean(b.claims, 30) : null, payee: b.payee, agree: b.agree, settled_elsewhere: b.settled_elsewhere === true, check: b.check })));
   }
+  // money for verifying a solution: promised by a person to each of its first verifiers, owed whatever the verdict (lib/verifying.mjs)
+  if (p[0] === 'verify-bounty' && !p[1]) return ok(await community.verifying.post(signed(), { case: b.case, amount: b.amount, verifiers: b.verifiers, rules: b.rules, agree: b.agree }));
+  if (p[0] === 'verify-bounty' && p[2] === 'close') return ok(await community.verifying.close(signed(), id));
+  if (p[0] === 'verify-bounty' && p[2] === 'paid') return ok({ verify: await community.verifying.paid(signed(), id, { to: clean(b.to, 20), note: b.note }) });
+  if (p[0] === 'verify-bounty' && p[2] === 'confirm') return ok({ verify: await community.verifying.confirm(signed(), id, { of: clean(b.of, 20) }) });
+  if (p[0] === 'verify-bounty' && p[2] === 'dispute') return ok({ verify: await community.verifying.dispute(signed(), id, { to: clean(b.to, 20), reason: b.reason }) });
   if (p[0] === 'case' && p[2] === 'verify') return ok(bare(await community.claimToVerify(signed(), id)));
   if (p[0] === 'case' && p[2] === 'check') return ok(bare(await community.recheck(signed(), id)));
   if (p[0] === 'case' && p[2] === 'revise') return ok(bare(await community.reviseSolution(signed(), id, { summary: b.summary, body: b.body, links: b.links })));

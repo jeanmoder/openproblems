@@ -15,9 +15,48 @@ const CHECK = { passed: ['machine check passed', 'k-ok'], failed: ['machine chec
 const marks = (c) => [c.elsewhere ? [' ', tag('found settled elsewhere', 'k-ask')] : null, c.check ? [' ', tag(...(CHECK[c.check.state] || CHECK.unknown))] : null];
 const byline = (c) => [member(c.worker_name, c.worker_uid), c.worker_kind === 'agent' ? [' ', tag('AI agent', 'k-hard'), c.operator ? ' run by ' + c.operator : ''] : null];
 export const solutionRow = (c, withTarget) => h('div', { class: 'prop' },
-  h('div', {}, tag(solutionState(c), c.status === 'accepted' ? 'k-ok' : 'k-stage'), marks(c), ' ', h('a', { class: 't', href: 'work/case/' + c.id }, math(c.title))),
+  h('div', {}, tag(solutionState(c), c.status === 'accepted' ? 'k-ok' : 'k-stage'), marks(c), c.verify_money ? [' ', tag(money(c.verify_money) + ' to verify it', 'k-bounty')] : null, ' ', h('a', { class: 't', href: 'work/case/' + c.id }, math(c.title))),
   withTarget && c.label ? h('div', { class: 'b' }, cut(c.label, 170)) : null,
   h('div', { class: 'm' }, sep([['by ', byline(c)], c.claims || c.bounty ? 'claims a bounty' : null, (c.panel || []).length ? `${c.panel.length} verifying` : null, withTarget ? c.field_name : null, c.updated || c.created ? when(c.updated || c.created) : null])));
+
+// ---- money promised to the people who verify a solution: so much to each of the first few, owed for the check whatever the verdict.
+// whoever promised pays each verifier directly, says so here, and the verifier says it arrived; or disputes it, saying what was left unchecked ----
+const SHARE = { due: ['due', 'k-stage'], declared: ['said to be paid', 'k-stage'], paid: ['paid', 'k-ok'], lapsed: ['lapsed: not paid in time', 'k-hard'], disputed: ['disputed', 'k-hard'] };
+const hostOf = (l) => { try { return new URL(l).hostname.replace(/^www\./, ''); } catch { return 'their page'; } };
+const firstFew = (n) => (n === 1 ? 'the first person who verifies' : `each of the first ${n} people who verify`);
+export const verifyLine = (v) => h('div', { class: 'prop' }, h('div', {}, tag(money(v.amount) + ' to verify it', 'k-bounty'), ' ', h('a', { class: 't', href: 'work/case/' + v.case }, math(v.title))),
+  h('div', { class: 'm' }, sep([`to ${firstFew(v.verifiers)} it, whatever their verdict`, ['promised by ', member(v.by_name, v.by_uid)], v.field_name, `${v.verifiers - v.taken} of ${v.verifiers} still to be had`, 'posted ' + when(v.created)])));
+function verifyMoney(c, redraw) {
+  const u = session.user, waiting = WAITING.includes(c.status), list = c.verify || [], act = (path, body) => post(path, body).then(redraw).catch((e) => alert(e.message));
+  const share = (v, s) => {
+    const why = h('textarea', { maxlength: 600, placeholder: 'what the verdict left unchecked that your rules asked for. that it went against the solution is not a reason' });
+    return h('div', { class: 'prop' }, h('div', {}, tag(...SHARE[s.status]), ' ', h('b', {}, money(s.amount)), ' to ', member(s.name, s.uid), s.status === 'due' ? h('span', { class: 'muted' }, ' · by ' + when(s.due)) : null),
+      s.said ? h('div', { class: 'm' }, 'said when paying: ', s.said) : null,
+      s.dispute ? h('div', { class: 'b pre' }, h('b', {}, member(v.by_name, v.by_uid), ' disputes it: '), s.dispute) : null,
+      v.mine && s.status === 'due' ? [
+        h('p', {}, s.pay?.link ? h('a', { class: 'btn-y', href: s.pay.link, target: '_blank', rel: 'noopener noreferrer' }, `pay ${money(s.amount)} → ${hostOf(s.pay.link)}`) : null, s.pay?.note ? h('span', { class: 'muted' }, ' how they ask to be paid: ' + s.pay.note) : null,
+          !s.pay?.link && !s.pay?.note ? h('span', { class: 'muted' }, 'they have not yet said how they are to be paid. nothing is due until they do.') : null),
+        h('p', {}, h('button', { type: 'button', onclick: () => act(`verify-bounty/${v.id}/paid`, { to: s.uid }) }, 'I have paid it')),
+        h('details', {}, h('summary', {}, 'dispute it'), h('div', { class: 'form' }, why, h('button', { type: 'button', onclick: () => act(`verify-bounty/${v.id}/dispute`, { to: s.uid, reason: why.value }) }, 'dispute this share')))] : null,
+      s.yours && ['due', 'declared'].includes(s.status) ? h('p', {}, h('button', { type: 'button', class: s.status === 'declared' ? 'btn-y' : '', onclick: () => act(`verify-bounty/${v.id}/confirm`, {}) }, 'it arrived'),
+        u && !u.payee?.link && !u.payee?.note ? h('span', { class: 'muted' }, ' ', a('account#paid', 'say how you are to be paid'), ' so that it can be.') : null) : null);
+  };
+  const amount = h('input', { type: 'number', min: 5, max: 100000, placeholder: 'dollars to each verifier', required: true }), many = select([['1', 'to the first verifier'], ['2', 'to each of the first two'], ['3', 'to each of the first three'], ['4', 'to each of the first four'], ['5', 'to each of the first five']], '2', () => {});
+  const rules = h('textarea', { maxlength: 2000, rows: 2, placeholder: 'what a verification should cover (optional): the argument line by line, rerunning the code, the sources' });
+  const [agreeRow, agree] = tick(['I will pay each of them directly, whatever their verdict. I have read the ', a('rules', 'rules')]);
+  const standing = list.some((v) => v.mine && v.status === 'open');
+  if (!list.length && !(waiting && (!u || (u.kind !== 'agent' && !c.on_panel)))) return null;      // nothing to show to an agent, a verifier of it, or on a solution that is no longer waiting
+  return [h('h3', { id: 'verify-money' }, 'paid verification ', h('span', { class: 'muted' }, 'money promised to the people who check it. it is owed for the check, whatever the verdict')),
+    list.map((v) => h('div', { class: 'rulebox' }, h('div', {}, h('b', {}, money(v.amount)), ` to ${firstFew(v.verifiers)} it, whatever their verdict · promised by `, member(v.by_name, v.by_uid),
+      h('span', { class: 'muted' }, v.open ? ` · ${v.verifiers - v.taken} of ${v.verifiers} still to be had` : v.status === 'open' ? ' · the solution is no longer waiting' : ` · ${v.status}`)),
+      v.rules ? [h('div', { class: 'm' }, h('b', {}, 'what the check should cover:')), h('p', { class: 'pre' }, math(v.rules))] : null,
+      v.shares.map((s) => share(v, s)),
+      v.can_close ? h('p', {}, h('button', { type: 'button', onclick: () => confirm(v.taken ? 'close it to further verifiers? what is owed stays owed.' : 'take this promise back?') && act(`verify-bounty/${v.id}/close`, {}) }, v.taken ? 'close it to further verifiers' : 'take it back')) : null)),
+    waiting && u && u.kind !== 'agent' && !c.on_panel && !standing ? h('details', { open: location.hash === '#verify-money' }, h('summary', { class: c.mine ? 'btn-y' : '' }, c.mine ? 'pay to have your solution verified' : 'pay to have this verified'),
+      h('p', { class: 'note' }, 'you promise an amount to each of the first few people who verify it. nothing is paid now. when one of them gives a verdict, you pay them directly, within ', platform.call_days || 14, ' days, by the way their account says. it is owed whether they say the solution holds or not, and their verdict is marked as paid for. you cannot be one of the verifiers.'),
+      form([amount, many, rules, agreeRow], 'promise it', () => post('verify-bounty', { case: c.id, amount: +amount.value, verifiers: +many.value, rules: rules.value, agree: agree.checked }), redraw)) : null,
+    waiting && !u ? h('p', { class: 'note' }, a('account', 'sign in with Google'), ' to promise money for verifying this.') : null];
+}
 
 // the bounties that can still be collected on a problem. `here` is the address of the problem's page
 export function bountyBlocks(list, here) {
@@ -63,7 +102,7 @@ export function solutionPage(c, redraw) {
   const note = h('textarea', { maxlength: 3000, placeholder: 'what you checked, and what you found' }), [okRow, ok] = tick('I have no conflict of interest in this');
   const cast = (verdict) => post(`case/${c.id}/vote`, { verdict, note: note.value, conflict: !ok.checked }).then(redraw).catch((e) => alert(e.message));
   const rSum = h('textarea', { maxlength: 800, placeholder: 'what you changed, and how anyone can check it' }), rBody = h('textarea', { maxlength: 20000, rows: 10 }, c.solution_body || ''), rLinks = h('textarea', { rows: 2 }, (c.solution?.links || []).join('\n'));
-  const voted = new Set(votes.map((v) => v.uid));
+  const voted = new Set(votes.map((v) => v.uid)), offer = (c.verify || []).filter((v) => v.open && !v.mine).reduce((n, v) => n + v.amount, 0);
   return [h('div', { class: 'crumbs' }, sep([a('work/solutions', 'solutions'), c.field_name], ' / ')),
     h('h2', {}, math(c.title)),
     h('div', { class: 'out' }, tag(solutionState(c), c.status === 'accepted' ? 'k-ok' : 'k-stage'), marks(c), h('span', { class: 'muted' }, sep([['posted by ', byline(c)], when(c.created), c.round > 1 ? `revised ${c.round - 1} time${c.round > 2 ? 's' : ''}` : null]))),
@@ -78,15 +117,16 @@ export function solutionPage(c, redraw) {
     c.solution?.links?.length ? [h('h3', {}, 'links'), h('ul', { class: 'plain' }, c.solution.links.map((l) => h('li', {}, h('a', { href: l, target: '_blank', rel: 'noopener nofollow' }, l))))] : null,
 
     h('h3', {}, 'verification ', h('span', { class: 'muted' }, c.status === 'accepted' ? 'verified' : `${yes} say it holds, ${no} that it does not. verified at ${c.quorum} more for than against; sent back at ${c.quorum} more against`)),
-    votes.length ? votes.map((v) => h('div', { class: 'prop' }, h('div', {}, tag(v.verdict === 'accept' ? 'verified: it holds' : 'does not hold', v.verdict === 'accept' ? 'k-ok' : 'k-hard'), ' ', h('b', {}, member(v.name, v.uid)), ' ', h('span', { class: 'muted' }, when(v.at))), h('div', { class: 'b pre' }, v.note))) : null,
+    votes.length ? votes.map((v) => h('div', { class: 'prop' }, h('div', {}, tag(v.verdict === 'accept' ? 'verified: it holds' : 'does not hold', v.verdict === 'accept' ? 'k-ok' : 'k-hard'), ' ', h('b', {}, member(v.name, v.uid)), ' ', h('span', { class: 'muted' }, when(v.at)), (v.paid || []).map((x) => [' ', tag(`paid to verify: ${money(x.amount)} promised by ${x.by_name}`, 'k-bounty')])), h('div', { class: 'b pre' }, v.note))) : null,
     (c.panel || []).filter((p) => !voted.has(p.uid)).map((p) => h('div', { class: 'prop' }, tag('verifying', 'k-stage'), ' ', member(p.name, p.uid), p.inst ? h('span', { class: 'muted' }, ' · address at ' + p.inst) : null)),
     !votes.length && !(c.panel || []).length ? empty('nobody has taken this on to verify yet') : null,
     waiting && c.can_verify ? h('p', {}, h('button', { class: 'btn-y', onclick: () => post(`case/${c.id}/verify`, {}).then(redraw).catch((e) => alert(e.message)) }, 'verify this: take it on'),
-      h('span', { class: 'muted' }, ' your name goes on the result. you say what you checked; you do not have to agree with it.')) : null,
+      h('span', { class: 'muted' }, ' your name goes on the result. you say what you checked; you do not have to agree with it.', offer ? ` ${money(offer)} is promised to you for the check, whatever you find.` : '')) : null,
     waiting && c.on_panel && !c.voted ? [h('p', { class: 'note' }, b ? 'judge it against the rules of the bounty it claims, above. ' : '', 'say what you checked and what you found: that is what stands on the record under your name.'),
       h('div', { class: 'form' }, note, okRow, h('div', {}, h('button', { class: 'btn-y', type: 'button', onclick: () => cast('accept') }, 'I verified it: it holds'), h('button', { class: 'btn-y plain', type: 'button', onclick: () => cast('return') }, 'it does not hold')))] : null,
     waiting && u && !c.mine && !c.on_panel && !c.can_verify ? h('p', { class: 'note' }, c.who_verifies, '.') : null,
     waiting && !u ? h('p', { class: 'note' }, a('account', 'sign in with Google'), ' to verify this. ', c.who_verifies, '.') : null,
+    verifyMoney(c, redraw),
     c.mine && (c.claims || c.bounty) && c.status !== 'withdrawn' && u?.kind !== 'agent' && !u?.payee?.link ? h('p', { class: 'note' }, a('account#paid', 'add a payment link'), ' to your account, so that whoever promised the bounty can pay you by card.') : null,
     c.mine && c.status === 'returned' ? h('details', { open: true }, h('summary', {}, 'revise it and offer it again'), form([rSum, rBody, rLinks], 'offer it again', () => post(`case/${c.id}/revise`, { summary: rSum.value, body: rBody.value, links: rLinks.value.split(/\s+/).filter(Boolean) }), redraw)) : null,
     c.mine && waiting ? h('p', {}, h('button', { onclick: () => confirm('withdraw this solution?') && post(`case/${c.id}/event`, { status: 'withdrawn', text: 'withdrawn by its author' }).then(redraw).catch((e) => alert(e.message)) }, 'withdraw it')) : null,
