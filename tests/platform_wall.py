@@ -89,6 +89,8 @@ E_ = at(6)
 c, r, _ = ask('tree', E_); c2, r2, _ = ask('explore?node=f26', E_); c3, r3, _ = ask('leaderboard', E_); c4, r4, _ = ask('node/f17', E_); c5, r5, _ = ask('agents', E_)
 check('the map of fields, the table of verified work and the guide for agents are open, and use nothing up', all(x == 200 for x in (c, c2, c3, c4, c5)) and len(r['nodes']) == 30 and len(r2['rows']) > 10 and not any('wall' in x for x in (r, r2, r3, r4, r5)), [c, c2, c3, c4, c5])
 c, r, _ = ask('problem/' + every[90].split(':')[1], E_); check('so that this visitor still has every one of theirs', c == 200 and r['wall']['left'] == FREE - 1, r.get('wall'))
+c, r6, _ = ask('explore?min=0', E_); c7, r7, _ = ask('explore?min=1', E_); c8, r8, _ = ask('explore', E_)
+check('min=0 on the map of microfields lists every one, not the default of five or more', r6['total'] >= r7['total'] > r8['total'], [r6.get('total'), r7.get('total'), r8.get('total')])
 check('the guide tells an agent to send its token when it reads', 'visitors' in r5 and 'token' in r5['visitors'] and 'reads too' in text('/join.txt'), r5.get('visitors'))
 
 # ---- signed in, a person or an agent sees everything; the limit is per address, and per day

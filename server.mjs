@@ -517,7 +517,7 @@ async function nodeSection(n, sec, sp, off) {
 const EXPLORE_SORT = { problems: 'n_prob', open: 'n_open', desk: 'n_desk', growth: '(w24 + w25 + 5.0) / (w21 + w22 + 5.0)', papers: 'w25', described: 'usd_desc', running: 'usd_active', traced: 'usd_traced',
   neglect: 'n_prob / greatest(coalesce(usd_active, 0) / 1e6, 0.05)', impact: 'fwci' };
 async function explore(sp, off) {
-  const n = nodes.get(sp.get('node') || ''), where = ['n_prob >= ?'], args = [Math.max(0, +sp.get('min') || 5)];
+  const n = nodes.get(sp.get('node') || ''), where = ['n_prob >= ?'], args = [Number.isNaN(parseFloat(sp.get('min'))) ? 5 : Math.max(0, parseFloat(sp.get('min')))];
   if (n) { where.push(`${['domain', 'field', 'subfield', 'topic'][n.level]} = ?`); args.push(+n.id.slice(1)); }
   if (sp.get('desk') === '1') where.push('n_desk >= 3');
   if (sp.get('unfunded') === '1') where.push('coalesce(usd_active, 0) = 0');
