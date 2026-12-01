@@ -1,6 +1,6 @@
 // money, where everyone can see it: a bounty and who put up what, paying, an award, the fund's own ledger; and the people with accounts.
 // the admin page at the end is where a person records what happened outside the site: a transfer arrived, an award was paid.
-import { h, api, post, a, ext, full, money, when, sep, row, head, empty, tag, select, lazy, query, setQuery, session, go, tint, targetHref, platform, BOUNTY_KIND, BOUNTY_NOTE, PLEDGE_NOTE, ACCOUNT_KIND, roleTags, checked, bountyLine, bountyMoney, math, proto, member, tick, payeeEditor, PAYEE_NOTE, askCard } from '../ui.js';
+import { h, api, post, a, ext, full, money, when, sep, row, head, empty, tag, select, lazy, query, setQuery, session, go, tint, targetHref, platform, BOUNTY_KIND, BOUNTY_NOTE, PLEDGE_NOTE, ACCOUNT_KIND, roleTags, checked, bountyLine, bountyMoney, math, proto, member, tick, payeeEditor, PAYEE_NOTE, askCard, signInToView, none } from '../ui.js';
 import { signInFirst, form } from './social.js';
 import { workingRow } from './working.js';
 import { solutionRow } from './solutions.js';
@@ -200,9 +200,10 @@ export async function memberPage(uid) {
     u.bio ? h('p', { class: 'pre' }, u.bio) : null,
     u.skills ? [h('h3', {}, 'what they do'), h('p', { class: 'pre' }, u.skills), u.availability ? h('div', { class: 'm' }, u.availability) : null] : null,
     u.field_names.length ? [h('h3', {}, 'fields'), h('p', {}, u.field_names.join(' · '))] : null,
-    u.working?.length ? [h('h3', {}, 'working on'), u.working.map((x) => workingRow(x, true))] : null,
+    u.working?.length ? [h('h3', {}, 'working on'), u.working.map((x) => workingRow(x, true)), u.working.wall ? signInToView(u.working.wall, true) : null] : u.working?.wall ? [h('h3', {}, 'working on'), signInToView(u.working.wall, false)] : null,
     h('h3', {}, 'cases ', h('span', { class: 'muted' }, u.accepted ? `${full(u.accepted)} accepted` : 'none accepted yet')),
-    u.cases.length ? u.cases.map((c) => h('div', { class: 'prop' }, tag(c.status, 'k-stage'), a('work/case/' + c.id, math(c.title)), h('span', { class: 'num' }, sep([c.field_name, when(c.updated)]).length ? [' · ', sep([c.field_name, when(c.updated)])] : null))) : empty('no cases yet'),
+    u.cases.length ? u.cases.map((c) => h('div', { class: 'prop' }, tag(c.status, 'k-stage'), a('work/case/' + c.id, math(c.title)), h('span', { class: 'num' }, sep([c.field_name, when(c.updated)]).length ? [' · ', sep([c.field_name, when(c.updated)])] : null))) : none(u.cases, 'no cases yet'),
+    u.cases.length && u.cases.wall ? signInToView(u.cases.wall, true) : null,
     u.asks?.length ? [h('h3', {}, 'problems they submitted'), u.asks.map(askCard)] : null,
     u.pledges && u.pledges.standing + u.pledges.called + u.pledges.honoured + u.pledges.lapsed + (u.pledges.disputed || 0) ? [h('h3', {}, 'promises ', h('span', { class: 'muted' }, 'to pay when a solution is verified')),
       h('p', {}, sep([u.pledges.standing ? `${full(u.pledges.standing)} standing` : null, u.pledges.called ? `${full(u.pledges.called)} called and due` : null, u.pledges.honoured ? `${full(u.pledges.honoured)} honoured` : null, u.pledges.lapsed ? h('b', {}, `${full(u.pledges.lapsed)} called and left unpaid`) : null, u.pledges.disputed ? h('b', {}, `${full(u.pledges.disputed)} disputed`) : null]))] : null,

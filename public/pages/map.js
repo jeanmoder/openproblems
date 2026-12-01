@@ -1,6 +1,6 @@
 // the map: home, a node of the tree with its sections, a microfield, a single open problem, a person, and the explorer
 import { h, api, post, a, nm, ext, full, short, usd, times, country, when, LEVEL, CHILD, growth, sep, row, head, empty, tag, voteBtn, problemCard, askCard, copyBox, math, paperLine, journalRow, uniRow, activeRow, awardRow, callRow,
-  yearBars, pager, lazy, tabs, crumbBar, tint, kv, select, query, setQuery, kwHref, peopleLine, session, resultLine, money, go, platform, BOUNTY_KIND, BOUNTY_NOTE, tick, payeeEditor, PAYEE_NOTE } from '../ui.js';
+  yearBars, pager, lazy, tabs, crumbBar, tint, kv, select, query, setQuery, kwHref, peopleLine, session, resultLine, money, go, platform, BOUNTY_KIND, BOUNTY_NOTE, tick, payeeEditor, PAYEE_NOTE, signInToView, none } from '../ui.js';
 import { aboutBlock, reviewBlock, signInFirst, form, field } from './social.js';
 import { workForms } from './forms.js';
 import { problemWork, problemButtons } from './onproblem.js';
@@ -69,7 +69,7 @@ function problemsTab(n) {
       h('label', {}, h('input', { type: 'checkbox', checked: f.funded, onchange: (e) => setQuery('funded', e.target.checked ? '1' : '') }), ' with traced funding'),
       filtered ? a(`n/${n.id}/problems`, 'clear') : null),
     // one list: the problems with an open bounty come first, then the ones people posted themselves, then the map's own
-    topic ? pager((off) => api(`node/${n.id}/s/problems?${qs}&offset=${seen}`).then((r) => { seen += r.rows.length; return [...(off ? [] : r.lead || []), ...r.rows]; }), card, null, 'no problem matches', false)
+    topic ? pager((off) => api(`node/${n.id}/s/problems?${qs}&offset=${seen}`).then((r) => { seen += r.rows.length; const all = [...(off ? [] : r.lead || []), ...r.rows]; all.wall = (r.lead?.wall || 0) + (r.rows.wall || 0); return all; }), card, null, 'no problem matches', false)
       : lazy(api(`node/${n.id}/s/problems`), (r) => { const lead = (r.lead || []).filter((p) => (p.ask ? !filtered : pass(p))), rows = (r.rows || []).filter(pass);
         return [filtered ? h('p', { class: 'note' }, `${rows.length} of the leading ${r.rows.length} match. open a topic for its full list.`) : null, lead.length + rows.length ? [...lead, ...rows].map((p) => card(p, { topic: true })) : empty('none of the leading problems match')]; }));
 }
@@ -129,7 +129,7 @@ export async function node(id, tab) {
 export async function keyword(slug) {
   const k = await api('kw/' + encodeURIComponent(slug));
   tint(k.crumbs);
-  const sp = query(), fk = sp.get('kind') || '', probs = (k.problems || []).filter((p) => !fk || p.kind === fk), kinds = [...new Set((k.problems || []).map((p) => p.kind))];
+  const sp = query(), fk = sp.get('kind') || '', probs = Object.assign((k.problems || []).filter((p) => !fk || p.kind === fk), { wall: k.problems?.wall || 0 }), kinds = [...new Set((k.problems || []).map((p) => p.kind))];
   return [
     k.crumbs.length ? crumbBar(k.crumbs, 'microfield') : h('div', { class: 'crumbs' }, 'cross-cutting term · used across many topics, so it has no one place in the tree'),
     h('h2', {}, k.name),
@@ -148,7 +148,7 @@ export async function keyword(slug) {
     k.calls?.length ? [h('h3', {}, 'open calls that name it'), h('ul', { class: 'rows' }, k.calls.map(callRow))] : null,
     h('h3', {}, 'open problems ', h('span', { class: 'muted' }, 'stated on papers here, most significant first')),
     kinds.length > 1 ? h('div', { class: 'chips' }, kinds.map((x) => h('a', { class: 'chip' + (fk === x ? ' on' : ''), href: kwHref(k.slug) + (fk === x ? '' : '?kind=' + encodeURIComponent(x)) }, x))) : null,
-    probs.length ? probs.map((p) => problemCard(p)) : empty('no paper here states one in its abstract yet — post the first below'),
+    probs.length ? [probs.map((p) => problemCard(p)), probs.wall ? signInToView(probs.wall, true) : null] : none(probs, 'no paper here states one in its abstract yet — post the first below'),
     k.questions?.length ? [h('h3', {}, 'research questions ', h('span', { class: 'muted' }, 'as the authors posed them in titles, since 2022')), k.questions.map((g) => h('div', { class: 'prop' }, h('div', { class: 'b' }, math(g.title)), paperLine({ ...g, title: 'paper' })))] : null,
     k.dirs?.length ? [h('h3', {}, 'directions ', h('span', { class: 'muted' }, 'what it is being combined with, by momentum')), h('ul', { class: 'rows' }, head('theme', 'growth'), k.dirs.map((d) => row(nm(kwHref(d.slug), d.name),
       h('span', { class: 'sub' }, `${full(d.w21 + d.w22)} joint papers in 2021–22 → ${full(d.w24 + d.w25)} in 2024–25`), h('span', { class: 'num' }, growth(d)))))] : null,
@@ -221,7 +221,7 @@ export async function person(id) {
     p.recent ? [h('h3', {}, 'working on now ', h('span', { class: 'muted' }, `${full(p.recent.n)} works since 2023, ${full(p.recent.preprints)} of them preprints`)),
       p.recent.kws?.length ? h('p', {}, p.recent.kws.join(' · ')) : null,
       p.recent.latest.map((w) => h('div', { class: 'prop' }, h('div', { class: 'm' }, h('a', { href: 'https://openalex.org/W' + w.wid, target: '_blank', rel: 'noopener' }, math(w.title)), ' · ', sep([w.type, w.year])), w.aim && h('div', { class: 'b' }, math(w.aim))))] : null,
-    p.problems?.length ? [h('h3', {}, 'open problems on their papers ', h('span', { class: 'muted' }, `${full(p.n_prob)} in all; the most significant`)), p.problems.map((x) => h('div', { class: 'prop' }, h('div', { class: 'b' }, tag(x.kind), x.stage !== 'stated' && tag(x.stage, 'k-stage'), a('q/' + x.pid, x.s)), h('div', { class: 'm' }, sep([x.title, x.year]))))] : null,
+    p.problems?.length ? [h('h3', {}, 'open problems on their papers ', h('span', { class: 'muted' }, `${full(p.n_prob)} in all; the most significant`)), p.problems.map((x) => h('div', { class: 'prop' }, h('div', { class: 'b' }, tag(x.kind), x.stage !== 'stated' && tag(x.stage, 'k-stage'), a('q/' + x.pid, x.s)), h('div', { class: 'm' }, sep([x.title, x.year])))), p.problems.wall ? signInToView(p.problems.wall, true) : null] : p.problems?.wall ? [h('h3', {}, 'open problems on their papers'), signInToView(p.problems.wall, false)] : null,
     p.awards?.length ? [h('h3', {}, 'awards held as lead ', h('span', { class: 'muted' }, `${full(p.n_awards)} on record${p.award_usd > 0 ? ', ' + usd(p.award_usd) + ' declared' : ''} · matched by name and institution where the award has no ORCID`)), p.awards.map((w) => awardRow(w))] : null,
     p.topics?.length ? [h('h3', {}, 'topics ', h('span', { class: 'muted' }, 'by works')), h('ul', { class: 'rows', style: 'max-width:620px' }, p.topics.map((t) => row(nm('n/' + t.id, t.name), h('span', { class: 'num' }, full(t.n)))))] : null,
     h('h3', {}, 'is this you?'),

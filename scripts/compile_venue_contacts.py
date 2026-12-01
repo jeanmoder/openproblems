@@ -6,6 +6,7 @@ Network dependencies: aiohttp, certifi. Results and evidence stay in docs/outrea
 import argparse
 import asyncio
 import collections
+from concurrent.futures import ThreadPoolExecutor
 import csv
 import hashlib
 import html
@@ -30,7 +31,7 @@ ROLE = re.compile(r'editor|journal|secretar|conference|^info(?:[._-]|$)|^contact
 BAD = re.compile(r'noreply|no-reply|privacy|copyright|permission|reprint|advert|marketing|sales|subscribe|subscription|webmaster|abuse|support|example|sentry|wixpress|email\.com$|domain\.com$', re.I)
 CONTACT = re.compile(r'contact|editorial.?office|secretariat|kontakt|contato|contacto|ileti[sş]im', re.I)
 GENERIC = set('the a an of and for in on at to international journal review research science sciences proceedings conference annual society association transactions letters european american british advances studies de la le der und des'.split())
-ARCHIVE = ('jstor.org', 'books.google.', 'ci.nii.ac.jp', 'search.proquest.', 'worldcat.org', 'issn.org', 'catalog.', 'catalogue.', 'dblp.org')
+ARCHIVE = ('jstor.org', 'books.google.', 'ci.nii.ac.jp', 'search.proquest.', 'worldcat.org', 'issn.org', 'catalog.', 'catalogue.', 'dblp.org', 'archive.org', 'archive-it.org')
 
 
 def norm(value):
@@ -141,7 +142,7 @@ def extract(page, url):
     # Decode common published obfuscations without constructing guessed addresses.
     decoded = re.sub(r'\s*[\[(]\s*at\s*[\])]\s*', '@', visible, flags=re.I)
     decoded = re.sub(r'\s*[\[(]\s*dot\s*[\])]\s*', '.', decoded, flags=re.I)
-    emails = sorted(set(x.lower().strip('.') for x in EMAIL.findall(decoded) + page.mailtos))
+    emails = sorted(set(x.lower().strip('.').lstrip('/') for x in EMAIL.findall(decoded) + page.mailtos))
     out = []
     for email in emails:
         local, domain = email.split('@', 1)
@@ -161,6 +162,14 @@ class Crawl:
         self.last = collections.defaultdict(float)
         self.failures = collections.Counter()
         self.host_block = {}
+        for previous in results().values():
+            h = urlsplit(previous.get('final_url') or previous['homepage']).hostname
+            if previous['status'] in ('dns_or_certificate_error', 'browser_challenge', 'http_429'):
+                self.host_block[h] = previous['status']
+            elif previous['status'] in ('http_401', 'http_403'):
+                self.failures[h] += 1
+                if self.failures[h] >= 2:
+                    self.host_block[h] = previous['status']
         self.count = 0
         self.requests = 0
         self.started = time.monotonic()
@@ -226,7 +235,7 @@ class Crawl:
             return record
         to_visit = []
         p = first['page']
-        record['identity_text'] = (p.title + ' ' + p.text)[:60000]
+        record['identity_text'] = (p.title + ' ' + p.text)[:14000]
         # Only follow contact links actually present on the linked site.
         for href, label in p.links:
             target = urlnorm(urljoin(first['url'], href))
@@ -252,12 +261,20 @@ class Crawl:
             record['pages'].append({'url': result['url'], 'title': page.title, 'sha256': result['sha256']})
             record['candidates'].extend(extract(page, result['url']))
             if result is not first:
-                record['identity_text'] += ' ' + (page.title + ' ' + page.text)[:30000]
+                record['identity_text'] += ' ' + (page.title + ' ' + page.text)[:8000]
         record['status'] = 'public_email_candidates' if record['candidates'] else 'no_public_email_found'
+        if not record['candidates']:
+            record['identity_text'] = record['identity_text'][:1000]
         # Retain just the text needed to check title identity and the published addresses.
         return record
 
     async def run(self, jobs):
+        loop = asyncio.get_running_loop()
+        loop.set_default_executor(ThreadPoolExecutor(max_workers=self.workers))
+        # aiohttp may report a DNS task after its request has already timed out;
+        # the request outcome is retained in the ledger, without a second traceback.
+        loop.set_exception_handler(lambda loop, context: None if isinstance(context.get('exception'), socket.gaierror)
+                                   else loop.default_exception_handler(context))
         queue = asyncio.Queue()
         for job in jobs:
             queue.put_nowait(job)
@@ -311,6 +328,7 @@ def export():
     for item in manual:
         for name in item['names']:
             by_name[norm(name)].append(item)
+    host_venues = collections.Counter(urlsplit(r['url']).hostname for r in rows if r['url'])
     counts = collections.Counter()
     contacts = {}
     fields = ['key', 'name', 'kind', 'publisher', 'homepage', 'source_ref', 'last_year', 'conference_view', 'status', 'email', 'email_source', 'contact_type', 'checked', 'notes']
@@ -323,17 +341,44 @@ def export():
             found = crawled.get(row['url'], {})
             entries = []
             identity = title_match(row['name'], found.get('identity_text', ''))
+            name = norm(row['name'])
+            identity_strong = (len(name) >= 16 and len(name.split()) >= 3
+                               and name in norm(found.get('identity_text', '')[:4000]))
+            acronym = ''.join(w[0] for w in name.split() if w not in {'the', 'of', 'and', 'for', 'in', 'on', 'a', 'an'})
+            automatic = []
+            per_page = collections.Counter(c['source_url'] for c in found.get('candidates', []))
             # Automated extraction is a review queue, never silently upgraded to verification.
             for candidate in found.get('candidates', []):
                 if candidate['role_like']:
                     candidates_writer.writerow({**{k: row[k] for k in ['key', 'name']},
                                                 **{k: candidate[k] for k in ['email', 'source_url', 'title', 'context']},
                                                 'reason': 'title_match_role_address' if identity else 'identity_needs_review'})
+                candidate['email'] = candidate['email'].lstrip('/')
+                local = candidate['email'].split('@')[0]
+                specific = bool(re.search(r'editor|journal|secretar', local)) or (len(acronym) >= 3 and local == acronym)
+                host = urlsplit(candidate['source_url']).hostname or ''
+                own_site = not any(a in host for a in ARCHIVE)
+                directory_safe = (name in norm(candidate['title']) or
+                                  (host_venues[urlsplit(row['url']).hostname] <= 2 and per_page[candidate['source_url']] <= 12) or
+                                  (len(acronym) >= 3 and local == acronym))
+                # A visible title match and a role mailbox are needed. Generic info/contact
+                # on university/publisher sites stays in the review queue.
+                if identity_strong and own_site and specific and directory_safe and (candidate['mailto'] or CONTACT.search(candidate['source_url'])):
+                    automatic.append(dict(email=candidate['email'], names=[row['name']],
+                                          source_url=candidate['source_url'], role='Published editorial/secretariat address (automated match)',
+                                          notes='Address observed on linked website; title and role matched automatically; delivery not tested.'))
             for item in by_name[norm(row['name'])]:
                 entries.append(item)
-                contacts[item['email'].lower()] = item
+            if not entries:
+                entries = list({e['email']: e for e in automatic}.values())[:2]
+            for item in entries:
+                key = item['email'].lower()
+                if key in contacts:
+                    contacts[key]['names'] = sorted(set(contacts[key]['names'] + item['names']))
+                else:
+                    contacts[key] = dict(item)
             if entries:
-                status = 'verified_public_contact'
+                status = 'verified_public_contact' if by_name[norm(row['name'])] else 'public_contact_automated_match'
             elif not row['url']:
                 status = 'no_website_in_dataset'
             else:
@@ -346,14 +391,14 @@ def export():
                              'checked': DATE if found or entries else '',
                              'notes': '; '.join(dict.fromkeys(e.get('notes', '') for e in entries)) or found.get('detail', '')})
     (BASE / 'emails-comma-separated.txt').write_text(', '.join(sorted(contacts)) + '\n')
-    with (BASE / 'verified-contacts.csv').open('w') as f:
+    with (BASE / 'public-contacts-with-sources.csv').open('w') as f:
         writer = csv.DictWriter(f, ['email', 'venues', 'role', 'source_url', 'checked', 'notes'])
         writer.writeheader()
         for email, item in sorted(contacts.items()):
             writer.writerow(dict(email=email, venues='; '.join(item['names']), role=item['role'], source_url=item['source_url'], checked=DATE, notes=item.get('notes', '')))
     summary = dict(date=DATE, catalogue_records=len(rows), source_types=dict(collections.Counter(r['kind'] for r in rows)),
                    unique_homepages=len({r['url'] for r in rows if r['url']}), checked_homepages=len(crawled),
-                   unique_verified_emails=len(contacts), statuses=dict(counts))
+                   unique_public_contact_emails=len(contacts), statuses=dict(counts))
     (BASE / 'coverage.json').write_text(json.dumps(summary, indent=2) + '\n')
     print(json.dumps(summary, indent=2), flush=True)
 

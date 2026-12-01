@@ -1,5 +1,5 @@
 // openproblems — the shell: routes, navigation without reloads, the signed-in state, and a plain notice when something is off.
-import { $, h, api, BASE, EXPECTS, session, setSession, go, empty, money, platform, BOUNTY_KIND, plain, wall, clearWall, keepPlace } from './ui.js';
+import { $, h, api, BASE, EXPECTS, session, setSession, go, empty, money, platform, BOUNTY_KIND, plain, wall, clearWall, keepPlace, stale } from './ui.js';
 import * as map from './pages/map.js';
 import * as work from './pages/work.js';
 import * as acct_ from './pages/account.js';
@@ -36,6 +36,7 @@ const drawWall = () => {
 };
 wall.listeners.push(drawWall); session.listeners.push(drawWall);
 wallBox?.addEventListener('click', keepPlace);
+stale.listeners.push(() => say('the site was updated since you opened this page. reload it to see it as it is now.'));
 const say = (text) => { notice.hidden = !text; notice.textContent = text || ''; };
 let turn = 0, lastPath = null;
 async function route() {

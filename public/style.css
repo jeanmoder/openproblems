@@ -172,6 +172,7 @@ summary{cursor:pointer;text-decoration:underline;text-underline-offset:2px}
 .wall{display:block;background:#ffe500;color:#151515!important;border:2px solid #151515;padding:22px 24px;margin:14px 16px 4px;max-width:1008px;text-decoration:none!important;font-size:26px;font-weight:700;line-height:1.15}
 .wall:hover{background:#151515;color:#ffe500!important}.wall span{display:block;font-size:14px;font-weight:400;margin-top:8px}
 @media (max-width:600px){.wall{font-size:21px;padding:18px 16px}}
+.walled{margin:10px 0 14px}
 .tex.display{display:block;margin:8px 0;text-align:center;overflow-x:auto}.texblock{margin:8px 0}.katex{font-size:1.08em}
 .copybox{display:flex;gap:8px;align-items:stretch;max-width:760px;margin:6px 0 18px}
 .copybox .copy{flex:1;min-width:0;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;padding:8px 10px;border:1.5px solid var(--ink);background:#fffbe0;color:var(--ink)}

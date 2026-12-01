@@ -46,7 +46,9 @@ check('signed in, a list is whole and says nothing of a wall', c == 200 and len(
 # ---- a list is cut to what a visitor may see, and what it shows is what they can then open
 A = at(2)
 c, r, hd = ask('node/f17/s/problems', A)
-check('a visitor is shown the first problems of a list, up to the limit, and told the rest is behind signing in', c == 200 and shown(r) == every[:FREE] and r['wall'] == {'free': FREE, 'left': 0, 'hidden': len(every) - FREE}, [len(shown(r)), r.get('wall')])
+check('a visitor is shown the first problems of a list, up to the limit, and told the rest is behind signing in', c == 200 and shown(r) == every[:FREE] and (r['wall']['free'], r['wall']['left'], r['wall']['hidden']) == (FREE, 0, len(every) - FREE), [len(shown(r)), r.get('wall')])
+check('and the answer names the list that was cut, and by how much, so that the page can say so in its place', sum(r['wall']['cut'].values()) == r['wall']['hidden'] and r['wall']['cut'].get('rows', 0) > 40 and r['wall']['page'] is False, r.get('wall'))
+check('every answer says which version of the server gave it', (hd.get('X-Version') or '').isdigit() and int(hd.get('X-Version')) == m['version'], hd.get('X-Version'))
 check('what a visitor is sent is not kept for anyone else', 'no-store' in (hd.get('Cache-Control') or ''), hd.get('Cache-Control'))
 c, r, _ = ask('problem/' + every[3].split(':')[1], A); check('they can open the ones they were shown', c == 200 and str(r['pid']) == every[3].split(':')[1] and r['wall']['left'] == 0, r.get('wall'))
 c, r, _ = ask('problem/' + every[FREE + 2].split(':')[1], A); check('and no other: the page is refused, and says to sign in', c == 401 and r['error'] == 'sign in to see problems & bounties' and r['wall']['left'] == 0 and 'sentence' not in r, r)
@@ -57,7 +59,7 @@ c, r, _ = ask('agent/queue', A); c2, r2, _ = ask('queue?field=26', A); check('th
 
 # ---- a page opened directly counts as one, and the problems it names do not
 Bv = at(3); mine = [x.split(':')[1] for x in every[20:20 + FREE]]
-c, r, _ = ask('problem/' + mine[0], Bv); check('a visitor who follows a link to one problem sees it, and has used one of theirs', c == 200 and r['wall']['free'] == FREE and r['wall']['left'] == FREE - 1 and bool(r['sentence']), r.get('wall'))
+c, r, _ = ask('problem/' + mine[0], Bv); check('a visitor who follows a link to one problem sees it, and has used one of theirs', c == 200 and r['wall']['free'] == FREE and r['wall']['left'] == FREE - 1 and r['wall']['page'] is True and bool(r['sentence']), r.get('wall'))
 c, r, _ = ask('about?target=problem:' + mine[0], Bv); check('with what hangs on it', c == 200 and r['wall']['left'] == FREE - 1, r.get('wall'))
 for pid in mine[1:]: c, r, _ = ask('problem/' + pid, Bv)
 check('up to the limit', c == 200 and r['wall']['left'] == 0, r.get('wall'))
@@ -79,8 +81,8 @@ D = at(5); [ask('problem/' + x.split(':')[1], D) for x in every[70:70 + FREE]]
 c, r, _ = ask('case/' + sid, D); c2, r2, _ = ask('bounty/' + bid, D); c3, r3, _ = ask('working?target=' + OTHER, D)
 check('a visitor past the limit is refused a solution, a bounty and the notes on a problem they have not seen', c == 401 and c2 == 401 and c3 == 401 and r['error'].startswith('sign in'), [c, c2, c3])
 c, r, _ = ask('solutions', D); c2, r2, _ = ask('bounties', D); c3, r3, _ = ask('working', D); c4, r4, _ = ask('activity', D); c5, r5, _ = ask('feed', D)
-check('and the lists of them, the feed and the notes of work show them nothing, and say how much is behind signing in', r['rows'] == [] and r2['rows'] == [] and r3['rows'] == [] and r4['rows'] == [] and r['wall']['hidden'] >= 1 and r2['wall']['hidden'] >= 1 and r3['wall']['hidden'] >= 1 and r4['wall']['hidden'] >= 3 and T not in json.dumps([r, r2, r3, r4, r5]), [r.get('wall'), r4.get('wall')])
-c, r, _ = ask('member/' + ask('me', token=bot)[1]['user']['uid'], D); check('a member’s page lists only the work on problems the visitor has seen', c == 200 and r['cases'] == [] and r['wall']['hidden'] >= 1, [len(r.get('cases', [])), r.get('wall')])
+check('and the lists of them, the feed and the notes of work show them nothing, and say how much is behind signing in', r['rows'] == [] and r2['rows'] == [] and r3['rows'] == [] and r4['rows'] == [] and r['wall']['cut'] == {'rows': r['wall']['hidden']} and r['wall']['hidden'] >= 1 and r2['wall']['cut'].get('rows', 0) >= 1 and r3['wall']['hidden'] >= 1 and r4['wall']['hidden'] >= 3 and set((r5.get('wall') or {}).get('cut', {})) <= {'pushed', 'recent'} and T not in json.dumps([r, r2, r3, r4, r5]), [r.get('wall'), r4.get('wall'), r5.get('wall')])
+c, r, _ = ask('member/' + ask('me', token=bot)[1]['user']['uid'], D); check('a member’s page lists only the work on problems the visitor has seen, and says which of its lists were cut', c == 200 and r['cases'] == [] and r['wall']['cut'].get('cases', 0) >= 1, [len(r.get('cases', [])), r.get('wall')])
 
 # ---- what is not a problem is open to everyone
 E_ = at(6)

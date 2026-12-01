@@ -14,7 +14,7 @@ import { S3Client, ListObjectsV2Command } from '@aws-sdk/client-s3';
 import { makeCommunity, Refused, clean, POST_KINDS, VERDICTS, CASE_STATUS, BOUNTY_KINDS, BOUNTY_STATUS, ASK_RELATION, WORKING_STATUS, KINDS, ORG_KINDS, REQUEST_KINDS, TERMS } from './lib/community.mjs';
 import { ANON } from './lib/accounts.mjs';
 
-const VERSION = 8;                                   // the page checks this and says so when the server is older than the page
+const VERSION = 9;                                   // the page says so when the server is older than it, and, from the X-Version of each answer, when it is itself the older
 const ROOT = path.dirname(fileURLToPath(import.meta.url));
 const PUBLIC = path.join(ROOT, 'public');
 const E = process.env;
@@ -531,7 +531,8 @@ async function explore(sp, off) {
 }
 
 const send = (req, res, code, obj, cache) => {
-  const body = Buffer.from(JSON.stringify(obj)), h = { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': cache ? `public, max-age=${cache}` : 'no-store' };
+  // every answer says which version of the server gave it, so that a page left open across an update can say it is out of date
+  const body = Buffer.from(JSON.stringify(obj)), h = { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': cache ? `public, max-age=${cache}` : 'no-store', 'X-Version': String(VERSION) };
   if (body.length > 1024 && /\bgzip\b/.test(req.headers['accept-encoding'] || '')) { h['Content-Encoding'] = 'gzip'; h.Vary = 'Accept-Encoding'; res.writeHead(code, h); return res.end(zlib.gzipSync(body, { level: 5 })); }
   res.writeHead(code, h); res.end(body);
 };
@@ -579,19 +580,24 @@ function behindWall(obj, v, asked) {
   const subject = (asked && GATED.test(asked) ? asked : null) || gateKey(obj);
   if (subject && !take(subject)) return null;
   let hidden = 0, touched = !!subject;
-  const walk = (x, counts) => {
+  const cut = {};                                      // how many rows each list of the answer lost, by its name: the page puts "sign in to view" there
+  const walk = (x, counts, top) => {
     if (Array.isArray(x)) {
       const out = [];
-      for (const el of x) { const k = gateKey(el); if (k) { touched = true; if (!(counts ? take(k) : v.ids.has(k))) { hidden++; continue; } } out.push(walk(el, k ? false : counts)); }
+      for (const el of x) {
+        const k = gateKey(el);
+        if (k) { touched = true; if (!(counts ? take(k) : v.ids.has(k))) { hidden++; if (top) cut[top] = (cut[top] || 0) + 1; continue; } }
+        out.push(walk(el, k ? false : counts, null));
+      }
       return out;
     }
     if (!x || typeof x !== 'object') return x;
     const o = {};
-    for (const [n, y] of Object.entries(x)) o[n] = y && typeof y === 'object' ? walk(y, counts) : y;
+    for (const [n, y] of Object.entries(x)) o[n] = y && typeof y === 'object' ? walk(y, counts, top === undefined ? n : null) : y;
     return o;
   };
-  const out = walk(obj, !subject);
-  return touched && !Array.isArray(out) ? { ...out, wall: { free: FREE, left: FREE - v.ids.size, hidden } } : out;
+  const out = walk(obj, !subject, undefined);
+  return touched && !Array.isArray(out) ? { ...out, wall: { free: FREE, left: FREE - v.ids.size, hidden, cut, page: !!subject } } : out;
 }
 
 async function apiGet(req, res, p, sp, user, ip) {

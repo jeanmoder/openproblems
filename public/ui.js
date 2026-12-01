@@ -1,7 +1,7 @@
 // openproblems — shared pieces of the page: element builder, API, formatting, and the rows everything is made of.
 // No framework. Everything shown comes from /api; nothing is invented client-side.
 import { splitMath } from './tex.js';
-export const EXPECTS = 8;                                             // the API version this page was written against
+export const EXPECTS = 9;                                             // the API version this page was written against
 export const BASE = new URL(document.baseURI).pathname;               // '/' or '/prefix/'
 export const $ = (s, r = document) => r.querySelector(s);
 // a sign-in that leaves for Google or ORCID and comes back is finished only by the browser that began it. the page makes a secret, keeps it for
@@ -79,13 +79,23 @@ export function h(tag, attrs, ...kids) {
 export const wall = { on: false, free: 0, left: 0, hidden: 0, refused: false, listeners: [] };
 export const clearWall = () => { Object.assign(wall, { on: false, hidden: 0, refused: false }); wall.listeners.forEach((f) => f()); };
 const sawWall = (w, refused) => { Object.assign(wall, { on: true, free: w.free || 0, left: w.left || 0, hidden: wall.hidden + (w.hidden || 0), refused: wall.refused || refused }); wall.listeners.forEach((f) => f()); };
+export const stale = { is: false, listeners: [] };
+// where the wall cut a list, in place of the rows it kept back or of the words "nothing here": the one thing to do about it
+export const signInToView = (n, some) => h('p', { class: 'walled' }, h('a', { class: 'btn-y', href: 'account', onclick: keepPlace }, 'sign in to view'),
+  n ? h('span', { class: 'muted' }, ` ${full(n)}${some ? ' more' : ''} here`) : null);
+// what a page says where a list has no rows: that there are none, or, when the wall kept them back, to sign in
+export const none = (rows, text) => (rows?.wall ? signInToView(rows.wall, false) : empty(text));
 // where a visitor was when they were sent to sign in, so that they land there again once they have
 export const keepPlace = () => { try { sessionStorage.setItem('op.after', location.pathname.slice(BASE.length) + location.search); } catch { /* a private window */ } };
 export const takePlace = (peek) => { try { const p = sessionStorage.getItem('op.after'); if (!peek) sessionStorage.removeItem('op.after'); return p && !/^(account|welcome)\b/.test(p) && !/^[a-z]+:|^\/\//i.test(p) ? p : null; } catch { return null; } };
 export async function api(path, opts = {}) {
   const r = await fetch(BASE + 'api/' + path + (path.includes('?') ? '&' : '?') + 'cid=' + cid, { ...opts, headers: { ...(opts.headers || {}), ...(session.token ? { Authorization: 'Bearer ' + session.token } : {}) } });
   const j = await r.json().catch(() => ({}));
-  if (j.wall) sawWall(j.wall, !r.ok);
+  if (+r.headers.get('x-version') > EXPECTS && !stale.is) { stale.is = true; stale.listeners.forEach((f) => f()); }      // the site was updated since this page was opened
+  if (j.wall) {
+    for (const [k, n] of Object.entries(j.wall.cut || {})) if (Array.isArray(j[k])) j[k].wall = n;      // each list the wall cut carries how many rows it lost
+    sawWall(j.wall, !r.ok);
+  }
   if (!r.ok) throw Object.assign(new Error(j.error || 'something went wrong'), { status: r.status, wall: !!j.wall });
   return j;
 }
@@ -199,15 +209,16 @@ export function yearBars(by, n) {
 
 // ---- lists that page themselves, tabs, lazy sections ----
 export function pager(fetchRows, render, header, emptyText = 'nothing here', list = true) {
-  const ul = h(list ? 'ul' : 'div', { class: list ? 'rows' : '' }), more = h('button', { class: 'more', hidden: true }, 'more'), box = h('div', {}, ul, more);
+  const ul = h(list ? 'ul' : 'div', { class: list ? 'rows' : '' }), more = h('button', { class: 'more', hidden: true }, 'more'), gate = h('div', {}), box = h('div', {}, ul, more, gate);
   let off = 0, busy = false;
   const load = async () => {
     if (busy) return; busy = true; more.textContent = '…';
     try {
-      const rows = await fetchRows(off);
-      if (!off) ul.replaceChildren(...(rows.length ? [header].filter(Boolean) : [h(list ? 'li' : 'div', { class: 'empty' }, emptyText)]));
+      const rows = await fetchRows(off), cut = rows.wall || 0;      // rows the wall kept back from a visitor: the list says so, not that it is empty
+      if (!off) ul.replaceChildren(...(rows.length ? [header].filter(Boolean) : cut ? [] : [h(list ? 'li' : 'div', { class: 'empty' }, emptyText)]));
       ul.append(...rows.map(render)); off += rows.length; more.hidden = rows.length < 50;
-    } catch (e) { ul.append(h(list ? 'li' : 'div', { class: 'empty' }, e.message)); }
+      if (cut) gate.replaceChildren(signInToView(cut, off > 0));
+    } catch (e) { e.wall ? gate.replaceChildren(signInToView(0)) : ul.append(h(list ? 'li' : 'div', { class: 'empty' }, e.message)); }
     more.textContent = 'more'; busy = false;
   };
   more.onclick = load; load();
@@ -215,7 +226,11 @@ export function pager(fetchRows, render, header, emptyText = 'nothing here', lis
 }
 export function lazy(promise, render) {
   const box = h('div', {}, h('div', { class: 'empty' }, '…'));
-  promise.then((r) => box.replaceChildren(...[render(r)].flat(Infinity).filter(Boolean))).catch((e) => box.replaceChildren(empty(e.message)));
+  promise.then((r) => {
+    box.replaceChildren(...[render(r)].flat(Infinity).filter(Boolean));
+    // a list the wall cut says to sign in, where it would have said that there is nothing
+    if (r?.wall?.hidden && !r.wall.page) { const some = !!box.querySelector('.prop, .row:not(.head)'); box.querySelectorAll('.empty').forEach((x) => x.remove()); box.append(signInToView(r.wall.hidden, some)); }
+  }).catch((e) => box.replaceChildren(e.wall ? signInToView(0) : empty(e.message)));
   return box;
 }
 export function tabs(defs, current, hrefFor) {
