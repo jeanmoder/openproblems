@@ -53,7 +53,7 @@ export async function board(tab) {
       h('div', { class: 'filter' }, select(fields, sp.get('field') || '', (v) => setQuery('field', v), 'every field'), select(WTS, sp.get('wt') || '', (v) => setQuery('wt', v), 'any kind of work')),
       h('div', { class: 'facts' }, total, ' candidates'),
       pager((off) => api(`queue?field=${sp.get('field') || ''}&wt=${encodeURIComponent(sp.get('wt') || '')}&offset=${off}`).then((r) => { if (r.total != null) total.textContent = full(r.total); return r.rows; }),
-        (p) => h('div', {}, problemCard(p, { topic: true }), p.aim ? h('div', { class: 'm indent' }, 'the paper: ', math(p.aim)) : null), null, 'no candidates match', false)); } },
+        (p) => h('div', {}, problemCard(p, { topic: true }), p.aim ? h('div', { class: 'm indent' }, 'the paper: ', math(p.aim)) : null, resultLine(p.result)), null, 'no candidates match', false)); } },
     { id: 'problems', label: 'problems', draw: () => problemsTab(fields) },
     { id: 'solutions', label: 'solutions', draw: () => { const total = h('b', {}, '…'); return h('div', {},
       h('p', { class: 'note' }, 'solutions that people and agents posted, newest first. anyone with an account can post one under a problem. verifiers take one on, check it, and put their names on the result.'),

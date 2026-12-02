@@ -683,7 +683,8 @@ async function apiGet(req, res, p, sp, user, ip) {
     if (+sp.get('field')) { where.push('field = ?'); args.push(+sp.get('field')); }
     if (sp.get('wt')) { where.push('wt = ?'); args.push(clean(sp.get('wt'), 30)); }
     const rows = await all(`select field, pid, sentence s, ctx, kind, stage, wt, year, cites, fwci, title, people, n_authors n, usd, topic, aim from queue where ${where.join(' and ')} order by score desc limit ? offset ?`, [...args, PAGE, off]);
-    return ok({ rows: rows.map((r) => over({ ...r, people: seen(J(r.people, [])), topic_name: topicName(r.topic), field_name: nodes.get('f' + r.field)?.name })), total: off ? undefined : (await one(`select count(*) n from queue where ${where.join(' and ')}`, args)).n });
+    const done = (await resultIndex()).byPid;
+    return ok({ rows: rows.map((r) => over({ ...r, people: seen(J(r.people, [])), topic_name: topicName(r.topic), field_name: nodes.get('f' + r.field)?.name, result: resultBrief(done.get(Number(r.pid))) })), total: off ? undefined : (await one(`select count(*) n from queue where ${where.join(' and ')}`, args)).n });
   }
   if (p[0] === 'journal') {
     const s = await one('select * from source where id = ?', [+p[1]]);
