@@ -169,7 +169,8 @@ print('   done', round(time.time() - T0, 1), 's')
 if '--no-catalogue' not in sys.argv:
     from g6util import iter_blocks, connected_mask
     print('2. all connected graphs on 3..9 vertices (spectral reading; tolerance 1e-7 relative)')
-    found9 = set(); total58 = 0
+    expected_connected = {3: 2, 4: 6, 5: 21, 6: 112, 7: 853, 8: 11117, 9: 261080}
+    found9 = set()
     for n in range(3, 10):
         eye = np.eye(n)[None]; Jn = np.ones((n, n))[None] / n
         nconn = nv = 0; minmargin = 1e9; mpv = 0
@@ -189,13 +190,12 @@ if '--no-catalogue' not in sys.argv:
             if nonreg.any(): minmargin = min(minmargin, float(np.minimum(abs(rel1[nonreg]), abs(rel2[nonreg])).min()))
             if n == 9: found9 |= {lines[idx[j]].decode() for j in np.flatnonzero(v)}
             if n <= 8: mpv += int((((R[0] - RM[1]) / R[0] > 1e-7) | ((RM[-1] - R[0]) / R[0] > 1e-7)).sum())
-        if 5 <= n <= 8: total58 += nconn
         print(f'   n={n}: {nconn} connected graphs, violations {nv}, smallest |relative margin| over non-regular graphs {minmargin:.3g}'
               + (f', Moore-Penrose-reading violations {mpv}' if n <= 8 else ''))
+        check(nconn == expected_connected[n], f'n={n}: expected {expected_connected[n]} connected graphs, scanned {nconn}')
         if n <= 8: check(nv == 0, f'unexpected violation at n={n}')
         check(minmargin > 1e-5, f'near-tie at n={n}: margin {minmargin}')
         if n in (5, 6, 7, 8): check(mpv == {5: 2, 6: 10, 7: 56, 8: 545}[n], f'Moore-Penrose count changed at n={n}')
-    check(total58 == 12103, 'number of connected graphs with 5<=n<=8 is not 12103')
     check(found9 == set(TEN), 'the set of 9-vertex violators is not the ten listed graphs')
     print('   done', round(time.time() - T0, 1), 's')
 
