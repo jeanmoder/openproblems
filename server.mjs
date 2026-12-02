@@ -213,6 +213,7 @@ const RESULTS = path.join(ROOT, 'results');
 const RESULT_STATUS = ['solved', 'partly solved', 'already solved elsewhere', 'evidence added', 'not feasible here', 'statement not recoverable'];
 const RESULT_EXT = { '.md': 'text/plain; charset=utf-8', '.py': 'text/plain; charset=utf-8', '.txt': 'text/plain; charset=utf-8', '.csv': 'text/plain; charset=utf-8', '.tsv': 'text/plain; charset=utf-8', '.r': 'text/plain; charset=utf-8',
   '.sh': 'text/plain; charset=utf-8', '.lean': 'text/plain; charset=utf-8', '.g6': 'text/plain; charset=utf-8', '.json': 'application/json; charset=utf-8', '.png': 'image/png', '.svg': 'image/svg+xml' };
+const resultType = (name) => name.toLowerCase().endsWith('.csv.gz') ? 'application/gzip' : RESULT_EXT[path.extname(name).toLowerCase()];
 let resultIdx = { at: 0, rows: [], byPid: new Map() };
 async function resultIndex() {
   if (Date.now() - resultIdx.at < 30000) return resultIdx;
@@ -223,7 +224,7 @@ async function resultIndex() {
       if (!/^\d{1,13}$/.test(d)) continue;
       const dir = path.join(RESULTS, g, d), m = J(await fs.readFile(path.join(dir, 'result.json'), 'utf8').catch(() => null));
       if (!m || !RESULT_STATUS.includes(m.status)) continue;
-      const names = (await fs.readdir(dir)).filter((f) => /^[A-Za-z0-9][A-Za-z0-9_.-]{0,79}$/.test(f) && RESULT_EXT[path.extname(f).toLowerCase()]).sort();
+      const names = (await fs.readdir(dir)).filter((f) => /^[A-Za-z0-9][A-Za-z0-9_.-]{0,79}$/.test(f) && resultType(f)).sort();
       const list = await Promise.all(names.map(async (f) => ({ name: f, size: (await fs.stat(path.join(dir, f))).size })));
       const r = { key: `${g}/${d}`, pid: +d, also: (Array.isArray(m.also) ? m.also : []).map(Number).filter((n) => n > 0).slice(0, 10), status: m.status, headline: clean(m.headline, 700), adds: clean(m.adds, 500),
         title: clean(m.title, 200), date: clean(m.date, 12), by: clean(m.by, 80) || 'AI agent', checked: clean(m.checked, 700), second_reading: clean(m.second_reading, 600), sources: strs(m.sources, 12, 300), limits: strs(m.limits, 8, 400), files: list,
@@ -1090,7 +1091,7 @@ const server = http.createServer(async (req, res) => {
     }
     const rf = /^\/rf\/([a-z0-9][a-z0-9-]{0,40})\/(\d{1,13})\/([A-Za-z0-9][A-Za-z0-9_.-]{0,79})$/.exec(rel);
     if (rf) {                                          // one file of a result: never HTML, never script, and sandboxed in case a table or figure carries markup
-      const type = RESULT_EXT[path.extname(rf[3]).toLowerCase()];
+      const type = resultType(rf[3]);
       if (!type) { res.writeHead(404); return res.end('not found'); }
       const data = await fs.readFile(path.join(RESULTS, rf[1], rf[2], rf[3]));
       res.writeHead(200, { 'Content-Type': type, 'Cache-Control': 'no-cache', 'Content-Security-Policy': "sandbox; default-src 'none'; style-src 'unsafe-inline'", 'Content-Disposition': 'inline' });
