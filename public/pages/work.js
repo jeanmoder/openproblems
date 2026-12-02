@@ -46,6 +46,7 @@ export async function resultPage(pid) {
 
 export async function board(tab) {
   const sp = query(), t = await tree(); tint(null);
+  const promiseBounties = platform.money_mode === 'promise';
   const fields = t.nodes.filter((n) => n.level === 1).sort((x, y) => x.name.localeCompare(y.name)).map((f) => [f.id.slice(1), f.name]);
   const defs = [
     { id: 'candidates', label: 'candidates', draw: () => { const total = h('b', {}, '…'); return h('div', {},
@@ -76,14 +77,16 @@ export async function board(tab) {
       h('div', { class: 'chips' }, h('a', { class: 'chip' + (sp.get('status') ? '' : ' on'), href: 'work/results' }, 'all ', h('span', { class: 'num' }, full(r.total))),
         Object.entries(r.by_status).filter(([, n]) => n).map(([s, n]) => h('a', { class: 'chip' + (sp.get('status') === s ? ' on' : ''), href: 'work/results?status=' + encodeURIComponent(s) }, s, ' ', h('span', { class: 'num' }, full(n))))),
       r.rows.length ? r.rows.map(resultCard) : empty('no results yet')]) },
-    { id: 'bounties', label: 'bounties', draw: () => lazy(api(`bounties?status=${encodeURIComponent(sp.get('status') || '')}&kind=${sp.get('kind') || ''}&field=${sp.get('field') || ''}`), (r) => [
-      h('p', { class: 'note' }, 'money put on a problem, in one of two ways. a ', h('b', {}, 'fund bounty'), ' is a gift: the fund holds it, a panel the fund appoints judges the result, and it is not returned to whoever gave it. a ', h('b', {}, 'commissioned case'),
+    { id: 'bounties', label: 'bounties', draw: () => lazy(api(`bounties?status=${encodeURIComponent(sp.get('status') || '')}&kind=${promiseBounties ? '' : sp.get('kind') || ''}&field=${sp.get('field') || ''}`), (r) => [
+      promiseBounties ? h('p', { class: 'note' }, 'a bounty is a public promise. when a solution is verified, the people who promised pay the solver directly. ', a('rules', 'the rules'), '.')
+        : h('p', { class: 'note' }, 'money put on a problem, in one of two ways. a ', h('b', {}, 'fund bounty'), ' is a gift: the fund holds it, a panel the fund appoints judges the result, and it is not returned to whoever gave it. a ', h('b', {}, 'commissioned case'),
         ' is a purchase: its buyer accepts or returns the result, and money for work that is not accepted goes back to the buyer. money reaches a fund bounty as a gift paid now, or as a ', h('b', {}, 'pledge'), ', which is paid only once a result is accepted. ', a('rules', 'the rules'), '.'),
       h('div', { class: 'chips' }, h('a', { class: 'chip' + (sp.get('status') ? '' : ' on'), href: 'work/bounties' }, 'all'),
         Object.entries(r.by_status).filter(([, n]) => n).map(([s, n]) => h('a', { class: 'chip' + (sp.get('status') === s ? ' on' : ''), href: 'work/bounties?status=' + encodeURIComponent(s) }, s, ' ', h('span', { class: 'num' }, full(n))))),
-      h('div', { class: 'filter' }, select(Object.entries(BOUNTY_KIND), sp.get('kind') || '', (v) => setQuery('kind', v), 'both kinds'), select(fields, sp.get('field') || '', (v) => setQuery('field', v), 'every field')),
-      h('div', { class: 'facts' }, sep([[h('b', {}, money(r.held)), ' held on bounties now'], r.pledged ? [h('b', {}, money(r.pledged)), ' pledged, to be paid if a result is accepted'] : null]), ' ', proto(r.money_mode === 'demo')),
-      r.rows.length ? r.rows.map(bountyLine) : empty('no bounties here yet — open any problem and put money on it')]) },
+      h('div', { class: 'filter' }, promiseBounties ? null : select(Object.entries(BOUNTY_KIND), sp.get('kind') || '', (v) => setQuery('kind', v), 'both kinds'), select(fields, sp.get('field') || '', (v) => setQuery('field', v), 'every field')),
+      promiseBounties ? h('div', { class: 'facts' }, h('b', {}, money(r.pledged)), ' promised')
+        : h('div', { class: 'facts' }, sep([[h('b', {}, money(r.held)), ' held on bounties now'], r.pledged ? [h('b', {}, money(r.pledged)), ' pledged, to be paid if a result is accepted'] : null]), ' ', proto(r.money_mode === 'demo')),
+      r.rows.length ? r.rows.map(bountyLine) : empty(promiseBounties ? 'no bounties here yet — open any problem to post a bounty' : 'no bounties here yet — open any problem and put money on it')]) },
     { id: 'people', label: 'people', draw: () => peopleTab(fields) },
     { id: 'money', label: 'money', draw: () => moneyTab() },
     { id: 'activity', label: 'activity', draw: () => lazy(api('feed'), (s) => [
