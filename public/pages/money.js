@@ -170,15 +170,25 @@ export async function awardPage(id) {
 // the tab under "work": everything the fund has taken in, holds, owes and has paid
 export function moneyTab() {
   const amt = h('input', { type: 'number', min: platform.min_add || 10, placeholder: 'dollars' }), [anonRow, anon] = tick('do not show my name'), [agreeRow, agree] = tick(['I have read the ', a('rules', 'rules for gifts to the fund')]);
-  return lazy(api('money'), (m) => [demoNote(),
-    h('div', { class: 'sum' }, [['given to the fund', m.gifts], ['paid for commissioned work', m.purchases], ['held on bounties now', m.held], ['pledged, paid only if a result is accepted', m.pledged], ['in the fund’s pool', m.pool], ['owed in awards', m.owed], ['paid out in awards', m.paid], ['on buyers’ prepaid balances', m.prepaid], ['returned to buyers', m.returned + m.returning]]
-      .map(([k, v]) => h('div', {}, h('b', {}, money(v)), h('span', {}, k)))),
-    m.granted ? h('p', { class: 'note' }, `${money(m.granted)} of the prepaid balances is credit the platform gave away for pilots; it buys work and is not paid out.`) : null,
-    h('h3', {}, 'awards ', h('span', { class: 'muted' }, 'money owed or paid for accepted work')),
-    m.awards.length ? h('ul', { class: 'rows', style: 'max-width:860px' }, m.awards.map((w) => row(h('a', { class: 'nm', href: 'work/award/' + w.id }, `${w.number} · ${w.title}`), h('span', { class: 'sub' }, sep([w.payee?.name, BOUNTY_KIND[w.kind], w.status, when(w.created)])), h('span', { class: 'num' }, money(w.amount))))) : empty('no award yet'),
-    h('h3', {}, 'the ledger ', h('span', { class: 'muted' }, `every movement, newest first · ${full(m.n_lines)} in all`)), m.lines.length ? trail(m.lines) : empty('nothing has moved yet'),
-    h('h3', {}, 'give to the fund without naming a problem'), h('p', { class: 'note' }, 'it goes to the fund’s pool, which the fund puts on problems nobody has funded, or adds to bounties that are open.'),
-    session.user ? form([h('div', { class: 'filter' }, amt), anonRow, agreeRow], 'continue to payment', () => post('give', { amount: +amt.value, anonymous: anon.checked, agree: agree.checked }), (r) => go('work/pay/' + r.payment.id)) : signInFirst('give to the fund')]);
+  return lazy(api('money'), (m) => {
+    const awards = [
+      h('h3', {}, 'awards ', h('span', { class: 'muted' }, 'money owed or paid for accepted work')),
+      m.awards.length ? h('ul', { class: 'rows', style: 'max-width:860px' }, m.awards.map((w) => row(h('a', { class: 'nm', href: 'work/award/' + w.id }, `${w.number} · ${w.title}`), h('span', { class: 'sub' }, sep([w.payee?.name, BOUNTY_KIND[w.kind], w.status, when(w.created)])), h('span', { class: 'num' }, money(w.amount))))) : empty('no award yet'),
+    ];
+    if (m.mode === 'promise') return [
+      h('p', { class: 'note' }, 'when a solution is verified, the people who promised pay the solver directly. ', a('work/bounties', 'see bounties'), '.'),
+      h('div', { class: 'facts' }, h('b', {}, money(m.pledged)), ' promised on bounties'),
+      ...awards,
+    ];
+    return [demoNote(),
+      h('div', { class: 'sum' }, [['given to the fund', m.gifts], ['paid for commissioned work', m.purchases], ['held on bounties now', m.held], ['pledged, paid only if a result is accepted', m.pledged], ['in the fund’s pool', m.pool], ['owed in awards', m.owed], ['paid out in awards', m.paid], ['on buyers’ prepaid balances', m.prepaid], ['returned to buyers', m.returned + m.returning]]
+        .map(([k, v]) => h('div', {}, h('b', {}, money(v)), h('span', {}, k)))),
+      m.granted ? h('p', { class: 'note' }, `${money(m.granted)} of the prepaid balances is credit the platform gave away for pilots; it buys work and is not paid out.`) : null,
+      ...awards,
+      h('h3', {}, 'the ledger ', h('span', { class: 'muted' }, `every movement, newest first · ${full(m.n_lines)} in all`)), m.lines.length ? trail(m.lines) : empty('nothing has moved yet'),
+      h('h3', {}, 'give to the fund without naming a problem'), h('p', { class: 'note' }, 'it goes to the fund’s pool, which the fund puts on problems nobody has funded, or adds to bounties that are open.'),
+      session.user ? form([h('div', { class: 'filter' }, amt), anonRow, agreeRow], 'continue to payment', () => post('give', { amount: +amt.value, anonymous: anon.checked, agree: agree.checked }), (r) => go('work/pay/' + r.payment.id)) : signInFirst('give to the fund')];
+  });
 }
 
 // the tab under "work": people with accounts who chose to be listed
