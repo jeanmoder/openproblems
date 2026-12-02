@@ -58,6 +58,8 @@ with open(os.path.join(HERE, 'products_complete_x_le_1224746912634.csv')) as fh:
     next(rd)
     for x, y, z in rd:
         comp.append((int(x), int(y), int(z)))
+check(len(full) == 27_308, 'expected 27308 rows in the full table')
+check(len(comp) == 1_505, 'expected 1505 rows in the complete-range table')
 check(all(P(x) == P(y) * P(z) and 2 <= y <= z for x, y, z in full), 'stored rows satisfy P(x)=P(y)P(z)')
 xs = [r[0] for r in full]
 check(len(set(xs)) == len(xs), 'COUNTEREXAMPLE? an x occurs twice in the stored list')
