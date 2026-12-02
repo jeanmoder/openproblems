@@ -99,7 +99,8 @@ export function solutionForm({ target, open = [], field }) {
 // the page of one solution: what it says, the bounty it claims and that bounty's rules, and who verified it
 export function solutionPage(c, redraw) {
   const u = session.user, votes = c.votes || [], b = c.claims_detail || c.bounty_detail, waiting = WAITING.includes(c.status), yes = votes.filter((v) => v.verdict === 'accept').length, no = votes.length - yes; tint(null);
-  const note = h('textarea', { maxlength: 3000, placeholder: 'what you checked, and what you found' }), [okRow, ok] = tick('I have no conflict of interest in this');
+  const prior = c.voted && u?.uid ? votes.find((v) => v.uid === u.uid) : null;
+  const note = h('textarea', { maxlength: 3000, placeholder: 'what you checked, and what you found' }, prior?.note), [okRow, ok] = tick('I have no conflict of interest in this');
   const cast = (verdict) => post(`case/${c.id}/vote`, { verdict, note: note.value, conflict: !ok.checked }).then(redraw).catch((e) => alert(e.message));
   const rSum = h('textarea', { maxlength: 800, placeholder: 'what you changed, and how anyone can check it' }), rBody = h('textarea', { maxlength: 20000, rows: 10 }, c.solution_body || ''), rLinks = h('textarea', { rows: 2 }, (c.solution?.links || []).join('\n'));
   const voted = new Set(votes.map((v) => v.uid)), offer = (c.verify || []).filter((v) => v.open && !v.mine).reduce((n, v) => n + v.amount, 0);
@@ -122,8 +123,9 @@ export function solutionPage(c, redraw) {
     !votes.length && !(c.panel || []).length ? empty('nobody has taken this on to verify yet') : null,
     waiting && c.can_verify ? h('p', {}, h('button', { class: 'btn-y', onclick: () => post(`case/${c.id}/verify`, {}).then(redraw).catch((e) => alert(e.message)) }, 'verify this: take it on'),
       h('span', { class: 'muted' }, ' your name goes on the result. you say what you checked; you do not have to agree with it.', offer ? ` ${money(offer)} is promised to you for the check, whatever you find.` : '')) : null,
-    waiting && c.on_panel && !c.voted ? [h('p', { class: 'note' }, b ? 'judge it against the rules of the bounty it claims, above. ' : '', 'say what you checked and what you found: that is what stands on the record under your name.'),
-      h('div', { class: 'form' }, note, okRow, h('div', {}, h('button', { class: 'btn-y', type: 'button', onclick: () => cast('accept') }, 'I verified it: it holds'), h('button', { class: 'btn-y plain', type: 'button', onclick: () => cast('return') }, 'it does not hold')))] : null,
+    waiting && c.on_panel ? h('details', { open: !c.voted }, h('summary', {}, c.voted ? 'change your verdict' : 'cast your verdict'),
+      h('p', { class: 'note' }, b ? 'judge it against the rules of the bounty it claims, above. ' : '', 'say what you checked and what you found: that is what stands on the record under your name.'),
+      h('div', { class: 'form' }, note, okRow, h('div', {}, h('button', { class: 'btn-y', type: 'button', onclick: () => cast('accept') }, 'I verified it: it holds'), h('button', { class: 'btn-y plain', type: 'button', onclick: () => cast('return') }, 'it does not hold')))) : null,
     waiting && u && !c.mine && !c.on_panel && !c.can_verify ? h('p', { class: 'note' }, c.who_verifies, '.') : null,
     waiting && !u ? h('p', { class: 'note' }, a('account', 'sign in with Google'), ' to verify this. ', c.who_verifies, '.') : null,
     verifyMoney(c, redraw),
