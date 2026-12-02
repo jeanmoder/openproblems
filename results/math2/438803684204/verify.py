@@ -20,6 +20,10 @@ import numpy as np
 import mpmath as mp
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
+try:
+    from g6util import iter_blocks, connected_mask
+except ImportError as exc:
+    sys.exit(f'Cannot rescan the graph catalogue: {exc}. Keep g6util.py beside verify.py.')
 T0 = time.time()
 FAIL = []
 def check(cond, msg):
@@ -115,39 +119,32 @@ except ImportError:
 print(f'2. {tot} listed minimisers are balanced and attain the minimum; {nm} balanced near-misses (within 1e-7, strictly larger);', round(time.time() - T0, 1), 's')
 
 # ---------------------------------------------------------------- 3. rescan of the catalogue
-try:
-    from g6util import iter_blocks, connected_mask
-    have = True
-except Exception as e:
-    have = False; print('3. catalogue not available, rescan skipped:', e)
-if have:
-    table = {(int(r['n']), int(r['m'])): r for r in rows}
-    top = 10 if '--full' in sys.argv else 9
-    for n in range(2, top + 1):
-        M = n * (n - 1) // 2
-        best = {True: np.full(M + 1, np.inf), False: np.full(M + 1, np.inf)}
-        cnt = {True: np.zeros(M + 1, dtype=np.int64), False: np.zeros(M + 1, dtype=np.int64)}
-        nconn = 0
-        for lines, A8 in iter_blocks(n, block=50000):
-            A = A8[connected_mask(A8)].astype(np.float64)
-            if len(A) == 0: continue
-            nconn += len(A)
-            deg = A.sum(axis=2); m = (deg.sum(axis=1) / 2).astype(int)
-            rho = np.linalg.eigvalsh(A)[:, -1]
-            bal = (deg.max(axis=1) - deg.min(axis=1)) <= 1
-            for flag in (True, False):
-                sel = bal == flag
-                np.minimum.at(best[flag], m[sel], rho[sel])
-                cnt[flag] += np.bincount(m[sel], minlength=M + 1)
-        for e in range(n - 1, M + 1):
-            r = table[(n, e)]
-            check(cnt[True][e] == int(r['n_balanced']) and cnt[False][e] == int(r['n_unbalanced']), f'({n},{e}): graph counts differ')
-            check(abs(best[True][e] - float(r['min_rho_balanced'])) < 1e-9, f'({n},{e}): balanced minimum differs in rescan')
-            if cnt[False][e]:
-                check(abs(best[False][e] - float(r['min_rho_unbalanced'])) < 1e-9, f'({n},{e}): unbalanced minimum differs in rescan')
-                check(best[False][e] > best[True][e] + 1e-3, f'({n},{e}): an unbalanced graph is a minimiser or ties')
-        print(f'3. n={n}: {nconn} connected graphs rescanned, all {M - n + 2} sizes agree with the table;', round(time.time() - T0, 1), 's', flush=True)
-        check(nconn == {2: 1, 3: 2, 4: 6, 5: 21, 6: 112, 7: 853, 8: 11117, 9: 261080, 10: 11716571}[n], f'n={n}: wrong number of connected graphs')
+top = 10 if '--full' in sys.argv else 9
+for n in range(2, top + 1):
+    M = n * (n - 1) // 2
+    best = {True: np.full(M + 1, np.inf), False: np.full(M + 1, np.inf)}
+    cnt = {True: np.zeros(M + 1, dtype=np.int64), False: np.zeros(M + 1, dtype=np.int64)}
+    nconn = 0
+    for lines, A8 in iter_blocks(n, block=50000):
+        A = A8[connected_mask(A8)].astype(np.float64)
+        if len(A) == 0: continue
+        nconn += len(A)
+        deg = A.sum(axis=2); m = (deg.sum(axis=1) / 2).astype(int)
+        rho = np.linalg.eigvalsh(A)[:, -1]
+        bal = (deg.max(axis=1) - deg.min(axis=1)) <= 1
+        for flag in (True, False):
+            sel = bal == flag
+            np.minimum.at(best[flag], m[sel], rho[sel])
+            cnt[flag] += np.bincount(m[sel], minlength=M + 1)
+    for e in range(n - 1, M + 1):
+        r = table_rows[(n, e)]
+        check(cnt[True][e] == int(r['n_balanced']) and cnt[False][e] == int(r['n_unbalanced']), f'({n},{e}): graph counts differ')
+        check(abs(best[True][e] - float(r['min_rho_balanced'])) < 1e-9, f'({n},{e}): balanced minimum differs in rescan')
+        if cnt[False][e]:
+            check(abs(best[False][e] - float(r['min_rho_unbalanced'])) < 1e-9, f'({n},{e}): unbalanced minimum differs in rescan')
+            check(best[False][e] > best[True][e] + 1e-3, f'({n},{e}): an unbalanced graph is a minimiser or ties')
+    print(f'3. n={n}: {nconn} connected graphs rescanned, all {M - n + 2} sizes agree with the table;', round(time.time() - T0, 1), 's', flush=True)
+    check(nconn == {2: 1, 3: 2, 4: 6, 5: 21, 6: 112, 7: 853, 8: 11117, 9: 261080, 10: 11716571}[n], f'n={n}: wrong number of connected graphs')
 
 print()
 if FAIL:

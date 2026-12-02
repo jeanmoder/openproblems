@@ -140,6 +140,11 @@ $VENV/bin/python analyse.py && $VENV/bin/python refine.py                       
 Files: `minimisers_table.csv` (one row per (n,m): counts, a minimiser, best unbalanced graph, gap),
 `minimisers_all.json` (all minimisers, tie certificates, near-misses).
 
+Keep `g6util.py` next to `verify.py`. Download the **all graphs** files from
+[McKay's catalogue](https://users.cecs.anu.edu.au/~bdm/data/graphs.html) and set
+`G6DIR` to their absolute directory. The default check reads `graph2.g6` through
+`graph9.g6`. The full check also reads `graph10.g6.gz`.
+
 ## Draft note to the authors
 
 (Draft only; not sent.)
