@@ -109,8 +109,14 @@ try:
     sys.path.insert(0, HERE)
     from g6util import iter_blocks
     sep = {'K3': 0, 'P3': 0}; ncls = 0
-    for N in range(3, 9):
-        Aall = np.concatenate([A for _, A in iter_blocks(N, block=100000)]).astype(np.int64)
+    # The witness list omits K3 and P3, but the catalogue must include both.
+    for N, expected_count in (expected | {3: 4}).items():
+        blocks = [A for _, A in iter_blocks(N, block=100000)]
+        count = sum(len(A) for A in blocks)
+        if count != expected_count:
+            check(False, f'n={N}: expected {expected_count} catalogue graphs, scanned {count}')
+            break
+        Aall = np.concatenate(blocks).astype(np.int64)
         P = Aall.copy(); tr = []
         for k in range(2, N + 1):
             P = np.matmul(P, Aall); tr.append(np.trace(P, axis1=1, axis2=2))
@@ -126,8 +132,9 @@ try:
             ncls += 1
             sep['K3'] += len({bool(tri[i] > 0) for i in idx}) > 1
             sep['P3'] += len({bool(inducedP3[i] > 0) for i in idx}) > 1
-    check(sep == {'K3': 0, 'P3': 0}, f'K3 or P3 separated by a cospectral class: {sep}')
-    print(f'K3 and P3: never separated within any of the {ncls} cospectral classes on 3..8 vertices')
+    else:
+        check(sep == {'K3': 0, 'P3': 0}, f'K3 or P3 separated by a cospectral class: {sep}')
+        print(f'K3 and P3: never separated within any of the {ncls} cospectral classes on 3..8 vertices')
 except Exception as e:                                        # catalogue not available
     print('catalogue check for K3/P3 skipped:', type(e).__name__, e)
 
