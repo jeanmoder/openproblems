@@ -37,6 +37,10 @@ const checks = [
   ['results · list', async () => { const r = (await get('results')).j; return r.total === r.rows.length && r.rows.every((x) => x.status && x.headline && x.problem?.s); }],
   ['results · one, with its write-up and files', async () => { const r = (await get('results')).j.rows[0]; if (!r) return true; const d = (await get('result/' + r.pid)).j;
     const f = await fetch(`${base}/rf/${d.key}/RESULT.md`); return d.markdown.length > 500 && d.files.some((x) => x.name === 'verify.py') && f.ok && /sandbox/.test(f.headers.get('content-security-policy') || '') && (await get('problem/' + r.pid)).j.result.status === r.status; }],
+  ['results · NumPy checker input', async () => { const d = (await get('result/441709986802')).j;
+    const name = 'X4_M1000000000.npy', entry = d.files.find((f) => f.name === name);
+    const r = await fetch(`${base}/rf/${d.key}/${name}`), bytes = Buffer.from(await r.arrayBuffer());
+    return r.ok && r.headers.get('content-type') === 'application/octet-stream' && entry?.size === bytes.length && bytes.subarray(0, 6).equals(Buffer.from([0x93, 0x4e, 0x55, 0x4d, 0x50, 0x59])); }],
   ['results · no path escapes the folder', async () => (await fetch(base + '/rf/sombor-energy/437662700706/..%2F..%2F..%2Fpackage.json')).status !== 200 || !(await (await fetch(base + '/rf/sombor-energy/437662700706/..%2F..%2F..%2Fpackage.json')).text()).includes('"dependencies"')],
   ['platform · what the server says', async () => { const p = (await get('meta')).j.platform; return ['demo', 'manual', 'promise'].includes(p.money_mode) && ['google', 'any'].includes(p.signin) && p.quorum >= 1 && p.bounty_kinds.length === 2; }],
   ['platform · bounties', async () => { const r = (await get('bounties')).j; return Array.isArray(r.rows) && typeof r.held === 'number' && typeof r.pledged === 'number' && 'open' in r.by_status && 'collecting' in r.by_status; }],
