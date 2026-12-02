@@ -21,6 +21,12 @@ check('display mathematics, both ways of writing it', same(maths('so $$\\sum_{i=
 check('the bracket form within a line', same(maths('for \\(n \\ge 3\\) it holds'), ['n \\ge 3']), maths('for \\(n \\ge 3\\) it holds'));
 check('a formula does not run over a line break', same(maths('costs $x\nand $y'), []), maths('costs $x\nand $y'));
 check('an escaped dollar sign is a dollar sign', same(maths('priced at \\$5, where $x$ is the count'), ['x']), maths('priced at \\$5, where $x$ is the count'));
+const dollarMath = String.raw`x=\text{US\$5}`;
+check('an escaped dollar inside inline math leaves the formula intact', same(maths(`the threshold is $${dollarMath}$.`), [dollarMath]), splitMath(`the threshold is $${dollarMath}$.`));
+const spacedDollar = String.raw`x=\text{US\$ 5}`;
+check('an escaped dollar followed by a space does not close inline math', same(maths(`$${spacedDollar}$ and $n$`), [spacedDollar, 'n']), splitMath(`$${spacedDollar}$ and $n$`));
+check('a literal dollar can sit immediately before the closer', same(maths(String.raw`$a\$$`), [String.raw`a\$`]), splitMath(String.raw`$a\$$`));
+check('an even number of backslashes does not escape a delimiter', same(maths(String.raw`\\$x$ and $y\\$`), ['x', String.raw`y\\`]), splitMath(String.raw`\\$x$ and $y\\$`));
 check('the text around the mathematics is kept whole, in order', same(splitMath('a $x$ b').map((p) => p.text ?? '<' + p.math + '>'), ['a ', '<x>', ' b']), splitMath('a $x$ b'));
 check('text without mathematics comes back as it was', same(splitMath('nothing to set here'), [{ text: 'nothing to set here' }]) && same(splitMath(''), []) && same(splitMath(null), []), splitMath('nothing to set here'));
 check('an unclosed formula is text', same(maths('the set $\\{x : x > 0'), []) && same(maths('starts \\( and never ends'), []), maths('the set $\\{x : x > 0'));
