@@ -58,7 +58,12 @@ function problemsTab(n) {
   const filtered = Object.values(f).some(Boolean), qs = ['kind', 'stage', 'wt'].filter((k) => f[k]).map((k) => `${k}=${encodeURIComponent(f[k])}`).concat(f.desk ? ['desk=1'] : [], f.funded ? ['funded=1'] : []).join('&');
   const pass = (p) => (!f.kind || p.kind === f.kind) && (!f.stage || p.stage === f.stage) && (!f.wt || p.wt === f.wt) && (!f.desk || p.desk) && (!f.funded || p.usd > 0);
   const card = (p, o) => (p.ask ? askCard(p) : problemCard(p, o)); let seen = 0;        // seen: how many of the map's own rows have come so far
-  const chip = (k, label, count) => h('a', { class: 'chip' + (f.kind === k ? ' on' : ''), href: `n/${n.id}/problems` + (f.kind === k ? '' : '?kind=' + encodeURIComponent(k)) }, label, ' ', h('span', { class: 'num' }, short(count)));
+  const chip = (k, label, count) => {
+    const active = f.kind === k, next = new URLSearchParams(sp);
+    if (active) next.delete('kind'); else next.set('kind', k);
+    const search = next.toString();
+    return h('a', { class: 'chip' + (active ? ' on' : ''), href: `n/${n.id}/problems` + (search ? '?' + search : '') }, label, ' ', h('span', { class: 'num' }, short(count)));
+  };
   return h('div', {},
     h('p', { class: 'note' }, full(s.n_prob), ' statements in ', full(s.papers), ' papers since 2021 saying something is not known, not done, in dispute, missing, needed or hard — in the authors’ words', s.reps ? [', ', h('b', {}, full(s.reps)), ' distinct problems once repeats are folded'] : null, '. ',
       h('b', {}, full(s.left_open)), ' are left open by the paper; ', h('b', {}, full(s.desk)), ' pass the screen for work that needs no lab, clinic, archive or fieldwork; ', h('b', {}, full(s.funded)), ' are on papers with traced funding.'),
