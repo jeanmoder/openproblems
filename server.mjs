@@ -668,7 +668,7 @@ async function apiGet(req, res, p, sp, user, ip) {
     // how sharply a statement is put: a conjecture first, then a question of whether something holds or exists, then a sentence that only
     // says a problem is open. the first two are what a prover can take as given; `sharp` marks them
     const PUT = "(case when regexp_matches(lower(sentence), 'conjectur') then 3 when regexp_matches(lower(sentence), 'unknown whether|not known whether|open whether|is it true|we ask whether|whether there exists|does there exist|is there a') then 2 when regexp_matches(lower(sentence), 'open problem|open question|remains open') then 1 else 0 end)";
-    const rows = await all(`select field, pid, sentence s, ctx, kind, stage, wt, year, cites, fwci, title, people, n_authors n, usd, topic, aim, ${PUT} >= 2 sharp from queue where ${where.join(' and ')} order by ${PUT} desc, score desc limit ? offset ?`, [...args, PAGE, off]);
+    const rows = await all(`select field, pid, sentence s, ctx, kind, stage, wt, year, cites, fwci, title, people, n_authors n, usd, topic, aim, ${PUT} >= 2 sharp from queue where ${where.join(' and ')} order by ${PUT} desc, score desc, pid limit ? offset ?`, [...args, PAGE, off]);
     const done = (await resultIndex()).byPid;
     return ok({ rows: rows.map((r) => over({ ...r, people: seen(J(r.people, [])), topic_name: topicName(r.topic), field_name: nodes.get('f' + r.field)?.name, result: resultBrief(done.get(Number(r.pid))) })),
       total: off ? undefined : (await one(`select count(*) n from queue where ${where.join(' and ')}`, args)).n });
@@ -682,7 +682,7 @@ async function apiGet(req, res, p, sp, user, ip) {
     const where = ['true'], args = [];
     if (+sp.get('field')) { where.push('field = ?'); args.push(+sp.get('field')); }
     if (sp.get('wt')) { where.push('wt = ?'); args.push(clean(sp.get('wt'), 30)); }
-    const rows = await all(`select field, pid, sentence s, ctx, kind, stage, wt, year, cites, fwci, title, people, n_authors n, usd, topic, aim from queue where ${where.join(' and ')} order by score desc limit ? offset ?`, [...args, PAGE, off]);
+    const rows = await all(`select field, pid, sentence s, ctx, kind, stage, wt, year, cites, fwci, title, people, n_authors n, usd, topic, aim from queue where ${where.join(' and ')} order by score desc, pid limit ? offset ?`, [...args, PAGE, off]);
     return ok({ rows: rows.map((r) => over({ ...r, people: seen(J(r.people, [])), topic_name: topicName(r.topic), field_name: nodes.get('f' + r.field)?.name })), total: off ? undefined : (await one(`select count(*) n from queue where ${where.join(' and ')}`, args)).n });
   }
   if (p[0] === 'journal') {
