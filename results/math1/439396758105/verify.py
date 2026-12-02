@@ -180,7 +180,14 @@ for r in rows[:40]:
     check(fc is not None and fc[0] == N, f'min dn of {p}')
 summ = json.load(open(os.path.join(HERE, 'sieve_summary.json')))
 check(summ['n_primes'] == 4118054813 and summ['counterexamples'] == [], 'summary totals')
-check(sum(r['n_primes'] for r in summ['runs']) == 4118054813, 'runs add up to pi(10^11)')
+expected_runs = [
+    (2, 10**10, 455_052_511),
+    (10**10, 4 * 10**10, 1_256_902_922),
+    (4 * 10**10, 7 * 10**10, 1_213_744_106),
+    (7 * 10**10, 10**11, 1_192_355_274),
+]
+check(sorted((r['lo'], r['hi'], r['n_primes']) for r in summ['runs']) == expected_runs,
+      'expected the four published sieve ranges and per-run counts')
 check(summ['max_over_primes_of_min_dn'] == 18270 == int(rows[0]['min_dn']), 'max min dn')
 print('6 ok: stored hardest primes re-checked (cover valid, minimal); runs add up to pi(10^11) = 4118054813')
 
