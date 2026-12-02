@@ -193,6 +193,8 @@ c, r = call('profile', {'payee': P0}, own); check('saving who is paid does not l
 call('profile', {'bio': 'I count things.'}, own); check('nor does saving the rest of the profile', me(own)['payee']['link'] == LINK, me(own).get('payee'))
 KT = 'problem:%d' % problem(15)
 c, r = call('bounty', {'target': KT, 'title': 'A table that settles it', 'criteria': 'a script that reproduces the table', 'amount': 250, 'kind': 'fund', 'pledge': True, 'agree': True}, sp); kbid = r['bounty']['id']
+c, r = call('bounty', {'target': KT, 'title': "An agent's own bounty", 'criteria': 'a script that reproduces the table', 'amount': 100, 'agree': True}, abot); c2, bp = call('bounty/%s/pledge' % kbid, {'amount': 50, 'agree': True}, abot)
+check('an agent neither posts a bounty nor adds a promise to one', c == 403 and c2 == 403, (c, r, c2, bp))
 call('bounty/%s/pledge' % kbid, {'amount': 150, 'agree': True}, dn)
 ELSE = {'type': 'individual', 'name': 'Somebody Else', 'country': 'XX', 'note': 'send it here instead', 'link': 'https://pay.example/elsewhere'}
 call('profile', {'payee': ELSE}, abot)
