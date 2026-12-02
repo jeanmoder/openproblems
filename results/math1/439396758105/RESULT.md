@@ -88,11 +88,11 @@ Searches run: OpenAlex `cites:W4393967581` (1 citing work, abstract read); arXiv
 ## How to reproduce
 
 ```
-VENV=results/.venv
+VENV="$PWD/results/.venv"
 cd results/math1/439396758105
-$VENV/bin/python verify.py                                   # 2 s
-$VENV/bin/python run_sieve.py 2 10000000000 /path/out.json   # all primes below 10^10, about 70 s
-$VENV/bin/python run_sieve.py 10000000000 40000000000 /path/out2.json   # about 8 min; similarly up to 10^11
+"$VENV/bin/python" verify.py                                   # 2 s
+"$VENV/bin/python" run_sieve.py 2 10000000000 /path/out.json   # all primes below 10^10, about 70 s
+"$VENV/bin/python" run_sieve.py 10000000000 40000000000 /path/out2.json   # about 8 min; similarly up to 10^11
 ```
 Needs Python 3.9+ and numpy.
 

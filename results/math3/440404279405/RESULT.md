@@ -104,11 +104,11 @@ Rote sequences conjecture`; `2308.00850`; `pseudostandard attractor "size six" O
 ## How to reproduce
 
 ```
-VENV=results/.venv
+VENV="$PWD/results/.venv"
 cd results/math3/440404279405
-$VENV/bin/python verify.py               # ~3 s, exits 0
-$VENV/bin/python search.py 130           # ~3.5 min, writes search_L130.json
-$VENV/bin/python search_big.py 130 160 6 # ~5 min;  then 160 182 6 (~7 min) and 182 200 6 (~11 min)
+"$VENV/bin/python" verify.py               # ~3 s, exits 0
+"$VENV/bin/python" search.py 130           # ~3.5 min, writes search_L130.json
+"$VENV/bin/python" search_big.py 130 160 6 # ~5 min;  then 160 182 6 (~7 min) and 182 200 6 (~11 min)
                                          # each writes search_big_<from>_<to>_cap6.json
 ```
 Standard library only.

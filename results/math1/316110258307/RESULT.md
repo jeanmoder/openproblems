@@ -79,10 +79,10 @@ What this work adds: a full elementary proof for the paper's exact (unrooted) de
 ## How to reproduce
 
 ```
-VENV=results/.venv
+VENV="$PWD/results/.venv"
 cd results/math1/316110258307
-$VENV/bin/python verify.py            # all checks, ~14 s
-$VENV/bin/python tree.py              # counted |Aut| vs formula for n <= 10, h <= 6 (51 cases, ~8 s); prints one line per case
+"$VENV/bin/python" verify.py            # all checks, ~14 s
+"$VENV/bin/python" tree.py              # counted |Aut| vs formula for n <= 10, h <= 6 (51 cases, ~8 s); prints one line per case
 ```
 (`tree.py some.json` additionally writes the full integers, about 0.6 MB; `tree_table.csv` is the compact version of that file.)
 Needs Python 3.9+ and networkx.

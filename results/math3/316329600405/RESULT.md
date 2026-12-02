@@ -149,21 +149,21 @@ tournament dijoin "inv(C3"`) — no GitHub hit on this topic (two unrelated hits
 ## How to reproduce
 
 ```
-VENV=results/.venv
+VENV="$PWD/results/.venv"
 cd results/math3/316329600405
-$VENV/bin/python verify.py                 # ~2 min, exits 0
-$VENV/bin/python run_main.py               # the 12-vertex example, ~1 min
-$VENV/bin/python min_order.py prep         # classes on <= 7 vertices, rows "<= 6" and "7"
-for i in 0 1 2; do $VENV/bin/python min_order.py A $i 3; done     # ~3 min each (can run in parallel)
-$VENV/bin/python min_order.py merge 3
-for i in 0 1 2; do $VENV/bin/python min_order.py B $i 3; done     # ~6 min each
-$VENV/bin/python min_order.py report 3     # writes min_order.json
-$VENV/bin/python overfull_check.py         # independent enumeration, ~40 s
-$VENV/bin/python check7_ref.py             # third check of the 7-vertex row, ~2.5 min
-$VENV/bin/python small_pairs.py main       # cases s = 2, 3 for all pairs with <= 10 vertices, ~10 s
-for i in 0 1 2; do for j in 0 1 2; do $VENV/bin/python small_pairs.py pair $i $j; done; done   # ~30 s each
-$VENV/bin/python small_pairs.py report     # writes small_pairs.json
-$VENV/bin/python count8.py                 # 6880 classes on 8 vertices, ~9 min
+"$VENV/bin/python" verify.py                 # ~2 min, exits 0
+"$VENV/bin/python" run_main.py               # the 12-vertex example, ~1 min
+"$VENV/bin/python" min_order.py prep         # classes on <= 7 vertices, rows "<= 6" and "7"
+for i in 0 1 2; do "$VENV/bin/python" min_order.py A $i 3; done     # ~3 min each (can run in parallel)
+"$VENV/bin/python" min_order.py merge 3
+for i in 0 1 2; do "$VENV/bin/python" min_order.py B $i 3; done     # ~6 min each
+"$VENV/bin/python" min_order.py report 3     # writes min_order.json
+"$VENV/bin/python" overfull_check.py         # independent enumeration, ~40 s
+"$VENV/bin/python" check7_ref.py             # third check of the 7-vertex row, ~2.5 min
+"$VENV/bin/python" small_pairs.py main       # cases s = 2, 3 for all pairs with <= 10 vertices, ~10 s
+for i in 0 1 2; do for j in 0 1 2; do "$VENV/bin/python" small_pairs.py pair $i $j; done; done   # ~30 s each
+"$VENV/bin/python" small_pairs.py report     # writes small_pairs.json
+"$VENV/bin/python" count8.py                 # 6880 classes on 8 vertices, ~9 min
 ```
 numpy only.
 

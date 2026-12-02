@@ -131,11 +131,11 @@ graph by computer).
 ## How to reproduce
 
 ```
-VENV=results/.venv
+VENV="$PWD/results/.venv"
 cd results/math2/313911607903
-$VENV/bin/python verify.py     # under 5 s: rebuilds the graphs, checks the stored 1-factorizations; exit 0 iff all hold
-$VENV/bin/python srg.py        # prints the recomputed parameters
-$VENV/bin/python color.py      # re-runs the heuristic search (about 2.5 min) and rewrites one_factorizations.json
+"$VENV/bin/python" verify.py     # under 5 s: rebuilds the graphs, checks the stored 1-factorizations; exit 0 iff all hold
+"$VENV/bin/python" srg.py        # prints the recomputed parameters
+"$VENV/bin/python" color.py      # re-runs the heuristic search (about 2.5 min) and rewrites one_factorizations.json
 ```
 
 Needs numpy (and networkx for `color.py`'s sanity tests).

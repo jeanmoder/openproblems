@@ -104,12 +104,12 @@ repository search (queries: `q-binomial quotient positivity Krattenthaler`; `250
 ## How to reproduce
 
 ```
-VENV=results/.venv
+VENV="$PWD/results/.venv"
 cd results/math3/441741991901
-$VENV/bin/python verify.py             # ~80 s, exits 0
-$VENV/bin/python qscan.py A 2 400      # ~10 min   (then: A 401 455, A 456 500)
-$VENV/bin/python qscan.py B 21 50      # ~7 min    (then: B 51 56, B 57 60)
-$VENV/bin/python qscan.py A 2 60 all   # every polynomial quotient, proved cases included
+"$VENV/bin/python" verify.py             # ~80 s, exits 0
+"$VENV/bin/python" qscan.py A 2 400      # ~10 min   (then: A 401 455, A 456 500)
+"$VENV/bin/python" qscan.py B 21 50      # ~7 min    (then: B 51 56, B 57 60)
+"$VENV/bin/python" qscan.py A 2 60 all   # every polynomial quotient, proved cases included
 ```
 Each run writes `scan_<region>_<from>_<to>_<mode>.json`. numpy only.
 

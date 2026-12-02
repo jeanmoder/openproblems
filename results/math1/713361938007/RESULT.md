@@ -104,12 +104,12 @@ Searches run: OpenAlex `cites:W7133619380` (0 citing works); web searches "itera
 ## How to reproduce
 
 ```
-VENV=results/.venv
+VENV="$PWD/results/.venv"
 cd results/math1/713361938007
-$VENV/bin/python verify.py            # 11 s
-$VENV/bin/python verify.py --full     # also repeats the exact search for the passage through 4 (about 2 min)
-$VENV/bin/python run_harm.py /path/harm_results.json    # all numbers of this report, about 2 min
-$VENV/bin/python padic.py 30000 /path/padic_table.csv   # 40 s
+"$VENV/bin/python" verify.py            # 11 s
+"$VENV/bin/python" verify.py --full     # also repeats the exact search for the passage through 4 (about 2 min)
+"$VENV/bin/python" run_harm.py /path/harm_results.json    # all numbers of this report, about 2 min
+"$VENV/bin/python" padic.py 30000 /path/padic_table.csv   # 40 s
 ```
 Needs Python 3.9+, numpy and mpmath.
 
