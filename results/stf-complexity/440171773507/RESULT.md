@@ -296,26 +296,26 @@ Searched: the 17 works citing the paper in OpenAlex (titles and abstracts read; 
 ## How to reproduce
 
 ```
-PY="results/.venv/bin/python -I"
-OUT=results/stf-complexity/440171773507
+PY="$PWD/results/.venv/bin/python"
+OUT="$PWD/results/stf-complexity/440171773507"
 W=/some/empty/work/directory          # about 60 MB
-cd $OUT
+cd "$OUT"
 
-$PY verify.py                                                   # 3 s; needs only the files in this directory
+"$PY" -I verify.py                                                   # 3 s; needs only the files in this directory
 
 # full pipeline from the public archive (numpy, scipy, pandas, matplotlib; at most 4 processes; about 10 minutes)
 mkdir -p $W/dl $W/tests
 curl -L -A "research-script/1.0" -o $W/dl/scardec.tar.bz2 https://scardec.projects.sismo.ipgp.fr/sourcefunction_archive_all.tar.bz2
-$PY code/parse_scardec.py $W/dl/scardec.tar.bz2 $W/stf_all.npz             # streams the archive, nothing is unpacked
-$PY code/run_catalogue.py $W/stf_all.npz $W/baseline.csv                   # decay and BRE of every event, 30 s
-$PY code/compare_with_paper.py $W/baseline.csv                             # comparison with the paper's numbers
-$PY code/run_tests.py $W/stf_all.npz $W/baseline.csv $W/tests              # equalisation, null models, known-truth tests, 6 min
-$PY code/taper_test.py $W/stf_all.npz $W/baseline.csv $W/tests/taper.csv   # ramps instead of cut ends, 1 min
-$PY code/analyze.py $W/tests $OUT                                          # summary.json, cached tables, trends.png
-$PY code/bandlimit.py $W/stf_all.npz $W/baseline.csv $OUT/bandlimit.json $OUT/bandlimit.png
-$PY code/check_emulation.py $W/stf_all.npz $W/baseline.csv $W/tests/nulls.csv $OUT/emulation_check.json $OUT/emulation_check.png
-$PY code/make_result.py $OUT
-$PY code/selfcheck.py $W/stf_all.npz $W/baseline.csv $OUT/nulls.csv.gz $OUT/events.csv.gz   # prints the self-checks quoted above, 30 s
+"$PY" -I code/parse_scardec.py $W/dl/scardec.tar.bz2 $W/stf_all.npz             # streams the archive, nothing is unpacked
+"$PY" -I code/run_catalogue.py $W/stf_all.npz $W/baseline.csv                   # decay and BRE of every event, 30 s
+"$PY" -I code/compare_with_paper.py $W/baseline.csv                             # comparison with the paper's numbers
+"$PY" -I code/run_tests.py $W/stf_all.npz $W/baseline.csv $W/tests              # equalisation, null models, known-truth tests, 6 min
+"$PY" -I code/taper_test.py $W/stf_all.npz $W/baseline.csv $W/tests/taper.csv   # ramps instead of cut ends, 1 min
+"$PY" -I code/analyze.py $W/tests "$OUT"                                          # summary.json, cached tables, trends.png
+"$PY" -I code/bandlimit.py $W/stf_all.npz $W/baseline.csv "$OUT/bandlimit.json" "$OUT/bandlimit.png"
+"$PY" -I code/check_emulation.py $W/stf_all.npz $W/baseline.csv $W/tests/nulls.csv "$OUT/emulation_check.json" "$OUT/emulation_check.png"
+"$PY" -I code/make_result.py "$OUT"
+"$PY" -I code/selfcheck.py $W/stf_all.npz $W/baseline.csv "$OUT/nulls.csv.gz" "$OUT/events.csv.gz"   # prints the self-checks quoted above, 30 s
 ```
 
 The archive used had sha256 `595bf8471dfa5ac7386e62447690e4709c403ca90f878c587adb51cd087f0a5c` (31,859,337 bytes; the site says "Last update: 2026/10/23"). The SCARDEC group revises it, so later downloads may differ slightly.

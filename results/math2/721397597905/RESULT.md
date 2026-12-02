@@ -110,11 +110,11 @@ definition is A or B, its conjecture is confirmed up to 10 vertices; the paper m
 ## How to reproduce
 
 ```
-VENV=results/.venv
+VENV="$PWD/results/.venv"
 cd results/math2/721397597905
-$VENV/bin/python verify.py     # about 20 s; needs the graph catalogue (G6DIR, see g6util.py)
-$VENV/bin/python census.py     # the census alone (about 25 s) -> census.json
-$VENV/bin/python candidates.py # candidate definitions on a few small graphs
+"$VENV/bin/python" verify.py     # about 20 s; needs the graph catalogue (G6DIR, see g6util.py)
+"$VENV/bin/python" census.py     # the census alone (about 25 s) -> census.json
+"$VENV/bin/python" candidates.py # candidate definitions on a few small graphs
 ```
 
 ## Draft note to the authors

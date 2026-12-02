@@ -127,14 +127,14 @@ Further facts from the enumeration (`minimisers_table.csv`, `minimisers_all.json
 ## How to reproduce
 
 ```
-VENV=results/.venv
+VENV="$PWD/results/.venv"
 cd results/math2/438803684204
-$VENV/bin/python verify.py           # 4 s (table, minimiser lists, rescan of n <= 9); exit 0 iff all hold
-$VENV/bin/python verify.py --full    # 65 s, also rescans the 11,716,571 connected graphs on 10 vertices
+"$VENV/bin/python" verify.py           # 4 s (table, minimiser lists, rescan of n <= 9); exit 0 iff all hold
+"$VENV/bin/python" verify.py --full    # 65 s, also rescans the 11,716,571 connected graphs on 10 vertices
 # to regenerate everything from the catalogue (G6DIR, see g6util.py):
-for n in 2 3 4 5 6 7 8 9; do $VENV/bin/python minimizers.py $n; done
-$VENV/bin/python minimizers.py 10 0 2 & $VENV/bin/python minimizers.py 10 1 2 & wait    # 1.5 min each
-$VENV/bin/python analyse.py && $VENV/bin/python refine.py                               # table + exact minimiser lists
+for n in 2 3 4 5 6 7 8 9; do "$VENV/bin/python" minimizers.py $n; done
+"$VENV/bin/python" minimizers.py 10 0 2 & "$VENV/bin/python" minimizers.py 10 1 2 & wait    # 1.5 min each
+"$VENV/bin/python" analyse.py && "$VENV/bin/python" refine.py                               # table + exact minimiser lists
 ```
 
 Files: `minimisers_table.csv` (one row per (n,m): counts, a minimiser, best unbalanced graph, gap),

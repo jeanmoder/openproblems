@@ -112,15 +112,15 @@ that proves or explains Conjecture 11.1, the p = 2 remark, or the law in (d).**
 ## How to reproduce
 
 ```
-VENV=results/.venv
+VENV="$PWD/results/.venv"
 cd results/math3/431916565311
-$VENV/bin/python verify.py                      # ~40 s, exits 0
-$VENV/bin/python t11.py 500000                  # ~17 min, writes t11_N500000.json
-$VENV/bin/python t11_law.py 300000              # ~4 min, writes law_N300000.json
-$VENV/bin/python law_other_sequences.py 20000   # ~1 min
-$VENV/bin/python table9.py                      # ~15 s
-$VENV/bin/python law_controls.py                # ~1 min: Delannoy / t11 controls, Eisenstein identity
-$VENV/bin/python mechanism_check.py 7 5         # exploratory
+"$VENV/bin/python" verify.py                      # ~40 s, exits 0
+"$VENV/bin/python" t11.py 500000                  # ~17 min, writes t11_N500000.json
+"$VENV/bin/python" t11_law.py 300000              # ~4 min, writes law_N300000.json
+"$VENV/bin/python" law_other_sequences.py 20000   # ~1 min
+"$VENV/bin/python" table9.py                      # ~15 s
+"$VENV/bin/python" law_controls.py                # ~1 min: Delannoy / t11 controls, Eisenstein identity
+"$VENV/bin/python" mechanism_check.py 7 5         # exploratory
 ```
 Standard library only.
 

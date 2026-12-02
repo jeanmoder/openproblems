@@ -103,10 +103,10 @@ Searches run: OpenAlex `cites:W7223774781` (0 citing works) and `cites:W71241650
 ## How to reproduce
 
 ```
-VENV=results/.venv
+VENV="$PWD/results/.venv"
 cd results/math1/712416506302
-$VENV/bin/python verify.py          # all checks, ~30 s
-$VENV/bin/python pal.py 60          # brute-force table of W_m for m <= 60 (seconds); pal.py 256 took 7.6 min here (memory use not measured; arrays of 256^3 states)
+"$VENV/bin/python" verify.py          # all checks, ~30 s
+"$VENV/bin/python" pal.py 60          # brute-force table of W_m for m <= 60 (seconds); pal.py 256 took 7.6 min here (memory use not measured; arrays of 256^3 states)
 ```
 Needs Python 3.9+ and numpy.
 

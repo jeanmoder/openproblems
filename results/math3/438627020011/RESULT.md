@@ -140,11 +140,11 @@ discusses Conjecture 2. A later search of GitHub issues and pull requests found 
 ## How to reproduce
 
 ```
-VENV=results/.venv
+VENV="$PWD/results/.venv"
 cd results/math3/438627020011
-$VENV/bin/python verify.py            # ~7 s, exits 0
-$VENV/bin/python enumerate_dss.py 14  # census table, ~1 min
-$VENV/bin/python covering.py          # m_3(3) = 5, m_3(4) = 7, ~5 s
+"$VENV/bin/python" verify.py            # ~7 s, exits 0
+"$VENV/bin/python" enumerate_dss.py 14  # census table, ~1 min
+"$VENV/bin/python" covering.py          # m_3(3) = 5, m_3(4) = 7, ~5 s
 ```
 Only the Python standard library is used.
 

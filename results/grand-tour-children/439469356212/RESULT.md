@@ -182,12 +182,12 @@ Scaled to the 1,275 entries:
 ## How to reproduce
 
 ```
-VENV=results/.venv
+VENV="$PWD/results/.venv"
 cd results/grand-tour-children/439469356212
 
 # check the headline numbers (needs pandas and numpy)
-$VENV/bin/python -I verify.py
-$VENV/bin/python -I verify.py --offline
+"$VENV/bin/python" -I verify.py
+"$VENV/bin/python" -I verify.py --offline
 
 # full rebuild in a scratch directory R (about 53 MB of downloads)
 R=/path/to/scratch; mkdir -p $R/sdr $R/sweet $R/dump $R/build
@@ -196,16 +196,16 @@ for f in traveler-names-gender-and-entry-origin.tsv dates-of-birth-and-death.tsv
 curl -sL -A research-script/1.0 -o $R/sweet/ages.tsv https://stacks.stanford.edu/file/druid:mz598ph0356/travelers-itineraries-with-age-age-groups-timeslices.tsv
 curl -sL -A research-script/1.0 -o $R/dump/entries.bson https://raw.githubusercontent.com/cestastanford/grandtour/47ad321578eaf50298f982abbd4fe1c5756c2017/dump/grandtour/entries.bson
 
-$VENV/bin/python -I scripts/build_ages.py $R/sdr $R/build
-$VENV/bin/python -I scripts/crosscheck_sweet.py $R/sweet/ages.tsv $R/build
-$VENV/bin/python -I scripts/dump_to_jsonl.py $R/dump/entries.bson $R/entries_latest.jsonl scripts
-$VENV/bin/python -I scripts/build_mentions.py $R/entries_latest.jsonl $R/build
-$VENV/bin/python -I scripts/sample_mentions.py $R/build $R/entries_latest.jsonl $R/packets
-$VENV/bin/python -I scripts/build_undated.py $R/sdr $R/build $R/entries_latest.jsonl $R/packets_undated
-$VENV/bin/python -I scripts/check_against_text.py $R/build $R/entries_latest.jsonl $R/packets_check
-$VENV/bin/python -I scripts/estimate.py $R/build classifications $R/entries_latest.jsonl
+"$VENV/bin/python" -I scripts/build_ages.py $R/sdr $R/build
+"$VENV/bin/python" -I scripts/crosscheck_sweet.py $R/sweet/ages.tsv $R/build
+"$VENV/bin/python" -I scripts/dump_to_jsonl.py $R/dump/entries.bson $R/entries_latest.jsonl scripts
+"$VENV/bin/python" -I scripts/build_mentions.py $R/entries_latest.jsonl $R/build
+"$VENV/bin/python" -I scripts/sample_mentions.py $R/build $R/entries_latest.jsonl $R/packets
+"$VENV/bin/python" -I scripts/build_undated.py $R/sdr $R/build $R/entries_latest.jsonl $R/packets_undated
+"$VENV/bin/python" -I scripts/check_against_text.py $R/build $R/entries_latest.jsonl $R/packets_check
+"$VENV/bin/python" -I scripts/estimate.py $R/build classifications $R/entries_latest.jsonl
 # then compare $R/build/*.csv and *.json with data/ (they were byte-identical when this was tested)
-$VENV/bin/python -I scripts/make_result_json.py .     # rewrites result.json from ./data
+"$VENV/bin/python" -I scripts/make_result_json.py .     # rewrites result.json from ./data
 ```
 
 The reading packets written to `$R/packets*` contain passages of entry text; they are what was read for the hand classification and must not be redistributed. `scripts/lookup.py` shows which entries exist for a family.

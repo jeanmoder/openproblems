@@ -267,11 +267,11 @@ Numerically 2^{H(DC_n)} = 2.3434, 3.5224, 4.6269, 5.6945 for n = 3, 4, 5, 6, mat
 ## How to reproduce
 
 ```
-VENV=results/.venv
+VENV="$PWD/results/.venv"
 cd results/math2/304650524506
-$VENV/bin/python verify.py          # about 15 s; exits 0 iff every check passes
-$VENV/bin/python exhaust_small.py   # all labelled digraphs, n = 2..5 (about 10 s) -> exhaust_small.json
-$VENV/bin/python exhaust6.py        # every 6-vertex digraph class (about 2.5 min) -> exhaust6.json
+"$VENV/bin/python" verify.py          # about 15 s; exits 0 iff every check passes
+"$VENV/bin/python" exhaust_small.py   # all labelled digraphs, n = 2..5 (about 10 s) -> exhaust_small.json
+"$VENV/bin/python" exhaust6.py        # every 6-vertex digraph class (about 2.5 min) -> exhaust6.json
 ```
 
 Needs only numpy and mpmath.

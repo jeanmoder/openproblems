@@ -322,25 +322,26 @@ Medians and ranges of species values, in units of 10^-9 per site per generation.
 
 ## How to reproduce
 
-Python 3.9 or later with pandas, openpyxl and requests. Network access is needed (Crossref, GitHub, Europe PMC, NCBI, bioRxiv API). Run from this folder.
+Python 3.9 or later with pandas, openpyxl and requests. Network access is needed (Crossref, GitHub, Europe PMC, NCBI, bioRxiv API). Run from the repository root.
 
 ```
-PY=results/.venv/bin/python
+PY="$PWD/results/.venv/bin/python"
+cd results/mutation-rate/438125192509
 
-$PY verify.py             # DOIs, checksums, all counts; about 5 seconds here
-$PY verify.py --quotes    # also re-opens every source and re-finds every quotation; 2 to 5 minutes, set by Europe PMC response times
+"$PY" verify.py             # DOIs, checksums, all counts; about 5 seconds here
+"$PY" verify.py --quotes    # also re-opens every source and re-finds every quotation; 2 to 5 minutes, set by Europe PMC response times
 
 # rebuild from the sources, in this order
-$PY code/seed_counts.py         # the two pinned versions of the authors' file (about 300 kB)
-$PY code/extract_bergeron.py    # Supplementary Tables of Bergeron et al. 2023 (archive of about 6 MB)
-$PY code/extract_wang2026.py    # Supplementary Tables of Wang et al. 2026 (about 3 MB)
-$PY code/build_estimates.py     # writes estimates.csv
-$PY code/amphibian_context.py
-$PY code/check_quotes.py
-$PY code/update_counts.py
-$PY code/class_summary.py
-$PY code/make_search_log.py     # writes search_log.md from data/search_log.jsonl
-$PY code/build_result.py        # writes RESULT.md and result.json
+"$PY" code/seed_counts.py         # the two pinned versions of the authors' file (about 300 kB)
+"$PY" code/extract_bergeron.py    # Supplementary Tables of Bergeron et al. 2023 (archive of about 6 MB)
+"$PY" code/extract_wang2026.py    # Supplementary Tables of Wang et al. 2026 (about 3 MB)
+"$PY" code/build_estimates.py     # writes estimates.csv
+"$PY" code/amphibian_context.py
+"$PY" code/check_quotes.py
+"$PY" code/update_counts.py
+"$PY" code/class_summary.py
+"$PY" code/make_search_log.py     # writes search_log.md from data/search_log.jsonl
+"$PY" code/build_result.py        # writes RESULT.md and result.json
 ```
 
 The searches can be repeated with the scripts in `code/search/` and the literal queries in `data/search_log.jsonl`; hit counts will grow with time. `code/ncbi_taxonomy.py` rebuilds the taxonomy cache.

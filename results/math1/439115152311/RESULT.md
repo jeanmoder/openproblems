@@ -91,11 +91,11 @@ What this work adds: a ten-line elementary proof (no classification), the "if an
 ## How to reproduce
 
 ```
-VENV=results/.venv
+VENV="$PWD/results/.venv"
 cd results/math1/439115152311
-$VENV/bin/python verify.py                    # all checks, < 1 s
-$VENV/bin/python sn_table.py 30 sn_table.csv  # table for n <= 30, ~12 s
-$VENV/bin/python product_remark.py            # S_n x S_m by-product, ~10 s
+"$VENV/bin/python" verify.py                    # all checks, < 1 s
+"$VENV/bin/python" sn_table.py 30 sn_table.csv  # table for n <= 30, ~12 s
+"$VENV/bin/python" product_remark.py            # S_n x S_m by-product, ~10 s
 ```
 Needs Python 3.9+ and networkx (any environment with networkx works).
 

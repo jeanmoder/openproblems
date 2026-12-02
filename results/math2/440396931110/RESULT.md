@@ -133,15 +133,15 @@ Consequences, e.g.: any graph having C4, K_{1,3}, K_{1,4} or P5 as a connected c
 ## How to reproduce
 
 ```
-VENV=results/.venv
+VENV="$PWD/results/.venv"
 cd results/math2/440396931110
-$VENV/bin/python verify.py               # 25 s: independent check of all 13,593 witnesses (exit 0 iff all hold)
-$VENV/bin/python verify.py --sample 1500 # 5 s spot check
+"$VENV/bin/python" verify.py               # 25 s: independent check of all 13,593 witnesses (exit 0 iff all hold)
+"$VENV/bin/python" verify.py --sample 1500 # 5 s spot check
 # to regenerate the witnesses from the catalogue (G6DIR, see g6util.py):
-$VENV/bin/python search.py 9             # targets of order 3..7, hosts up to 9 vertices (4 s)      -> search_N9.json
-$VENV/bin/python search8.py              # targets of order 8, hosts on 8 and 9 vertices (1.5 min)  -> search8_N9.json
-$VENV/bin/python search8_N10.py          # the 94 remaining targets, hosts on 10 vertices (3 min, about 1.5 GB RAM) -> search8_N10.json
-$VENV/bin/python assemble.py             # adds the K8 pair, writes witnesses.csv.gz and summary.json
+"$VENV/bin/python" search.py 9             # targets of order 3..7, hosts up to 9 vertices (4 s)      -> search_N9.json
+"$VENV/bin/python" search8.py              # targets of order 8, hosts on 8 and 9 vertices (1.5 min)  -> search8_N9.json
+"$VENV/bin/python" search8_N10.py          # the 94 remaining targets, hosts on 10 vertices (3 min, about 1.5 GB RAM) -> search8_N10.json
+"$VENV/bin/python" assemble.py             # adds the K8 pair, writes witnesses.csv.gz and summary.json
 ```
 
 Files: `witnesses.csv.gz` (columns n, G, host order, H1, H2 in graph6), `summary.json`.

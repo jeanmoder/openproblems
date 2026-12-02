@@ -88,11 +88,11 @@ proves, refutes or extends the verification of this conjecture.**
 ## How to reproduce
 
 ```
-VENV=results/.venv
+VENV="$PWD/results/.venv"
 cd results/math3/441709986802
-$VENV/bin/python verify.py            # ~7 s, exits 0
-$VENV/bin/python ppsieve.py 1e9       # ~7 min, ~400 MB RAM; writes X4_M1000000000.npy
-$VENV/bin/python far_range.py 1e9 2e7 # ~1 min; prints N*
+"$VENV/bin/python" verify.py            # ~7 s, exits 0
+"$VENV/bin/python" ppsieve.py 1e9       # ~7 min, ~400 MB RAM; writes X4_M1000000000.npy
+"$VENV/bin/python" far_range.py 1e9 2e7 # ~1 min; prints N*
 ```
 numpy only.
 

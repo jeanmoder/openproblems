@@ -262,15 +262,15 @@ Each term of β is decreasing in a (derivatives −2(a+1)/(a−1)³, −8a²(a+3
 ## How to reproduce
 
 ```
-VENV=results/.venv
+VENV="$PWD/results/.venv"
 cd results/math2/312298426406
-$VENV/bin/python verify.py                 # about 25 s; needs the graph catalogue (G6DIR, see g6util.py)
-$VENV/bin/python verify.py --no-catalogue  # about 15 s; counterexamples only, no catalogue needed
-$VENV/bin/python exhaust.py 9              # method 1, one order (n = 10: run "exhaust.py 10 0 2" and "exhaust.py 10 1 2", 3 min each)
-$VENV/bin/python exhaust2.py 9             # method 2 (n = 10: "exhaust2.py 10 0 2" and "exhaust2.py 10 1 2", 2 min each)
-$VENV/bin/python exact_all.py              # exact recomputation of all 130 violators -> counterexamples_n9_n10.csv
-$VENV/bin/python trees.py 4 20             # all trees up to 20 vertices (about 2.5 min)
-$VENV/bin/python families.py               # barbell families
+"$VENV/bin/python" verify.py                 # about 25 s; needs the graph catalogue (G6DIR, see g6util.py)
+"$VENV/bin/python" verify.py --no-catalogue  # about 15 s; counterexamples only, no catalogue needed
+"$VENV/bin/python" exhaust.py 9              # method 1, one order (n = 10: run "exhaust.py 10 0 2" and "exhaust.py 10 1 2", 3 min each)
+"$VENV/bin/python" exhaust2.py 9             # method 2 (n = 10: "exhaust2.py 10 0 2" and "exhaust2.py 10 1 2", 2 min each)
+"$VENV/bin/python" exact_all.py              # exact recomputation of all 130 violators -> counterexamples_n9_n10.csv
+"$VENV/bin/python" trees.py 4 20             # all trees up to 20 vertices (about 2.5 min)
+"$VENV/bin/python" families.py               # barbell families
 ```
 
 Files: `counterexamples_n9_n10.csv` (130 graphs, exact values), `scan_summary.json` (counts per n, both methods),

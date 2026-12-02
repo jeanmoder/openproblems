@@ -89,12 +89,12 @@ Searches run: OpenAlex `cites:W4400921916` (0 citing works); web searches "produ
 ## How to reproduce
 
 ```
-VENV=results/.venv
+VENV="$PWD/results/.venv"
 cd results/math1/440092191603
-$VENV/bin/python verify.py                       # 4 s
-$VENV/bin/python brute_pairs_numpy.py 40000      # 3 s
+"$VENV/bin/python" verify.py                       # 4 s
+"$VENV/bin/python" brute_pairs_numpy.py 40000      # 3 s
 # full run (roughly one CPU-hour, not timed precisely; writes y,z,x lines; can be split by y-range):
-$VENV/bin/python pent.py 2 1000000 40 /path/to/triples.csv
+"$VENV/bin/python" pent.py 2 1000000 40 /path/to/triples.csv
 ```
 Needs Python 3.9+ and numpy.
 
