@@ -486,9 +486,14 @@ const SECTIONS = {
 async function nodeSection(n, sec, sp, off) {
   // a list of problems opens with the ones that carry an open bounty, then the ones people posted; the map's own follow, without those again
   const { lead, pids } = sec === 'problems' ? await leadOf(n, sp) : { lead: [], pids: [] };
-  if (sec === 'problems' && n.level === 3 && (off > 0 || ['kind', 'stage', 'wt', 'desk', 'funded', 'since'].some((k) => sp.get(k)))) {
-    const f = fileOf('problem_topic', +n.id.slice(1) % 256);
-    if (!f) return { lead: off ? [] : lead, rows: [] };
+  const topic = sec === 'problems' && n.level === 3;
+  const paged = topic && (off > 0 || ['kind', 'stage', 'wt', 'desk', 'funded', 'since'].some((k) => sp.get(k)));
+  const row = paged ? null : await nodeCols(n.id, SECTIONS[sec]);
+  const preview = sec === 'problems' ? (J(row?.problems, []) || []).filter((p) => !pids.includes(p.pid)) : [];
+  // a short representative list can hide the rest of the topic: the page stops paging when fewer than PAGE rows come back.
+  const shortPreview = topic && !paged && preview.length < PAGE && (stat.get(n.id)?.n_prob || 0) > preview.length + pids.length;
+  const f = paged || shortPreview ? fileOf('problem_topic', +n.id.slice(1) % 256) : null;
+  if (f) {
     const where = ['topic = ?', 'not meta'], args = [+n.id.slice(1)];
     if (pids.length) { where.push(`pid not in (${pids.map(() => '?').join(',')})`); args.push(...pids); }
     for (const k of ['kind', 'stage', 'wt']) if (sp.get(k)) { where.push(`${k} = ?`); args.push(clean(sp.get(k), 30)); }
@@ -498,11 +503,11 @@ async function nodeSection(n, sec, sp, off) {
     const rows = await all(`select pid, sentence s, kind, stage, wt, desk, year, cites, fwci, title, people, n_authors n, usd, n_same from ${f} where ${where.join(' and ')} order by r limit ? offset ?`, [...args, PAGE, off]);
     return { lead: off ? [] : lead, rows: rows.map((p) => over({ ...p, people: seen(J(p.people, [])) })), paged: true };
   }
-  const row = await nodeCols(n.id, SECTIONS[sec]);
+  if (paged) return { lead: off ? [] : lead, rows: [] };
   if (!row) return sec === 'problems' ? { lead, rows: [] } : {};
   if (sec === 'open') return { themes: (J(row.themes, []) || []).map((t) => ({ ...t, v: votesOf('keyword:' + t.slug), problems: (t.problems || []).map(over) })) };
   if (sec === 'momentum') return { rows: (J(row.momentum, []) || []).map((d) => ({ ...d, v: votesOf('keyword:' + d.slug) })) };
-  if (sec === 'problems') return { lead, rows: (J(row.problems, []) || []).filter((p) => !pids.includes(p.pid)).map((p) => over({ ...p, topic_name: n.level < 3 ? topicName(p.topic) : undefined })) };
+  if (sec === 'problems') return { lead, rows: preview.map((p) => over({ ...p, topic_name: n.level < 3 ? topicName(p.topic) : undefined })) };
   if (sec === 'people') return { rows: seen(J(row.people, []) || []) };
   if (sec === 'conferences') return { said: J(row.said, []), venues: J(row.venues, []), papers: J(row.conf_papers, []) };
   if (sec === 'journals') return { rows: J(row.journals, []) || [] };
