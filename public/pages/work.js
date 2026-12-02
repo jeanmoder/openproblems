@@ -30,7 +30,7 @@ export async function resultPage(pid) {
     h('p', {}, r.headline),
     r.adds ? h('p', {}, h('b', {}, 'what this work adds: '), r.adds) : null,
     [p, ...(r.also_problems || [])].filter(Boolean).length ? [h('h3', {}, 'the problem, as the map lists it'),
-      [p, ...(r.also_problems || [])].filter(Boolean).map((q) => h('div', { class: 'prop' }, h('div', { class: 'b' }, tag(q.kind), a('q/' + q.pid, q.s)), peopleLine(q.people, q.people.length, 'stated by: '),
+      [p, ...(r.also_problems || [])].filter(Boolean).map((q) => h('div', { class: 'prop' }, h('div', { class: 'b' }, tag(q.kind), a('q/' + q.pid, math(q.s))), peopleLine(q.people, q.people.length, 'stated by: '),
         h('div', { class: 'm' }, sep([q.title && `“${q.title}”`, q.source_name, q.year, q.usd > 0 && usd(q.usd) + ' traced']))))] : null,
     r.earlier?.length ? [h('h3', {}, 'settled earlier by others ', h('span', { class: 'muted' }, 'none of it in a journal; the map still listed the problem as open')),
       h('ul', { class: 'rows', style: 'max-width:860px' }, r.earlier.map((e) => row(h('span', { class: 'nm' }, e.what, e.url ? [' ', h('a', { class: 'ext', href: e.url, target: '_blank', rel: 'noopener' }, '↗')] : null), h('span', { class: 'sub' }, sep([e.who, e.where])), h('span', { class: 'num' }, e.date))))] : null,
