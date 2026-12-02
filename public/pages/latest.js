@@ -4,9 +4,11 @@ import { h, api, a, ext, full, when, sep, row, empty, tag, pager, query, tint, m
 import { solutionRow, verifyLine } from './solutions.js';
 import { workingRow } from './working.js';
 
+let verifyCount = 0;
 const LISTS = {
   // two kinds of bounty: money on a problem, for whoever solves it; and money on a solution, for the people who verify it
-  bounties: { rows: (off) => Promise.all([api('bounties?offset=' + off), off ? { rows: [] } : api('verify-bounties')]).then(([b, v]) => {
+  bounties: { rows: (off) => Promise.all([api('bounties?offset=' + (off ? off - verifyCount : 0)), off ? { rows: [] } : api('verify-bounties')]).then(([b, v]) => {
+      if (!off) verifyCount = v.rows ? v.rows.length : 0;
       const all = [...b.rows, ...v.rows.map((x) => ({ ...x, verify: true }))].sort((x, y) => y.created - x.created); all.wall = (b.rows.wall || 0) + (v.rows.wall || 0); return all; }), none: 'no bounties yet',
     draw: (b) => (b.verify ? verifyLine(b) : h('div', {}, bountyLine(b), b.created ? h('div', { class: 'm indent' }, 'posted ' + when(b.created)) : null)),
     next: () => ['open any problem to put a bounty on it, or any solution to pay for it to be verified. ', a('explore', 'explore open problems →')] },
