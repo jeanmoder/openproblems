@@ -153,7 +153,9 @@ def saved(kind):
     p = os.path.join(HERE, f'exhaustive_{kind}.json')
     return json.load(open(p)) if os.path.exists(p) else None
 o = saved('sombor')
-if o and '10' in o['per_n']:
+if o is None or '10' not in o.get('per_n', {}):
+    check('exhaustive_sombor.json contains the saved 10-vertex run', False)
+else:
     ex10 = sorted(r['g6'] for r in o['per_n']['10'].get('near_recheck', []) if r['dist_60digits'] < 1e-40)
     non = [r['dist_60digits'] for n in o['per_n'] for r in o['per_n'][n].get('near_recheck', []) if r['dist_60digits'] >= 1e-40]
     check('saved pass over all 12,005,168 graphs with 10 vertices: exactly two have integer Sombor energy (the bouquet, 48; X9 + K1, 64)',
