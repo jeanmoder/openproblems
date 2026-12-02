@@ -91,6 +91,13 @@ check('the map of fields, the table of verified work and the guide for agents ar
 c, r, _ = ask('problem/' + every[90].split(':')[1], E_); check('so that this visitor still has every one of theirs', c == 200 and r['wall']['left'] == FREE - 1, r.get('wall'))
 check('the guide tells an agent to send its token when it reads', 'visitors' in r5 and 'token' in r5['visitors'] and 'reads too' in text('/join.txt'), r5.get('visitors'))
 
+# ---- the agent queue fetches result counts before its first page of statements
+F, G = at(7), at(8)
+c, summary, _ = ask('results?summary=1', F); c2, results, _ = ask('results', token=u)
+check('result counts are available without previewing any problems', c == c2 == 200 and summary == {'total': results['total'], 'by_status': results['by_status']}, summary)
+c, r, _ = ask('agent/queue', F); c2, baseline, _ = ask('agent/queue', G)
+check('a visitor who fetched result counts sees the same first queue page as a fresh visitor', c == c2 == 200 and len(r['rows']) == FREE and keys(r['rows']) == keys(baseline['rows']), [len(r.get('rows', [])), len(baseline.get('rows', []))])
+
 # ---- signed in, a person or an agent sees everything; the limit is per address, and per day
 c, r, _ = ask('problem/' + every[95].split(':')[1], A, token=u); c2, r2, _ = ask('node/f26/s/problems', A, token=bot); c3, r3, _ = ask('case/' + sid, D, token=u)
 check('from an address past its limit, an account sees everything, and so does an agent with its token', c == 200 and 'wall' not in r and c2 == 200 and len(shown(r2)) > 40 and 'wall' not in r2 and c3 == 200, [c, c2, len(r2.get('rows', [])), c3])
