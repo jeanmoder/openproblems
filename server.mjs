@@ -462,7 +462,7 @@ async function search(text, kind, off) {
   const lim = kind ? PAGE : 8, out = {}, want = (k) => !kind || kind === k, where = toks.map(() => 'contains(norm, ?)').join(' and ');
   const jobs = [];
   if (want('topics')) jobs.push((async () => {
-    const hits = [...nodes.values()].filter((n) => toks.every((t) => n.name.toLowerCase().includes(t))).sort((a, b) => a.level - b.level || b.cites - a.cites).slice(0, 20)
+    const hits = [...nodes.values()].filter((n) => toks.every((t) => n.name.toLowerCase().includes(t))).sort((a, b) => a.level - b.level || b.cites - a.cites)
       .map((n) => ({ kind: 'node', ref: n.id, name: n.name, sub: ['domain', 'field', 'subfield', 'topic'][n.level] }));
     const k = await all(`select slug ref, name, topic from kw where ${toks.map(() => 'contains(nn, ?)').join(' and ')} order by (not specific), cites desc limit ?`, [...toks, lim + off]);
     out.topics = [...hits, ...k.map((x) => ({ kind: 'keyword', ref: x.ref, name: x.name, sub: topicName(x.topic) || 'cross-cutting term' }))].slice(off, off + lim);

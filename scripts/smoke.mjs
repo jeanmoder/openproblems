@@ -27,6 +27,7 @@ const checks = [
   ['node · people', async () => (await get('node/t10462/s/people')).j.rows.length > 20],
   ['microfield', async () => (await get('kw/reinforcement-learning')).j.problems.length > 5],
   ['problem', async () => { const p = (await get('node/t10462/s/problems')).j.rows[0]; return (await get('problem/' + p.pid)).j.sentence === p.s; }],
+  ['topic search · full list keeps more than 20 matching taxonomy nodes', async () => (await get('search?q=engineering&kind=topics')).j.topics.filter((x) => x.kind === 'node').length > 20],
   ['person search + page', async () => { const s = (await get('search?q=francisco+herrera&kind=people')).j.people[0]; return !!(await get('person/' + s.id)).j.recent; }],
   ['explore', async () => (await get('explore?node=f27')).j.rows.length === 50],
   ['queue', async () => (await get('queue')).j.rows.length > 10],
