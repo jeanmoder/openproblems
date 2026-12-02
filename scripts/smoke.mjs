@@ -34,6 +34,11 @@ const checks = [
   ['funder', async () => (await get('funder/4320332161')).j.portfolio.length > 5],
   ['the two sections that were removed are gone', async () => (await get('schemes')).status === 404 && (await get('self?q=history')).status === 404],
   ['work board', async () => Array.isArray((await get('cases')).j.rows)],
+  ['results · NumPy checker input', async () => { const d = (await get('result/441709986802')).j;
+    const entry = d.files?.find((f) => f.name === 'X4_M1000000000.npy');
+    if (!entry) return false;
+    const r = await fetch(`${base}/rf/${d.key}/${entry.name}`), bytes = Buffer.from(await r.arrayBuffer());
+    return r.ok && r.headers.get('content-type') === 'application/octet-stream' && entry.size === bytes.length && bytes.subarray(0, 6).equals(Buffer.from([0x93, 0x4e, 0x55, 0x4d, 0x50, 0x59])); }],
   ['results · list', async () => { const r = (await get('results')).j; return r.total === r.rows.length && r.rows.every((x) => x.status && x.headline && x.problem?.s); }],
   ['results · one, with its write-up and files', async () => { const r = (await get('results')).j.rows[0]; if (!r) return true; const d = (await get('result/' + r.pid)).j;
     const f = await fetch(`${base}/rf/${d.key}/RESULT.md`); return d.markdown.length > 500 && d.files.some((x) => x.name === 'verify.py') && f.ok && /sandbox/.test(f.headers.get('content-security-policy') || '') && (await get('problem/' + r.pid)).j.result.status === r.status; }],
