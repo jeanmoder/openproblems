@@ -12,12 +12,20 @@ Re-derives quickly (about 1.5 minutes, exact integer arithmetic, standard librar
  (e) the law  T(pn) = T(n) + n T(n-1) (T(p) - T(1))  (mod p^2)  for all primes p and all n >= 2, p n <= NV;
  (f) (c), (d), (e) again up to 100000 with the memory-light routines of t11.py and t11_law.py
      (these keep only residues of T(n)), which reproduces Cooper's own test range p n <= 10^5.
-Exits non-zero on failure."""
+Reads the two published long-run summaries. Exits non-zero on failure."""
 import sys, time, json
+from pathlib import Path
 
 t0 = time.time()
 FAIL = []
 NV = 20000
+
+try:
+    here = Path(__file__).resolve().parent
+    big = json.loads((here / "t11_N500000.json").read_text())
+    law = json.loads((here / "law_N300000.json").read_text())
+except FileNotFoundError as exc:
+    sys.exit(f"VERIFICATION FAILED: missing long-run summary {Path(exc.filename).name}")
 
 
 def check(cond, msg):
@@ -145,14 +153,9 @@ check(res["failures"] == [] and res["primes_with_T(p)=4_mod_p^2"] == [2, 59, 558
       "t11_law.py, N = %d: law holds for all %d pairs (p, n >= 2)" % (N2, res["pairs_p_n_tested_n_ge_2"]))
 
 # consistency with the stored results of the long runs
-try:
-    big = json.load(open("t11_N500000.json"))
-    law = json.load(open("law_N300000.json"))
-    check([d["p"] for d in big["primes_without_failure"]] == [2, 59, 5581] and law["num_failures"] == 0,
-          "stored long runs: N = 500000 gives the same three primes (n tested: %s); law run N = 300000: %d pairs, 0 failures"
-          % ([d["n_tested"] for d in big["primes_without_failure"]], law["pairs_p_n_tested_n_ge_2"]))
-except FileNotFoundError:
-    print("note: stored long-run files not found; skipped")
+check([d["p"] for d in big["primes_without_failure"]] == [2, 59, 5581] and law["num_failures"] == 0,
+      "stored long runs: N = 500000 gives the same three primes (n tested: %s); law run N = 300000: %d pairs, 0 failures"
+      % ([d["n_tested"] for d in big["primes_without_failure"]], law["pairs_p_n_tested_n_ge_2"]))
 
 print("seconds: %.1f" % (time.time() - t0))
 if FAIL:
