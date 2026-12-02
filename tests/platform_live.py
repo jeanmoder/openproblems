@@ -292,6 +292,11 @@ check('and counts nothing for posting: two were posted, one verified, and nobody
 c, r = call('leaderboard?by=week'); wk = [x for x in r['rows'] if x['uid'] == luid]
 check('the past week is its own ranking, of those with a solution verified in it', c == 200 and r['by'] == 'week' and len(wk) == 1 and all(x['week'] > 0 for x in r['rows']) and [x['week'] for x in r['rows']] == sorted([x['week'] for x in r['rows']], reverse=True), r['rows'][:3])
 c, r = call('case/' + esid); check('a verified solution says when it was verified', c == 200 and r['status'] == 'accepted' and abs(r['accepted_at'] - time.time() * 1000) < 120000, r.get('accepted_at'))
+accepted_at = r['accepted_at']
+time.sleep(0.01)
+c, r = call('case/%s/event' % esid, {'type': 'note', 'text': 'A follow-up note after verification.'}, lean)
+event = next((e for e in call('activity')[1]['rows'] if e['kind'] == 'verified' and e.get('case') == esid), {})
+check('a later case note leaves the time of verification on the feed unchanged', c == 200 and r['updated'] > accepted_at and event.get('at') == accepted_at, event)
 c, r = call('solutions?sort=new'); made = [x['created'] for x in r['rows']]
 check('solutions can be listed by when they were posted, the newest first', c == 200 and len(made) >= 2 and made == sorted(made, reverse=True), made[:5])
 c, r = call('activity'); kinds = [x['kind'] for x in r['rows']]
