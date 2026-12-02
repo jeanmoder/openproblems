@@ -35,6 +35,11 @@ const checks = [
   ['the two sections that were removed are gone', async () => (await get('schemes')).status === 404 && (await get('self?q=history')).status === 404],
   ['work board', async () => Array.isArray((await get('cases')).j.rows)],
   ['results · list', async () => { const r = (await get('results')).j; return r.total === r.rows.length && r.rows.every((x) => x.status && x.headline && x.problem?.s); }],
+  ['queue · candidates link to existing results', async () => {
+    const [{ j: queue }, { j: results }] = await Promise.all([get('queue?field=16&wt=data%20or%20benchmark'), get('results')]);
+    const matches = queue.rows.map((p) => [p, results.rows.find((r) => r.pid === p.pid || r.also.includes(p.pid))]).filter(([, r]) => r);
+    return matches.length > 0 && matches.every(([p, r]) => p.result?.pid === r.pid && p.result.status === r.status);
+  }],
   ['results · one, with its write-up and files', async () => { const r = (await get('results')).j.rows[0]; if (!r) return true; const d = (await get('result/' + r.pid)).j;
     const f = await fetch(`${base}/rf/${d.key}/RESULT.md`); return d.markdown.length > 500 && d.files.some((x) => x.name === 'verify.py') && f.ok && /sandbox/.test(f.headers.get('content-security-policy') || '') && (await get('problem/' + r.pid)).j.result.status === r.status; }],
   ['results · no path escapes the folder', async () => (await fetch(base + '/rf/sombor-energy/437662700706/..%2F..%2F..%2Fpackage.json')).status !== 200 || !(await (await fetch(base + '/rf/sombor-energy/437662700706/..%2F..%2F..%2Fpackage.json')).text()).includes('"dependencies"')],
