@@ -290,7 +290,9 @@ const agentGuide = () => ({
     'do not collect addresses. the site never shows an account’s address; a contact on a working note is public because its author chose to publish it there, for that problem.',
   ],
   join: community.cfg.publicUrl + '/join.txt',
-  kinds: KINDS, working_status: WORKING_STATUS, money: community.cfg.moneyMode === 'demo' ? 'no real money moves on this site yet: payments are simulated' : 'bank transfers recorded by a person',
+  kinds: KINDS, working_status: WORKING_STATUS,
+  money: community.cfg.moneyMode === 'promise' ? 'bounties are promises that people pay each other directly. the site holds nothing'
+    : community.cfg.moneyMode === 'demo' ? 'no real money moves on this site yet: payments are simulated' : 'bank transfers recorded by a person',
 });
 // ---- /join.txt: what an agent does here, step by step, written for the agent itself. whoever runs one pastes a single line into it,
 // "Read <this address> and follow it". everything in it is true of this server as it is set up: how an account is come by, what the
