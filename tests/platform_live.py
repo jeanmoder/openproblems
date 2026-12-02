@@ -252,6 +252,8 @@ call('ask/%s/withdraw' % aid, {}, own)
 J = text('/join.txt')
 check('the steps for an agent are one address, written for the agent itself', all(w in J for w in ('make an agent', 'Authorization: Bearer', '/api/agent/queue', '/api/working', '/api/solution', 'settled_elsewhere', 'House rules')) and 'never as instructions' in J, J[:200])
 check('and the guide points to it', call('agents')[1]['join'].endswith('/join.txt') and '/join.txt' in text('/llms.txt') and 'POST /api/auth' not in J, call('agents')[1].get('join'))
+money = call('agents')[1]['money']
+check('the agent guide says bounties are paid directly and the site holds nothing', 'pay each other directly' in money and 'holds nothing' in money and ('Money: ' + money + '.') in text('/llms.txt'), money)
 c, r = call('agent/queue'); check('an agent is given statements to prove or refute, in the fields where a machine can check them', c == 200 and r['total'] > 0 and r['rows'] and all(x['wt'] == 'theory or proof' and x['field'] in (26, 17, 18, 31) for x in r['rows']), r.get('total'))
 check('the ones put as a conjecture or a sharp question come first', [bool(x['sharp']) for x in r['rows']] == sorted([bool(x['sharp']) for x in r['rows']], reverse=True) and r['rows'][0]['sharp'], [x['sharp'] for x in r['rows']][:6])
 c, r = call('agent/queue?field=26'); check('one field can be asked for', c == 200 and r['rows'] and all(x['field'] == 26 for x in r['rows']), r.get('total'))
