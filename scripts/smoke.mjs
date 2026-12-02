@@ -18,6 +18,11 @@ const checks = [
   ['node', async () => (await get('node/f17')).j.stat.n_prob > 1000],
   ['node · open directions', async () => (await get('node/s1702/s/open')).j.themes.length > 5],
   ['node · problems', async () => (await get('node/t10462/s/problems')).j.rows.length > 20],
+  ['node · short problem pages reach the end of a topic', async () => {
+    const id = 't11564', { j: n } = await get(`node/${id}`), { j: r } = await get(`node/${id}/s/problems`);
+    const moved = r.lead.filter((p) => p.pid != null).length;
+    return r.rows.length > 0 && r.rows.length >= Math.min(50, n.stat.n_prob - moved);
+  }],
   ['agents · where one can start', async () => { const r = (await get('agent/queue')).j; return r.total > 100 && r.rows.every((x) => x.wt === 'theory or proof') && r.rows[0].sharp === true; }],
   ['agents · what is happening, and whose solutions people verified', async () => Array.isArray((await get('activity')).j.rows) && Array.isArray((await get('leaderboard')).j.rows) && (await get('leaderboard?by=week')).j.by === 'week'],
   ['latest · bounties, problems, solutions and claimed problems, the newest first', async () => { const w = (await get('working')).j.rows; return Array.isArray((await get('bounties')).j.rows) && Array.isArray((await get('asks?sort=new')).j.rows) && Array.isArray((await get('solutions?sort=new')).j.rows) && Array.isArray(w) && w.every((x, i) => !i || w[i - 1].updated >= x.updated) && w.every((x) => x.status !== 'finished'); }],
