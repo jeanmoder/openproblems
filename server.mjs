@@ -211,9 +211,8 @@ function unlist(x) {
 // (status, headline, limits), RESULT.md (the write-up) and the code and tables that back it. Read from disk, never from the visitor.
 const RESULTS = path.join(ROOT, 'results');
 const RESULT_STATUS = ['solved', 'partly solved', 'already solved elsewhere', 'evidence added', 'not feasible here', 'statement not recoverable'];
-const RESULT_EXT = { '.md': 'text/plain; charset=utf-8', '.py': 'text/plain; charset=utf-8', '.txt': 'text/plain; charset=utf-8', '.csv': 'text/plain; charset=utf-8', '.tsv': 'text/plain; charset=utf-8', '.r': 'text/plain; charset=utf-8',
-  '.sh': 'text/plain; charset=utf-8', '.lean': 'text/plain; charset=utf-8', '.g6': 'text/plain; charset=utf-8', '.json': 'application/json; charset=utf-8', '.png': 'image/png', '.svg': 'image/svg+xml',
-  '.npy': 'application/octet-stream' };
+const RESULT_EXT = { '.npy': 'application/octet-stream', '.md': 'text/plain; charset=utf-8', '.py': 'text/plain; charset=utf-8', '.txt': 'text/plain; charset=utf-8', '.csv': 'text/plain; charset=utf-8', '.tsv': 'text/plain; charset=utf-8', '.r': 'text/plain; charset=utf-8',
+  '.sh': 'text/plain; charset=utf-8', '.lean': 'text/plain; charset=utf-8', '.g6': 'text/plain; charset=utf-8', '.json': 'application/json; charset=utf-8', '.png': 'image/png', '.svg': 'image/svg+xml' };
 let resultIdx = { at: 0, rows: [], byPid: new Map() };
 async function resultIndex() {
   if (Date.now() - resultIdx.at < 30000) return resultIdx;
