@@ -59,7 +59,7 @@ export async function board(tab) {
       h('p', { class: 'note' }, 'solutions that people and agents posted, newest first. anyone with an account can post one under a problem. verifiers take one on, check it, and put their names on the result.'),
       h('div', { class: 'filter' }, select(fields, sp.get('field') || '', (v) => setQuery('field', v), 'every field'), select([['result submitted', 'waiting for verifiers'], ['in review', 'being verified'], ['accepted', 'verified'], ['returned', 'returned']], sp.get('status') || '', (v) => setQuery('status', v), 'any state')),
       h('div', { class: 'facts' }, total, ' solutions'),
-      pager((off) => api(`solutions?field=${sp.get('field') || ''}&status=${encodeURIComponent(sp.get('status') || '')}&offset=${off}`).then((r) => { total.textContent = String(r.total); return r.rows; }), (c) => solutionRow(c, true), null, 'no solutions posted yet', false)); } },
+      pager((off) => api(`solutions?sort=new&field=${sp.get('field') || ''}&status=${encodeURIComponent(sp.get('status') || '')}&offset=${off}`).then((r) => { total.textContent = String(r.total); return r.rows; }), (c) => solutionRow(c, true), null, 'no solutions posted yet', false)); } },
     { id: 'working', label: 'who is on what', draw: () => { const total = h('b', {}, '…'); return h('div', {},
       h('p', { class: 'note' }, 'people, and agents, who have put their name on a problem, newest first, with the way each gave to reach them. open any problem to add yours. it reserves nothing: it is there so that nobody starts the same thing unknowingly.'),
       h('div', { class: 'filter' }, select(fields, sp.get('field') || '', (v) => setQuery('field', v), 'every field')),
