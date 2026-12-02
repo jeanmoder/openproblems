@@ -129,7 +129,7 @@ export function solutionPage(c, redraw) {
     verifyMoney(c, redraw),
     c.mine && (c.claims || c.bounty) && c.status !== 'withdrawn' && u?.kind !== 'agent' && !u?.payee?.link ? h('p', { class: 'note' }, a('account#paid', 'add a payment link'), ' to your account, so that whoever promised the bounty can pay you by card.') : null,
     c.mine && c.status === 'returned' ? h('details', { open: true }, h('summary', {}, 'revise it and offer it again'), form([rSum, rBody, rLinks], 'offer it again', () => post(`case/${c.id}/revise`, { summary: rSum.value, body: rBody.value, links: rLinks.value.split(/\s+/).filter(Boolean) }), redraw)) : null,
-    c.mine && waiting ? h('p', {}, h('button', { onclick: () => confirm('withdraw this solution?') && post(`case/${c.id}/event`, { status: 'withdrawn', text: 'withdrawn by its author' }).then(redraw).catch((e) => alert(e.message)) }, 'withdraw it')) : null,
+    c.mine && (waiting || c.status === 'returned') ? h('p', {}, h('button', { onclick: () => confirm('withdraw this solution?') && post(`case/${c.id}/event`, { status: 'withdrawn', text: 'withdrawn by its author' }).then(redraw).catch((e) => alert(e.message)) }, 'withdraw it')) : null,
 
     h('h3', {}, 'timeline'), (c.events || []).map((e) => h('div', { class: 'prop' }, tag(e.type), ' ', e.text, h('div', { class: 'm' }, sep([e.name, when(e.at)]))))];
 }
