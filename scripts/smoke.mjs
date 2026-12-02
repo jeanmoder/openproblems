@@ -37,6 +37,10 @@ const checks = [
   ['results · list', async () => { const r = (await get('results')).j; return r.total === r.rows.length && r.rows.every((x) => x.status && x.headline && x.problem?.s); }],
   ['results · one, with its write-up and files', async () => { const r = (await get('results')).j.rows[0]; if (!r) return true; const d = (await get('result/' + r.pid)).j;
     const f = await fetch(`${base}/rf/${d.key}/RESULT.md`); return d.markdown.length > 500 && d.files.some((x) => x.name === 'verify.py') && f.ok && /sandbox/.test(f.headers.get('content-security-policy') || '') && (await get('problem/' + r.pid)).j.result.status === r.status; }],
+  ['results · compressed checker input', async () => { const d = (await get('result/440396931110')).j, csv = d.files?.find((f) => f.name === 'witnesses.csv.gz');
+    if (!csv) return false;
+    const f = await fetch(`${base}/rf/${d.key}/${csv.name}`), bytes = new Uint8Array(await f.arrayBuffer());
+    return f.ok && f.headers.get('content-type') === 'application/gzip' && /sandbox/.test(f.headers.get('content-security-policy') || '') && bytes.length === csv.size && bytes[0] === 0x1f && bytes[1] === 0x8b; }],
   ['results · no path escapes the folder', async () => (await fetch(base + '/rf/sombor-energy/437662700706/..%2F..%2F..%2Fpackage.json')).status !== 200 || !(await (await fetch(base + '/rf/sombor-energy/437662700706/..%2F..%2F..%2Fpackage.json')).text()).includes('"dependencies"')],
   ['platform · what the server says', async () => { const p = (await get('meta')).j.platform; return ['demo', 'manual', 'promise'].includes(p.money_mode) && ['google', 'any'].includes(p.signin) && p.quorum >= 1 && p.bounty_kinds.length === 2; }],
   ['platform · bounties', async () => { const r = (await get('bounties')).j; return Array.isArray(r.rows) && typeof r.held === 'number' && typeof r.pledged === 'number' && 'open' in r.by_status && 'collecting' in r.by_status; }],
