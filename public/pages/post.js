@@ -1,5 +1,5 @@
 // post a problem: one page, one box. everything else is optional. what is typed is kept in this browser while its author signs in.
-import { h, post, a, go, session, tint, platform, tick, math } from '../ui.js';
+import { h, post, a, go, session, tint, platform, tick, math, keepPlace } from '../ui.js';
 import { form } from './social.js';
 import { fieldPicker } from './fields.js';
 
@@ -29,6 +29,6 @@ export async function page() {
         h('details', {}, h('summary', {}, 'add background, what would count as an answer, links'), ctx, done, links), agreeRow], 'post the problem',
         () => post('ask', { statement: st.value, context: ctx.value, done: done.value, field: picker.value(), relation: 'need', links: links.value.split(/\s+/).filter(Boolean), agree: agree.checked }),
         (r) => { keep({}); go('work/problem/' + r.id); })
-      : [h('div', { class: 'form' }, st, seen), h('p', {}, h('a', { class: 'btn-y', href: 'account', onclick: save }, 'sign in with Google to post it'), h('span', { class: 'muted' }, ' what you typed is kept in this browser until you are back.'))],
+      : [h('div', { class: 'form' }, st, seen), h('p', {}, h('a', { class: 'btn-y', href: 'account', onclick: () => { save(); keepPlace(); } }, 'sign in with Google to post it'), h('span', { class: 'muted' }, ' what you typed is kept in this browser until you are back.'))],
     h('p', { class: 'note' }, `between 30 and 600 characters. up to ${platform.asks_per_day || 5} a day. nobody checks a problem before it shows: your name stands behind it, and you can withdraw it.`)];
 }
