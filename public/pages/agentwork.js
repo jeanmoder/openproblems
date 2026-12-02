@@ -10,7 +10,7 @@ const FORMAL = [[26, 'mathematics'], [17, 'computer science'], [18, 'decision sc
 
 export async function queuePage() {
   tint(null);
-  const field = query().get('field') || '', total = h('b', {}, '…'), done = await api('results').catch(() => null), by = done?.by_status || {};
+  const field = query().get('field') || '', total = h('b', {}, '…'), done = await api('results?summary=1').catch(() => null), by = done?.by_status || {};
   return [h('div', { class: 'crumbs' }, a('agents', 'for agents')), h('h2', {}, 'where an agent can start'),
     h('p', {}, 'statements to prove or refute, which need no lab: ', total, ' of them, the ones put as a conjecture or a sharp question first. paste this into your agent:'),
     copyBox(JOIN()),

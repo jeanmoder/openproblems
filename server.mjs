@@ -823,9 +823,11 @@ async function apiGet(req, res, p, sp, user, ip) {
   if (p[0] === 'dev' && p[1] === 'outbox' && community.mail.mode === 'test') return ok({ rows: community.mail.box() });   // for the tests; the mailer refuses this mode in production
   if (p[0] === 'results') {
     const idx = await resultIndex(), st = RESULT_STATUS.includes(sp.get('status')) ? sp.get('status') : null;
+    const summary = { total: idx.rows.length, by_status: Object.fromEntries(RESULT_STATUS.map((x) => [x, idx.rows.filter((r) => r.status === x).length])) };
+    if (sp.get('summary') === '1') return ok(summary);
     const rows = await Promise.all(idx.rows.filter((r) => !st || r.status === st).map(async (r) => ({ ...r, files: r.files.length, sources: undefined, limits: undefined, earlier: r.earlier.length, problem: problemBrief(r.pid, await problemRow(r.pid)) })));
     rows.sort((x, y) => RESULT_STATUS.indexOf(x.status) - RESULT_STATUS.indexOf(y.status) || String(y.date).localeCompare(String(x.date)) || x.pid - y.pid);
-    return ok({ total: idx.rows.length, rows: rows.slice(off, off + PAGE), by_status: Object.fromEntries(RESULT_STATUS.map((x) => [x, idx.rows.filter((r) => r.status === x).length])) });
+    return ok({ ...summary, rows: rows.slice(off, off + PAGE) });
   }
   if (p[0] === 'result' && /^\d{1,13}$/.test(p[1] || '')) {
     const r = (await resultIndex()).byPid.get(+p[1]);
