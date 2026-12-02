@@ -15,7 +15,9 @@ const FN = new Set(['sin', 'cos', 'tan', 'log', 'ln', 'exp', 'max', 'min', 'sup'
 export function looksLikeMath(s) {
   if (!s || s !== s.trim() || s.length > 300) return false;
   if (/^\d+(\.\d+)?$/.test(s)) return true;                      // "$2$": a number closed at once is a number. money is not written so
-  if (/^\d[\d,.]*(\s|$)/.test(s)) return false;                 // "5 and", "1,200": an amount of money, then prose or nothing
+  // "5 and" and "1,200" look like prices, but "0 < t" is a comparison
+  const amount = /^\d[\d,.]*(?:\s+|$)/.exec(s);
+  if (amount && !/^(?:[=<>≤≥≠]|\\(?:leq?|geq?|neq?|lt|gt)(?![A-Za-z]))/.test(s.slice(amount[0].length))) return false;
   if (/[\\^_{}]/.test(s)) return true;                           // a command, a power, a subscript, a group
   if (!PLAIN.test(s)) return false;
   if (!/[A-Za-z]/.test(s) && !/[=<>+*/]/.test(s) && !SYMBOL.test(s)) return false;   // a bare number is not worth setting

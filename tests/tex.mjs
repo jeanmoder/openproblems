@@ -13,6 +13,11 @@ check('and a price beside a formula', same(maths('a prize of $1,000 for bounding
 check('a lone dollar sign is text', same(maths('paid in $ or in kind'), []), maths('paid in $ or in kind'));
 check('words between dollar signs are not mathematics', same(maths('from $ to $ in one step'), []) && !looksLikeMath('the price') && !looksLikeMath('and then some'), maths('from $ to $ in one step'));
 check('a number that opens a formula is still a formula', same(maths('at most $2^n$ and $3x+1$ steps'), ['2^n', '3x+1']), maths('at most $2^n$ and $3x+1$ steps'));
+const bound = String.raw`0 < t < 2/\varrho(B)`;
+check('typesets the numeric bound from problem 441505680607', same(maths(`for all $${bound}$.`), [bound]), maths(`for all $${bound}$.`));
+const comparisons = ['2 = x', '2 ≤ n', String.raw`2 \le n`, String.raw`2 \le3`, String.raw`3 \geq x`, String.raw`5 \neq n`];
+check('recognizes spaced comparisons beginning with a number', comparisons.every(looksLikeMath), comparisons.map(looksLikeMath));
+check('comparison detection leaves amounts and price text plain', !looksLikeMath('1,200') && !looksLikeMath('5 and') && !looksLikeMath('5 off list'), ['1,200', '5 and', '5 off list'].map(looksLikeMath));
 check('short symbols and functions count', ['x', 'n+1', 'O(n log n)', 'p < 0.05', 'k = 3', 'a_i', '\\mathbb{R}^n'].every(looksLikeMath), ['x', 'n+1', 'O(n log n)', 'p < 0.05', 'k = 3'].map(looksLikeMath));
 check('Greek and signs typed directly count too', same(maths('the $γ$-regret case, for $α ≤ β$ and $x ∈ ℝ$'), ['γ', 'α ≤ β', 'x ∈ ℝ']), maths('the $γ$-regret case, for $α ≤ β$ and $x ∈ ℝ$'));
 check('a number closed at once is a number', same(maths('edge sizes strictly greater than $2$ , in dimension $2.5$'), ['2', '2.5']) && same(maths('costs $5,$10 or $20'), []) && same(maths('from $5-$10, or $5/$10, or $3M-$5M'), []), [maths('greater than $2$ .'), maths('costs $5,$10 or $20'), maths('from $5-$10, or $5/$10, or $3M-$5M')]);
