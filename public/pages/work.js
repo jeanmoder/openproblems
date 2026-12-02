@@ -65,12 +65,19 @@ export async function board(tab) {
       h('div', { class: 'filter' }, select(fields, sp.get('field') || '', (v) => setQuery('field', v), 'every field')),
       h('div', { class: 'facts' }, total, ' notes'),
       pager((off) => api(`working?field=${sp.get('field') || ''}&offset=${off}`).then((r) => { total.textContent = String(r.total); return r.rows; }), (w) => workingRow(w, true), null, 'nobody has put their name on a problem yet', false)); } },
-    { id: 'cases', label: 'cases', draw: () => lazy(api(`cases?status=${encodeURIComponent(sp.get('status') || '')}&field=${sp.get('field') || ''}`), (r) => [
-      h('p', { class: 'note' }, 'a case is one problem taken on by one named worker, end to end: scope, the work, a check anyone can repeat, and telling the people who stated the problem. cases marked AI triage were put forward by a model reading the candidates and have not been reviewed by a person.'),
-      h('div', { class: 'chips' }, h('a', { class: 'chip' + (sp.get('status') ? '' : ' on'), href: 'work/cases' }, 'all ', h('span', { class: 'num' }, full(r.total))),
-        Object.entries(r.by_status).filter(([, n]) => n).map(([s, n]) => h('a', { class: 'chip' + (sp.get('status') === s ? ' on' : ''), href: 'work/cases?status=' + encodeURIComponent(s) }, s, ' ', h('span', { class: 'num' }, full(n))))),
-      r.by_field?.length > 1 ? h('div', { class: 'filter' }, select(r.by_field.map((f) => [f.field, `${f.name} (${f.n})`]), sp.get('field') || '', (v) => setQuery('field', v), 'every field')) : null,
-      r.rows.length ? r.rows.map(caseCard) : empty('no cases yet — open a candidate and take it on')]) },
+    { id: 'cases', label: 'cases', draw: () => {
+      const filters = h('div', {}), path = `cases?status=${encodeURIComponent(sp.get('status') || '')}&field=${sp.get('field') || ''}`;
+      return [
+        h('p', { class: 'note' }, 'a case is one problem taken on by one named worker, end to end: scope, the work, a check anyone can repeat, and telling the people who stated the problem. cases marked AI triage were put forward by a model reading the candidates and have not been reviewed by a person.'),
+        filters,
+        pager((off) => api(`${path}&offset=${off}`).then((r) => {
+          if (!off) {
+            filters.append(h('div', { class: 'chips' }, h('a', { class: 'chip' + (sp.get('status') ? '' : ' on'), href: 'work/cases' }, 'all ', h('span', { class: 'num' }, full(r.total))),
+              Object.entries(r.by_status).filter(([, n]) => n).map(([s, n]) => h('a', { class: 'chip' + (sp.get('status') === s ? ' on' : ''), href: 'work/cases?status=' + encodeURIComponent(s) }, s, ' ', h('span', { class: 'num' }, full(n))))));
+            if (r.by_field?.length > 1) filters.append(h('div', { class: 'filter' }, select(r.by_field.map((f) => [f.field, `${f.name} (${f.n})`]), sp.get('field') || '', (v) => setQuery('field', v), 'every field')));
+          }
+          return r.rows;
+        }), caseCard, null, 'no cases yet — open a candidate and take it on', false)]; } },
     { id: 'results', label: 'results', draw: () => lazy(api('results?status=' + encodeURIComponent(sp.get('status') || '')), (r) => [
       h('p', { class: 'note' }, 'work actually done on a listed problem, with the write-up, the code and a check anyone can re-run. so far every one was produced by an AI agent and ', h('b', {}, 'none has been reviewed by a specialist'), '. "already solved elsewhere" means the agent found that someone had settled the problem before it started; that is a result too, because the map still listed it as open.'),
       h('div', { class: 'chips' }, h('a', { class: 'chip' + (sp.get('status') ? '' : ' on'), href: 'work/results' }, 'all ', h('span', { class: 'num' }, full(r.total))),
