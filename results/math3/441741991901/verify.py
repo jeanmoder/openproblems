@@ -11,9 +11,11 @@ Re-derives quickly (about 1-2 minutes; exact integer arithmetic):
      in two counterexamples to the (different) Conjecture 4 found on GitHub;
  (3) a random sample of triples from the long runs (n up to 500, and k up to 60 with n up to the
      Gatzweiler-Levican-Yoshida bound) is recomputed directly, not incrementally;
- (4) the stored summaries of the long runs report no negative coefficient.
+ (4) all six stored long-run summaries match the published ranges and counts
+     and report no negative coefficient.
 Exits non-zero on failure."""
-import sys, json, glob, random, time
+import sys, json, random, time
+from pathlib import Path
 import numpy as np
 from qbin import polynomial_ls, is_polynomial, quotient_half
 from qscan import exact_scan_nk, select, gly_bound
@@ -154,17 +156,28 @@ check(oks, "random sample: %d triples (3 <= l <= k-4, n up to 500 or k up to 60)
       % (len(sample), max(s[0] for s in sample)))
 
 # (4) stored summaries
-tot = 0
-neg = 0
-regions = []
-for f in sorted(glob.glob("scan_*_unproved_only.json")):
-    d = json.load(open(f))
-    tot += d["polynomial_triples_checked"]
-    neg += len(d["negative"])
-    regions.append((d["region"], d["from"], d["to"], d["polynomial_triples_checked"]))
-    if d["min_coefficient_found"] is not None and d["min_coefficient_found"] < 0:
-        neg += 1
-check(neg == 0 and tot > 0, "stored long runs: %s ; %d polynomial triples, no negative coefficient" % (regions, tot))
+expected = [
+    ("A", 2, 400, 22988),
+    ("A", 401, 455, 7498),
+    ("A", 456, 500, 6175),
+    ("B", 21, 50, 24644),
+    ("B", 51, 56, 11121),
+    ("B", 57, 60, 12455),
+]
+for region, start, end, count in expected:
+    path = Path(__file__).with_name(f"scan_{region}_{start}_{end}_unproved_only.json")
+    if not path.is_file():
+        check(False, f"missing stored long run: {path.name}")
+        continue
+    d = json.loads(path.read_text(encoding="utf-8"))
+    minimum = d["min_coefficient_found"]
+    check(
+        (d["region"], d["from"], d["to"], d["polynomial_triples_checked"]) == (region, start, end, count)
+        and d["mode"] == "unproved_only"
+        and d["negative"] == []
+        and minimum is not None and minimum >= 0,
+        f"stored long run {region} {start}–{end}: {count} polynomial triples, no negative coefficient",
+    )
 
 print("seconds: %.1f" % (time.time() - t0))
 if FAIL:
