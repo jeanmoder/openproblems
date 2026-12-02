@@ -30,6 +30,17 @@ const checks = [
   ['person search + page', async () => { const s = (await get('search?q=francisco+herrera&kind=people')).j.people[0]; return !!(await get('person/' + s.id)).j.recent; }],
   ['explore', async () => (await get('explore?node=f27')).j.rows.length === 50],
   ['queue', async () => (await get('queue')).j.rows.length > 10],
+  ['queues · every candidate appears once across pages', async () => {
+    for (const route of ['queue?field=26&offset=', 'agent/queue?offset=']) {
+      const { j: first } = await get(route + 0), ids = first.rows.map((x) => x.pid);
+      for (let off = 50; off < first.total; off += 50) {
+        const { j: page } = await get(route + off);
+        ids.push(...page.rows.map((x) => x.pid));
+      }
+      if (ids.length !== first.total || new Set(ids).size !== first.total) return false;
+    }
+    return true;
+  }],
   ['grants', async () => (await get('grants')).j.totals.awards > 1e7],
   ['funder', async () => (await get('funder/4320332161')).j.portfolio.length > 5],
   ['the two sections that were removed are gone', async () => (await get('schemes')).status === 404 && (await get('self?q=history')).status === 404],
