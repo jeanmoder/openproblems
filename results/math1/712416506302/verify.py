@@ -18,7 +18,7 @@ Exits non-zero if anything fails.  Runs in about a minute.
     on the explicit sequence over two full periods) iff Q = 0 or
     gcd(Q,m) | (R-P); and the least period is 1, 2 or 2m/gcd(Q,m); all m <= 30.
  5. Theorem 1: W_m = (m - 1 + sum_{d|m} d*phi(d)) / m^2 for all m <= 128,
-    and (if the file is present) against the stored table for m <= 256.
+    and against the stored table for every m from 2 to 256.
  6. Corollaries: cycle structure (m cycles of length 1, m(m-1)/2 of length 2,
     m^2 phi(d)/(2d) of length 2d for d | m, d > 1); exactly m^2 palindromic
     cycles; the paper's prime-power structure, semiprime formula and
@@ -120,16 +120,17 @@ print('4 ok: Lemma 2 (palindromic iff Q=0 or gcd(Q,m) | R-P) and the period form
 for m in range(2, 129):
     check(Fraction(fast[m][0], m ** 3) == W_formula(m), f'Theorem 1 formula at m={m}')
 tab = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'table_m2_256.csv')
-n_tab = 0
-if os.path.exists(tab):
-    for row in csv.DictReader(open(tab)):
+moduli = []
+with open(tab, newline='') as table:
+    for row in csv.DictReader(table):
         m = int(row['m'])
+        moduli.append(m)
         W = Fraction(int(row['W_num']), int(row['W_den']))
         check(W == W_formula(m), f'stored table vs formula at m={m}')
         check((W == 1) == pal.is_prime(m), f'stored table primality at m={m}')
         check(int(row['pal_cycles']) == m * m, f'stored table m^2 at m={m}')
-        n_tab += 1
-print(f'5 ok: W_m = (m-1+sum d*phi(d))/m^2 for m<=128 (recomputed) and for {n_tab} rows of the stored table')
+check(sorted(moduli) == list(range(2, 257)), 'stored table must contain one row for each modulus from 2 to 256')
+print(f'5: W_m = (m-1+sum d*phi(d))/m^2 for m<=128 (recomputed) and for {len(moduli)} rows of the stored table')
 
 # 6 ---------------------------------------------------------------------------
 for m in range(2, 129):
