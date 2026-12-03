@@ -467,8 +467,8 @@ async function search(text, kind, off) {
     const k = await all(`select slug ref, name, topic from kw where ${toks.map(() => 'contains(nn, ?)').join(' and ')} order by (not specific), cites desc limit ?`, [...toks, lim + off]);
     out.topics = [...hits, ...k.map((x) => ({ kind: 'keyword', ref: x.ref, name: x.name, sub: topicName(x.topic) || 'cross-cutting term' }))].slice(off, off + lim);
   })());
-  if (want('journals')) jobs.push(all(`select ${SOURCE_COLS} from source where ${where} order by h desc limit ? offset ?`, [...toks, lim, off]).then((r) => { out.journals = r; }));
-  if (want('universities')) jobs.push(all(`select ${INST_COLS} from institution where ${where} order by h desc limit ? offset ?`, [...toks, lim, off]).then((r) => { out.universities = r; }));
+  if (want('journals')) jobs.push(all(`select ${SOURCE_COLS} from source where ${where} order by h desc, id limit ? offset ?`, [...toks, lim, off]).then((r) => { out.journals = r; }));
+  if (want('universities')) jobs.push(all(`select ${INST_COLS} from institution where ${where} order by h desc, id limit ? offset ?`, [...toks, lim, off]).then((r) => { out.universities = r; }));
   if (want('people')) jobs.push((async () => {
     const lead = [...toks].sort((a, b) => b.length - a.length)[0];
     if (lead.length < 2) { out.people = []; return; }
@@ -704,7 +704,7 @@ async function apiGet(req, res, p, sp, user, ip) {
     if (p[0] === 'journals' && sp.get('oa') === '1') where.push('is_oa = 1');
     const w = where.length ? 'where ' + where.join(' and ') : '', ctry = clean(sp.get('country'), 4), byC = p[0] === 'universities' && ctry;
     const [{ n: total }, types, rows] = await Promise.all([one(`select count(*) n from ${table} ${w}`, args), all(`select type, count(*) n from ${table} ${byC ? 'where country = ?' : ''} group by type order by n desc`, byC ? [ctry] : []),
-      all(`select ${p[0] === 'journals' ? SOURCE_COLS : INST_COLS} from ${table} ${w} order by h desc limit ? offset ?`, [...args, PAGE, off])]);
+      all(`select ${p[0] === 'journals' ? SOURCE_COLS : INST_COLS} from ${table} ${w} order by h desc, id limit ? offset ?`, [...args, PAGE, off])]);
     return ok({ total, types, rows });
   }
   if (p[0] === 'countries') return ok({ rows: await all('select code, institutions, sources, people from country order by institutions desc') }, 3600);
