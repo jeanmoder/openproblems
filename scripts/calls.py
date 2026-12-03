@@ -105,9 +105,14 @@ def nih_guide():
 def research_fi():
     body = json.dumps({'size': 500, 'query': {'range': {'callProgrammeDueDate': {'gte': 'now', 'lt': '2099-01-01'}}}}).encode()
     hits = json.loads(get('https://researchfi-api-production.2.rahtiapp.fi/portalapi/funding-call/_search', body, {'Content-Type': 'application/json'}))['hits']['hits']
-    return [('research.fi', str(x['id']), (x.get('nameEn') or x.get('nameFi') or '').strip()[:300], (x.get('call_name_details_en') or x.get('call_name_details_fi') or 'Finland').strip(), 'FI',
-             x.get('callProgrammeOpenDate'), x.get('callProgrammeDueDate'), 'open', x.get('local_identifier'),
-             x.get('applicationURL_en') or x.get('applicationURL_fi') or f"https://research.fi/en/results/funding-call/{x['id']}") for x in (h['_source'] for h in hits)]
+    rows = []
+    for h in hits:
+        x = h['_source']
+        title = (x.get('nameEn') or '').strip() or (x.get('nameFi') or '').strip() or (x.get('nameSv') or '').strip()
+        rows.append(('research.fi', str(x['id']), title[:300], (x.get('call_name_details_en') or x.get('call_name_details_fi') or 'Finland').strip(), 'FI',
+                     x.get('callProgrammeOpenDate'), x.get('callProgrammeDueDate'), 'open', x.get('local_identifier'),
+                     x.get('applicationURL_en') or x.get('applicationURL_fi') or f"https://research.fi/en/results/funding-call/{x['id']}"))
+    return rows
 
 
 FEEDS = (('grants.gov', grants_gov), ('eu', eu), ('nih guide', nih_guide), ('research.fi', research_fi),
