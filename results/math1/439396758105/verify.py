@@ -24,7 +24,7 @@ Type B cover is found).  Runs in about a minute.
  5. second method on a reduced range: for every prime p < 3*10^6 a plain
     per-prime loop over dn = 1, 2, ... finds a cover; the vectorised sieve on
     the same range leaves no survivor and both give the same hardest prime;
- 6. stored results: the hardest primes listed in hardest_primes.csv are prime,
+ 6. stored results: the first 40 entries in hardest_primes.csv are distinct primes,
     their recorded (d, n) is a cover, and no smaller dn covers them; the four
     production runs add up to pi(10^11) = 4118054813 primes and report no
     counterexample.
@@ -171,8 +171,11 @@ check(S2.size >= 1 and worst[0] in set(int(x) for x in S2), 'hardest prime of th
 print(f'5 ok: all {Pr.size} primes < {LIM} covered by two methods; hardest: p = {worst[0]} needs dn = {worst[1]}')
 
 # 6 ---------------------------------------------------------------------------
-rows = list(csv.DictReader(open(os.path.join(HERE, 'hardest_primes.csv'))))
-for r in rows[:40]:
+with open(os.path.join(HERE, 'hardest_primes.csv')) as table:
+    rows = list(csv.DictReader(table))[:40]
+if len({int(r['p']) for r in rows}) != 40:
+    sys.exit('expected 40 distinct prime certificates')
+for r in rows:
     p, N, typ, d, n = int(r['p']), int(r['min_dn']), r['type'], int(r['d']), int(r['n'])
     check(is_prime(p), f'{p} not prime')
     check(d * n == N and (p + (4 * d if typ == 'A' else n)) % (4 * d * n - 1) == 0, f'stored cover of {p}')
