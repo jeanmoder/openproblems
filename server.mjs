@@ -93,7 +93,7 @@ const MEM = {
   node: `select * from '${V1}/nodes.parquet'`,
   node_stat: `select * from read_parquet('${V2}/node_stat/*')`,
   kw: `select slug, name, nn, topic, cites, recent, placed, specific from read_parquet('${V2}/kw2/*') where not junk`,
-  kw_stat: `select * from read_parquet('${V2}/kw_stat/*')`,
+  kw_stat: `select *, ${NORM} from read_parquet('${V2}/kw_stat/*')`,
   source: `select * exclude (topics), ${NORM} from '${V1}/sources.parquet'`,
   institution: `select * exclude (topics), ${NORM} from '${V1}/institutions.parquet'`,
   country: `select * from '${V1}/countries.parquet'`,
@@ -522,7 +522,7 @@ async function explore(sp, off) {
   if (sp.get('desk') === '1') where.push('n_desk >= 3');
   if (sp.get('unfunded') === '1') where.push('coalesce(usd_active, 0) = 0');
   if (sp.get('rising') === '1') where.push('w24 + w25 > 1.5 * (w21 + w22) and w25 >= 20');
-  for (const t of tokens(sp.get('q'))) { where.push('contains(lower(name), ?)'); args.push(t); }
+  for (const t of tokens(sp.get('q'))) { where.push('contains(norm, ?)'); args.push(t); }
   const sk = EXPLORE_SORT[sp.get('sort')] ? sp.get('sort') : 'neglect';
   // money is matched only to microfields whose name is safe to find in grant text; the others have no money figure, which is not the same as no money
   if (['neglect', 'described', 'running'].includes(sk) || sp.get('unfunded') === '1') where.push('specific');
