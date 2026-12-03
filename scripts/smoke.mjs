@@ -29,6 +29,10 @@ const checks = [
   ['problem', async () => { const p = (await get('node/t10462/s/problems')).j.rows[0]; return (await get('problem/' + p.pid)).j.sentence === p.s; }],
   ['person search + page', async () => { const s = (await get('search?q=francisco+herrera&kind=people')).j.people[0]; return !!(await get('person/' + s.id)).j.recent; }],
   ['explore', async () => (await get('explore?node=f27')).j.rows.length === 50],
+  ['explore · matches microfield names with accents', async () => {
+    const find = async (q) => (await get('explore?sort=problems&q=' + encodeURIComponent(q))).j.rows.some((r) => r.name === 'Schrödinger equation');
+    return await find('Schrödinger equation') && await find('Schrodinger equation');
+  }],
   ['queue', async () => (await get('queue')).j.rows.length > 10],
   ['grants', async () => (await get('grants')).j.totals.awards > 1e7],
   ['funder', async () => (await get('funder/4320332161')).j.portfolio.length > 5],
