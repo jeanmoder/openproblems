@@ -37,6 +37,8 @@ def grants_gov():
 
 def eu():
     rows, page = [], 1
+    opportunities = 'https://ec.europa.eu/info/funding-tenders/opportunities/'
+    topic_page = opportunities + 'portal/screen/opportunities/topic-details/'
     query = {'bool': {'must': [{'terms': {'type': ['1', '2', '8']}}, {'terms': {'status': ['31094501', '31094502']}}]}}
     while True:
         b = uuid.uuid4().hex
@@ -50,9 +52,12 @@ def eu():
             ident = one('identifier')
             if not ident:
                 continue
+            link = r.get('url')
+            if link == f'{opportunities}data/topicDetails/{ident}.json':
+                link = topic_page + ident.lower()
             rows.append(('eu', ident, one('title') or r.get('summary') or ident, 'European Commission', 'EU', (one('startDate') or '')[:10] or None, (one('deadlineDate') or '')[:10] or None,
                          'open' if one('status') == '31094501' else 'forthcoming', one('callIdentifier') or ident,
-                         r.get('url') or f'https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/topic-details/{ident}'))
+                         link or topic_page + ident))
         if page * 100 >= (d.get('totalResults') or 0) or not d.get('results'):
             return rows
         page += 1
