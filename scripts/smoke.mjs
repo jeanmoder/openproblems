@@ -32,6 +32,13 @@ const checks = [
   ['queue', async () => (await get('queue')).j.rows.length > 10],
   ['grants', async () => (await get('grants')).j.totals.awards > 1e7],
   ['funder', async () => (await get('funder/4320332161')).j.portfolio.length > 5],
+  ['conference series · search accented names', async () => {
+    for (const q of ['conférence francophone apprentissage automatique', 'conference francophone apprentissage automatique']) {
+      const { j } = await get('confsites?q=' + encodeURIComponent(q));
+      if (!j.rows?.some((x) => x.name === "Conférence francophone sur l'apprentissage automatique (CAP)")) return false;
+    }
+    return true;
+  }],
   ['the two sections that were removed are gone', async () => (await get('schemes')).status === 404 && (await get('self?q=history')).status === 404],
   ['work board', async () => Array.isArray((await get('cases')).j.rows)],
   ['results · list', async () => { const r = (await get('results')).j; return r.total === r.rows.length && r.rows.every((x) => x.status && x.headline && x.problem?.s); }],

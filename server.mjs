@@ -102,7 +102,7 @@ const MEM = {
   award_country: `select * from read_parquet('${V1}/d/award_country/*')`,
   award_source: `select * from read_parquet('${V1}/d/award_source/*')`,
   conf: `select * from read_parquet('${V1}/d/conf/*')`,
-  conf_site: `select *, lower(name) norm from '${V1}/conf_site.parquet'`,
+  conf_site: `select *, ${NORM} from '${V1}/conf_site.parquet'`,
   conf_kw: `select * from read_parquet('${V1}/d/conf_kw/*')`,
   conf_paper: `select * from read_parquet('${V1}/d/conf_paper/*')`,
   calls: `select *, lower(title) norm from '${V1}/calls.parquet'`,
