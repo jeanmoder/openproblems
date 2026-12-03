@@ -24,6 +24,7 @@ const checks = [
   ['node · problems open with a head: open bounties, then posted problems', async () => { const r = (await get('node/t10462/s/problems')).j; return Array.isArray(r.lead) && r.lead.every((x) => x.money > 0 || x.ask); }],
   ['node · problems, filtered', async () => (await get('node/t10462/s/problems?kind=never%20studied&desk=1')).j.rows.length > 5],
   ['node · funding', async () => (await get('node/t10462/s/funding')).j.funders.length > 3],
+  ['node · funding lists open calls', async () => (await get('node/f26/s/funding')).j.calls.every((c) => c.status === 'open')],
   ['node · people', async () => (await get('node/t10462/s/people')).j.rows.length > 20],
   ['microfield', async () => (await get('kw/reinforcement-learning')).j.problems.length > 5],
   ['problem', async () => { const p = (await get('node/t10462/s/problems')).j.rows[0]; return (await get('problem/' + p.pid)).j.sentence === p.s; }],
