@@ -28,6 +28,13 @@ const checks = [
   ['microfield', async () => (await get('kw/reinforcement-learning')).j.problems.length > 5],
   ['problem', async () => { const p = (await get('node/t10462/s/problems')).j.rows[0]; return (await get('problem/' + p.pid)).j.sentence === p.s; }],
   ['person search + page', async () => { const s = (await get('search?q=francisco+herrera&kind=people')).j.people[0]; return !!(await get('person/' + s.id)).j.recent; }],
+  ['topic search · accented names', async () => {
+    for (const q of ['nonlinear Schrödinger equation', 'nonlinear Schrodinger equation']) {
+      const { j } = await get('search?kind=topics&q=' + encodeURIComponent(q));
+      if (!j.topics?.some((r) => r.ref === 'nonlinear-schrodinger-equation' && r.name === 'nonlinear Schrödinger equation')) return false;
+    }
+    return true;
+  }],
   ['explore', async () => (await get('explore?node=f27')).j.rows.length === 50],
   ['queue', async () => (await get('queue')).j.rows.length > 10],
   ['grants', async () => (await get('grants')).j.totals.awards > 1e7],
