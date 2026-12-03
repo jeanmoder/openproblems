@@ -737,7 +737,7 @@ async function apiGet(req, res, p, sp, user, ip) {
       rows: await all(`select kind, source, country, title, summary, people, org, funder, scheme, amount, currency, starts, ends, url from extra where ${where.join(' and ')} order by starts desc nulls last limit ? offset ?`, [...args, PAGE, off]) });
   }
   if (p[0] === 'funders' && need('funder')) {
-    const toks = tokens(sp.get('q')), w = toks.length ? 'where ' + toks.map(() => 'contains(lower(name), ?)').join(' and ') : '';
+    const toks = tokens(sp.get('q')), w = toks.length ? 'where ' + toks.map(() => 'contains(lower(strip_accents(name)), ?)').join(' and ') : '';
     return ok({ total: (await one(`select count(*) n from funder ${w}`, toks)).n, rows: await all(`select * from funder ${w} order by active desc, awards desc limit ? offset ?`, [...toks, PAGE, off]) });
   }
   if (p[0] === 'funder' && need('funder')) {
