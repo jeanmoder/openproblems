@@ -5,10 +5,15 @@ import json, glob, sys
 import numpy as np
 rows = []
 worst = None
-for n in range(2, 11):
+# Connected graphs at each order in McKay's catalogue (see RESULT.md).
+expected_counts = (1, 2, 6, 21, 112, 853, 11117, 261080, 11716571)
+for n, expected in enumerate(expected_counts, start=2):
     files = sorted(glob.glob(os.path.join(HERE, f'min_n{n}_*.json')))
-    if not files: continue
     ds = [json.load(open(f)) for f in files]
+    connected = sum(d['connected'] for d in ds)
+    if connected != expected:
+        sys.exit(f'Order {n}: scan files cover {connected:,} connected graphs, expected {expected:,}. '
+                 'Check the scan inputs and rerun incomplete scans.')
     per = {}
     for d in ds:
         for e, v in d['per_m'].items():
