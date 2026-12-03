@@ -202,9 +202,12 @@ for n in (5, 6, 7):
             ok3 = ok3 and not mo.has_family(dj(C3np, Am), 2)
 check(ok3 and direct == 5 and inherited == 407, "s = 3: inv(C3 -> R) >= 3 for every R with inv(R) = 2 on <= 7 vertices (%d direct tests, %d by monotonicity)" % (direct, inherited))
 sp = json.load(open("small_pairs.json"))
-check(sp["verified"] and len(sp["pairs_5_5"]) == 9 and all(p["no_3_family"] for p in sp["pairs_5_5"]),
-      "s = 4 (2+2): stored result - none of the 9 ordered pairs of 5-vertex tournaments with inv = 2 has a 10-vertex dijoin decycled by 3 sets")
 five = [Am for Am, k in zip(cls[5], invs[5]) if k == 2]
+expected_pairs = set(itertools.product(range(len(five)), repeat=2))
+pairs = sp["pairs_5_5"]
+confirmed_pairs = {(p["i"], p["j"]) for p in pairs if p["no_3_family"] is True}
+check(sp["verified"] and len(pairs) == len(expected_pairs) and confirmed_pairs == expected_pairs,
+      "s = 4 (2+2): stored result - none of the 9 ordered pairs of 5-vertex tournaments with inv = 2 has a 10-vertex dijoin decycled by 3 sets")
 check(len(mo.decycling_families(dj(five[0], five[1]), 3, limit=1)) == 0, "s = 4 (2+2): one of the nine pairs recomputed here (10 vertices, no 3 sets)")
 c8 = json.load(open("count8.json"))
 check(c8 == {"labelled_extensions": 58368, "classes_on_8_vertices": 6880}, "stored count: the 58368 labelled extensions examined fall into 6880 isomorphism classes of 8-vertex tournaments")
