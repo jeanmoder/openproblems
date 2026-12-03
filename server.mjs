@@ -454,7 +454,7 @@ const CARD = 'id, name, inst, inst_name, works, cites, h, last_year, topic, home
 const withTopic = (rows) => seen(rows).map((a) => ({ ...a, topic_name: topicName(a.topic) }));
 const WORD = (tok) => `regexp_matches(norm, '(^|[^\\p{L}\\p{N}])${tok}')`;        // tokens are letters and digits only, so safe to inline
 const callsFor = async (where, args) => (need('calls') && need('call_kw') ? all(`select distinct c.feed, c.id, c.title, c.funder, c.region, c.opens, c.closes, c.status, c.url from call_kw k join calls c on c.feed = k.feed and c.id = k.id
-  where ${where} and (c.closes is null or c.closes >= cast(current_date as varchar)) order by c.closes nulls last limit 30`, args) : []);
+  where ${where} and c.status = 'open' and (c.closes is null or c.closes >= cast(current_date as varchar)) order by c.closes nulls last limit 30`, args) : []);
 
 async function search(text, kind, off) {
   const toks = tokens(text);
