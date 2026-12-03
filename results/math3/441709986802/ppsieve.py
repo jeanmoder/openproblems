@@ -108,6 +108,8 @@ def low_range(M, verbose=True):
                 print("after %d shifts: %d integers of [0,%d) not yet in B_4+P" % (used, len(miss), M), flush=True)
             if len(miss) and miss.max() <= 23:
                 break
+    if miss is None:
+        miss = zero_bits(C, M)
     return {"M": M, "num_prime_powers": len(P), "X4": X4, "not_2_to_5": miss, "shifts_used_level5": used,
             "B4": B4, "seconds": time.time() - t0}
 
@@ -116,8 +118,10 @@ if __name__ == "__main__":
     M = int(float(sys.argv[1])) if len(sys.argv) > 1 else 10 ** 7
     r = low_range(M)
     X4 = r["X4"]
+    positive_exceptions = X4[X4 > 0]
     print("M =", M, "prime powers below M:", r["num_prime_powers"])
-    print("integers in [1,M) that are not a sum of 1..4 prime powers:", len(X4) - 1, "largest:", int(X4.max()))
+    print("integers in [1,M) that are not a sum of 1..4 prime powers:", len(positive_exceptions),
+          "largest:", int(positive_exceptions[-1]) if len(positive_exceptions) else None)
     print("integers in [0,M) that are not a sum of 2..5 prime powers:", r["not_2_to_5"].tolist())
     print("seconds: %.1f" % r["seconds"])
     np.save("X4_M%d.npy" % M, X4)
