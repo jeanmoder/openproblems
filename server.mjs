@@ -92,7 +92,8 @@ const NORM = "lower(strip_accents(name)) norm";
 const MEM = {
   node: `select * from '${V1}/nodes.parquet'`,
   node_stat: `select * from read_parquet('${V2}/node_stat/*')`,
-  kw: `select slug, name, nn, topic, cites, recent, placed, specific from read_parquet('${V2}/kw2/*') where not junk`,
+  kw: `select slug, name, nn, topic, cites, recent, placed, specific,
+    trim(regexp_replace(lower(strip_accents(name)), '[^a-z0-9]+', ' ', 'g')) phrase from read_parquet('${V2}/kw2/*') where not junk`,
   kw_stat: `select * from read_parquet('${V2}/kw_stat/*')`,
   source: `select * exclude (topics), ${NORM} from '${V1}/sources.parquet'`,
   institution: `select * exclude (topics), ${NORM} from '${V1}/institutions.parquet'`,
@@ -165,11 +166,11 @@ async function namedIn(text) {                       // the microfields a text n
   const words = clean(text, 1500).toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, ' ').trim().split(' ').filter(Boolean).slice(0, 120), grams = new Set();
   for (let n = 1; n <= 4; n++) for (let i = 0; i + n <= words.length; i++) { const g = words.slice(i, i + n).join(' '); if (g.length >= 6 && !(n === 1 && DULL.has(g))) grams.add(g); }
   const list = [...grams].slice(0, 300);
-  return !list.length || !need('kw') ? [] : all(`select nn, topic from kw where topic is not null and nn in (${list.map(() => '?').join(',')})`, list);
+  return !list.length || !need('kw') ? [] : all(`select phrase, topic from kw where topic is not null and phrase in (${list.map(() => '?').join(',')})`, list);
 }
 async function suggestField(text) {
   const score = new Map();
-  for (const r of await namedIn(text)) { const f = crumbs('t' + r.topic).find((c) => c.level === 1); if (f) score.set(f.id, (score.get(f.id) || 0) + r.nn.split(' ').length ** 2); }
+  for (const r of await namedIn(text)) { const f = crumbs('t' + r.topic).find((c) => c.level === 1); if (f) score.set(f.id, (score.get(f.id) || 0) + r.phrase.split(' ').length ** 2); }
   return [...score].sort((a, b) => b[1] - a[1]).slice(0, 3).map(([id, n]) => ({ id: +id.slice(1), name: nodes.get(id)?.name, score: n }));
 }
 // the topic a posted problem is filed under, inside the field its poster chose: the one whose microfields its words name most. only names of
@@ -177,7 +178,7 @@ async function suggestField(text) {
 async function placeTopic(text, field) {
   const score = new Map();
   for (const r of await namedIn(text)) {
-    const words = r.nn.split(' ').length;
+    const words = r.phrase.split(' ').length;
     if (words >= 2 && crumbs('t' + r.topic).find((c) => c.level === 1)?.id === 'f' + field) score.set(r.topic, (score.get(r.topic) || 0) + words ** 2);
   }
   const best = [...score].sort((a, b) => b[1] - a[1])[0];
