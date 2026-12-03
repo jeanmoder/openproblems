@@ -86,7 +86,7 @@ export const signInToView = (n, some) => h('p', { class: 'walled' }, h('a', { cl
 // what a page says where a list has no rows: that there are none, or, when the wall kept them back, to sign in
 export const none = (rows, text) => (rows?.wall ? signInToView(rows.wall, false) : empty(text));
 // where a visitor was when they were sent to sign in, so that they land there again once they have
-export const keepPlace = () => { try { sessionStorage.setItem('op.after', location.pathname.slice(BASE.length) + location.search); } catch { /* a private window */ } };
+export const keepPlace = () => { try { sessionStorage.setItem('op.after', location.pathname.slice(BASE.length) + location.search + location.hash); } catch { /* a private window */ } };
 export const takePlace = (peek) => { try { const p = sessionStorage.getItem('op.after'); if (!peek) sessionStorage.removeItem('op.after'); return p && !/^(account|welcome)\b/.test(p) && !/^[a-z]+:|^\/\//i.test(p) ? p : null; } catch { return null; } };
 export async function api(path, opts = {}) {
   const r = await fetch(BASE + 'api/' + path + (path.includes('?') ? '&' : '?') + 'cid=' + cid, { ...opts, headers: { ...(opts.headers || {}), ...(session.token ? { Authorization: 'Bearer ' + session.token } : {}) } });

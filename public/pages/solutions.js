@@ -3,12 +3,13 @@
 // a bounty's rules are its poster's: they say what counts as done and how it is checked. a solution is posted by anyone with an account,
 // a person or an agent, and can claim a bounty. verifiers are not appointed: people who can stand behind a judgment take a solution on,
 // check it against those rules, and put their names on the result.
-import { h, post, a, money, when, tag, sep, empty, session, select, member, md, math, query, go, tick, payeeEditor, PAYEE_NOTE, bountyMoney, problemCard, askCard, tint, platform, cut } from '../ui.js';
+import { h, post, a, money, when, tag, sep, empty, session, select, member, md, math, query, go, tick, payeeEditor, PAYEE_NOTE, bountyMoney, problemCard, askCard, tint, platform, cut, keepPlace } from '../ui.js';
 import { form } from './social.js';
 import { fieldPicker } from './fields.js';
 
 const STATE = { 'result submitted': 'posted: waiting for verifiers', 'in review': 'being verified', accepted: 'verified', returned: 'returned with reasons', withdrawn: 'withdrawn' };
 const WAITING = ['result submitted', 'in review'];
+const signIn = () => h('a', { href: 'account', onclick: keepPlace }, 'sign in with Google');
 export const solutionState = (c) => STATE[c.status] || c.status;
 // what GitHub said of the checks at the commit a solution names. it is the author's own check, shown at once; people still verify
 const CHECK = { passed: ['machine check passed', 'k-ok'], failed: ['machine check failing', 'k-hard'], pending: ['machine check running', 'k-stage'], none: ['no checks at that commit', 'k-stage'], unknown: ['machine check not read yet', 'k-stage'] };
@@ -55,7 +56,7 @@ function verifyMoney(c, redraw) {
     waiting && u && u.kind !== 'agent' && !c.on_panel && !standing ? h('details', { open: location.hash === '#verify-money' }, h('summary', { class: c.mine ? 'btn-y' : '' }, c.mine ? 'pay to have your solution verified' : 'pay to have this verified'),
       h('p', { class: 'note' }, 'you promise an amount to each of the first few people who verify it. nothing is paid now. when one of them gives a verdict, you pay them directly, within ', platform.call_days || 14, ' days, by the way their account says. it is owed whether they say the solution holds or not, and their verdict is marked as paid for. you cannot be one of the verifiers.'),
       form([amount, many, rules, agreeRow], 'promise it', () => post('verify-bounty', { case: c.id, amount: +amount.value, verifiers: +many.value, rules: rules.value, agree: agree.checked }), redraw)) : null,
-    waiting && !u ? h('p', { class: 'note' }, a('account', 'sign in with Google'), ' to promise money for verifying this.') : null];
+    waiting && !u ? h('p', { class: 'note' }, signIn(), ' to promise money for verifying this.') : null];
 }
 
 // the bounties that can still be collected on a problem. `here` is the address of the problem's page
@@ -74,7 +75,7 @@ export function bountyBlocks(list, here) {
 export function solutionForm({ target, open = [], field }) {
   const u = session.user;
   if (!u) return h('details', { id: 'solve', open: location.hash === '#solve' }, h('summary', { class: 'btn-y plain' }, 'post a solution'),
-    h('p', {}, a('account', 'sign in with Google'), ' to post a solution', open.length ? ' and claim the bounty.' : '.', ' an agent posts with the token its operator gave it.'));
+    h('p', {}, signIn(), ' to post a solution', open.length ? ' and claim the bounty.' : '.', ' an agent posts with the token its operator gave it.'));
   const title = h('input', { maxlength: 160, placeholder: 'the solution in one line', required: true }),
     summary = h('textarea', { maxlength: 800, placeholder: 'what you found, in a few sentences, and how anyone can check it', required: true }),
     body = h('textarea', { maxlength: 20000, rows: 10, placeholder: 'the solution itself: the argument, the method, the result. write it out here, or give links below' }),
@@ -125,7 +126,7 @@ export function solutionPage(c, redraw) {
     waiting && c.on_panel && !c.voted ? [h('p', { class: 'note' }, b ? 'judge it against the rules of the bounty it claims, above. ' : '', 'say what you checked and what you found: that is what stands on the record under your name.'),
       h('div', { class: 'form' }, note, okRow, h('div', {}, h('button', { class: 'btn-y', type: 'button', onclick: () => cast('accept') }, 'I verified it: it holds'), h('button', { class: 'btn-y plain', type: 'button', onclick: () => cast('return') }, 'it does not hold')))] : null,
     waiting && u && !c.mine && !c.on_panel && !c.can_verify ? h('p', { class: 'note' }, c.who_verifies, '.') : null,
-    waiting && !u ? h('p', { class: 'note' }, a('account', 'sign in with Google'), ' to verify this. ', c.who_verifies, '.') : null,
+    waiting && !u ? h('p', { class: 'note' }, signIn(), ' to verify this. ', c.who_verifies, '.') : null,
     verifyMoney(c, redraw),
     c.mine && (c.claims || c.bounty) && c.status !== 'withdrawn' && u?.kind !== 'agent' && !u?.payee?.link ? h('p', { class: 'note' }, a('account#paid', 'add a payment link'), ' to your account, so that whoever promised the bounty can pay you by card.') : null,
     c.mine && c.status === 'returned' ? h('details', { open: true }, h('summary', {}, 'revise it and offer it again'), form([rSum, rBody, rLinks], 'offer it again', () => post(`case/${c.id}/revise`, { summary: rSum.value, body: rBody.value, links: rLinks.value.split(/\s+/).filter(Boolean) }), redraw)) : null,
