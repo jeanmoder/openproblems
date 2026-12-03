@@ -168,6 +168,22 @@ for pat in itertools.product(range(4), repeat=8):
 check(rep["histogram"] == {"n=7 inv=3": 22, "n=8 inv=3": 2892} and len(direct) == 280 and sorted(constr) == direct,
       "8 vertices: stored direct search (2892 classes with inv = 3, of which 280 have inv(C3 -> R) = 3) agrees with an "
       "independent enumeration of transitive tournaments with a complete bi/tripartite graph reversed (%d classes)" % len(constr))
+invalid_witnesses = []
+for entry in rep["exceptions"]:
+    code = entry["code"]
+    family, vectors = entry["witness"]
+    if not (len(family) == len(vectors) == 3 and all(0 <= members < 256 for members in family)
+            and all(0 <= vector < 8 for vector in vectors)):
+        invalid_witnesses.append(code)
+        continue
+    joined = dijoin(L, to_ref(mo.decode(code, 8)))
+    for i, members in enumerate(family):
+        # Bit i of each C3 vertex's vector records its membership in inversion i.
+        left = sum(((vector >> i) & 1) << vertex for vertex, vector in enumerate(vectors))
+        joined = invert(joined, (members << 3) | left)
+    if not is_acyclic_tournament(joined):
+        invalid_witnesses.append(code)
+check(not invalid_witnesses, "saved witnesses decycle their 11-vertex dijoins (invalid codes: %s)" % invalid_witnesses)
 R8np = np.zeros((8, 8), dtype=np.int8)
 for u in range(8):
     for v in range(8):
