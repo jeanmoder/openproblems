@@ -89,6 +89,7 @@ tot = nm = 0
 for key, v in allmin.items():
     n, m = map(int, key.split(',')); lo, hi = (2 * m) // n, -((-2 * m) // n)
     mn = mp.mpf(v['min_rho'])
+    check(len(set(v['minimisers'])) == len(v['minimisers']), f'{key}: duplicate minimiser graph6 codes')
     for g in v['minimisers']:
         A = g6_to_adj(g); deg = [sum(x) for x in A]; tot += 1
         check(len(A) == n and sum(deg) == 2 * m and connected(A) and set(deg) <= {lo, hi}, f'{key}: listed minimiser {g} malformed or unbalanced')
