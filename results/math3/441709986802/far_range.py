@@ -58,6 +58,8 @@ for idx in range(len(pr) - 1):
                 break
     if Nstar:
         break
+if Nstar is None:
+    sys.exit(f"No unhandled prime interval found with PMAX={PMAX}; increase the prime cutoff to determine N*.")
 print("number of exceptional n repaired with an earlier prime:", len(repaired), "examples:", repaired[:3])
 print("largest gap between consecutive prime squares used:", largest_gap)
 print("first prime interval that cannot be handled:", first_bad)
