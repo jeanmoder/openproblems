@@ -92,7 +92,7 @@ const NORM = "lower(strip_accents(name)) norm";
 const MEM = {
   node: `select * from '${V1}/nodes.parquet'`,
   node_stat: `select * from read_parquet('${V2}/node_stat/*')`,
-  kw: `select slug, name, nn, topic, cites, recent, placed, specific from read_parquet('${V2}/kw2/*') where not junk`,
+  kw: `select slug, name, nn, topic, cites, recent, placed, specific, ${NORM} from read_parquet('${V2}/kw2/*') where not junk`,
   kw_stat: `select * from read_parquet('${V2}/kw_stat/*')`,
   source: `select * exclude (topics), ${NORM} from '${V1}/sources.parquet'`,
   institution: `select * exclude (topics), ${NORM} from '${V1}/institutions.parquet'`,
@@ -117,7 +117,7 @@ const need = (t) => have.has(t);
 const meta = Object.fromEntries((await all('select k, v from meta')).map((r) => [r.k, r.v]));
 
 // the tree, in plain memory: 4 domains, 26 fields, 252 subfields, 4,516 topics
-const nodes = new Map((await all('select id, level, parent, name, description, wikipedia, works, cites, children, n_keywords, n_sources, n_people from node')).map((n) => [n.id, n]));
+const nodes = new Map((await all(`select id, level, parent, name, description, wikipedia, works, cites, children, n_keywords, n_sources, n_people, ${NORM} from node`)).map((n) => [n.id, n]));
 const stat = new Map((need('node_stat') ? await all('select * from node_stat') : []).map((s) => [s.node, s]));
 const kids = new Map();
 for (const n of nodes.values()) if (n.parent) (kids.get(n.parent) || kids.set(n.parent, []).get(n.parent)).push(n);
@@ -462,9 +462,9 @@ async function search(text, kind, off) {
   const lim = kind ? PAGE : 8, out = {}, want = (k) => !kind || kind === k, where = toks.map(() => 'contains(norm, ?)').join(' and ');
   const jobs = [];
   if (want('topics')) jobs.push((async () => {
-    const hits = [...nodes.values()].filter((n) => toks.every((t) => n.name.toLowerCase().includes(t))).sort((a, b) => a.level - b.level || b.cites - a.cites).slice(0, 20)
+    const hits = [...nodes.values()].filter((n) => toks.every((t) => n.norm.includes(t))).sort((a, b) => a.level - b.level || b.cites - a.cites).slice(0, 20)
       .map((n) => ({ kind: 'node', ref: n.id, name: n.name, sub: ['domain', 'field', 'subfield', 'topic'][n.level] }));
-    const k = await all(`select slug ref, name, topic from kw where ${toks.map(() => 'contains(nn, ?)').join(' and ')} order by (not specific), cites desc limit ?`, [...toks, lim + off]);
+    const k = await all(`select slug ref, name, topic from kw where ${where} order by (not specific), cites desc limit ?`, [...toks, lim + off]);
     out.topics = [...hits, ...k.map((x) => ({ kind: 'keyword', ref: x.ref, name: x.name, sub: topicName(x.topic) || 'cross-cutting term' }))].slice(off, off + lim);
   })());
   if (want('journals')) jobs.push(all(`select ${SOURCE_COLS} from source where ${where} order by h desc limit ? offset ?`, [...toks, lim, off]).then((r) => { out.journals = r; }));
