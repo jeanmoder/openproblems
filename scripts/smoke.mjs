@@ -31,6 +31,15 @@ const checks = [
   ['explore', async () => (await get('explore?node=f27')).j.rows.length === 50],
   ['queue', async () => (await get('queue')).j.rows.length > 10],
   ['grants', async () => (await get('grants')).j.totals.awards > 1e7],
+  ['grants · call pages are disjoint', async () => {
+    const { j: first, status } = await get('calls?feed=eu&status=open');
+    if (status === 404) return true; // the calls export is optional
+    if (status !== 200 || !Array.isArray(first.rows)) return false;
+    if (first.total <= first.rows.length) return true;
+    const next = (await get('calls?feed=eu&status=open&offset=' + first.rows.length)).j;
+    const rows = [...first.rows, ...next.rows];
+    return next.rows.length > 0 && new Set(rows.map((r) => r.id)).size === rows.length;
+  }],
   ['funder', async () => (await get('funder/4320332161')).j.portfolio.length > 5],
   ['the two sections that were removed are gone', async () => (await get('schemes')).status === 404 && (await get('self?q=history')).status === 404],
   ['work board', async () => Array.isArray((await get('cases')).j.rows)],

@@ -729,7 +729,7 @@ async function apiGet(req, res, p, sp, user, ip) {
     const toks = tokens(sp.get('q')), where = toks.map(() => 'contains(norm, ?)'), args = [...toks];
     for (const k of ['feed', 'status']) if (sp.get(k)) { where.push(`${k} = ?`); args.push(clean(sp.get(k), 20)); }
     const w = where.length ? 'where ' + where.join(' and ') : '';
-    return ok({ total: (await one(`select count(*) n from calls ${w}`, args)).n, rows: await all(`select feed, id, title, funder, region, opens, closes, status, number, url from calls ${w} order by closes nulls last limit ? offset ?`, [...args, PAGE, off]) });
+    return ok({ total: (await one(`select count(*) n from calls ${w}`, args)).n, rows: await all(`select feed, id, title, funder, region, opens, closes, status, number, url from calls ${w} order by closes nulls last, feed, id limit ? offset ?`, [...args, PAGE, off]) });
   }
   if (p[0] === 'extra' && need('extra')) {
     const toks = tokens(sp.get('q')), where = ['kind = ?', ...toks.map(() => 'contains(norm, ?)')], args = [sp.get('kind') === 'award' ? 'award' : 'proposal', ...toks];
