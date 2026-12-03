@@ -11,6 +11,8 @@ Rejected and pending applications are not here: no funder publishes them.
   uv run scripts/calls.py
 """
 import json, os, ssl, time, urllib.parse, urllib.request, uuid
+from datetime import datetime
+from zoneinfo import ZoneInfo
 import certifi, duckdb
 
 urllib.request.install_opener(urllib.request.build_opener(urllib.request.HTTPSHandler(context=ssl.create_default_context(cafile=certifi.where()))))
@@ -105,8 +107,10 @@ def nih_guide():
 def research_fi():
     body = json.dumps({'size': 500, 'query': {'range': {'callProgrammeDueDate': {'gte': 'now', 'lt': '2099-01-01'}}}}).encode()
     hits = json.loads(get('https://researchfi-api-production.2.rahtiapp.fi/portalapi/funding-call/_search', body, {'Content-Type': 'application/json'}))['hits']['hits']
+    today = datetime.now(ZoneInfo('Europe/Helsinki')).date().isoformat()
     return [('research.fi', str(x['id']), (x.get('nameEn') or x.get('nameFi') or '').strip()[:300], (x.get('call_name_details_en') or x.get('call_name_details_fi') or 'Finland').strip(), 'FI',
-             x.get('callProgrammeOpenDate'), x.get('callProgrammeDueDate'), 'open', x.get('local_identifier'),
+             x.get('callProgrammeOpenDate'), x.get('callProgrammeDueDate'),
+             'forthcoming' if (x.get('callProgrammeOpenDate') or '')[:10] > today else 'open', x.get('local_identifier'),
              x.get('applicationURL_en') or x.get('applicationURL_fi') or f"https://research.fi/en/results/funding-call/{x['id']}") for x in (h['_source'] for h in hits)]
 
 
