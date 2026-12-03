@@ -97,3 +97,5 @@ elif cmd == "report":
     json.dump(out, open("small_pairs.json", "w"), indent=1)
     print(json.dumps(out, indent=1)[:1500])
     print("VERIFIED" if ok else "NOT VERIFIED")
+    if not ok:
+        sys.exit(1)
