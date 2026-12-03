@@ -712,7 +712,7 @@ async function apiGet(req, res, p, sp, user, ip) {
   if (p[0] === 'conferences' && need('conf')) {
     const f = nodes.get(sp.get('field') || ''), subs = f ? (kids.get(f.id) || []).map((c) => +c.id.slice(1)) : [], w = f ? `and c.subfield in (${subs.join(',') || 0})` : '';
     return ok({ total: (await one(`select count(*) n from conf c join source s on s.id = c.id where s.type <> 'repository' ${w}`)).n,
-      rows: (await all(`select c.id, c.name, c.homepage, s.type, s.publisher, c.works, c.cites, c.w24, c.w25, c.w26, c.subfield from conf c join source s on s.id = c.id where s.type <> 'repository' ${w} order by c.works desc limit ? offset ?`, [PAGE, off]))
+      rows: (await all(`select c.id, c.name, c.homepage, s.type, s.publisher, c.works, c.cites, c.w24, c.w25, c.w26, c.subfield from conf c join source s on s.id = c.id where s.type <> 'repository' ${w} order by c.works desc, c.id limit ? offset ?`, [PAGE, off]))
         .map((x) => ({ ...x, subfield_name: nodes.get('s' + x.subfield)?.name })) });
   }
   if (p[0] === 'confsites' && need('conf_site')) {
