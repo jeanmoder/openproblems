@@ -95,8 +95,12 @@ def nih_guide():
         for h in hits['hits']:
             x = h['_source']
             kind = 'pa-files' if x['docnum'].startswith('PA') else 'rfa-files' if x['docnum'].startswith('RFA') else 'notice-files'
+            url = f"https://grants.nih.gov/grants/guide/{kind}/{x['docnum']}.html"
+            ggid = str(x.get('ggid') or '')
+            if not x.get('filename') and ggid.isascii() and ggid.isdigit():
+                url = f'https://www.grants.gov/search-results-detail/{ggid}'
             rows.append(('nih guide', x['docnum'], x['title'], 'NIH ' + (x.get('primaryIC') or ''), 'US', (x.get('reldate') or '')[:10] or None, (x.get('expdate') or '')[:10] or None, 'open', x['docnum'],
-                         f"https://grants.nih.gov/grants/guide/{kind}/{x['docnum']}.html"))
+                         url))
         start += 100
         if start >= hits['total'] or not hits['hits']:
             return rows
