@@ -2,7 +2,7 @@
 
 Every result folder has a `verify.py` that re-derives its headline claim and exits non-zero if it fails.
 
-    uv venv results/.venv --python 3.9            # or any Python 3.9+
+    uv venv results/.venv --python 3.12           # the pinned dependencies support Python 3.9–3.12
     uv pip install --python results/.venv/bin/python -r results/requirements.txt
     results/.venv/bin/python results/<group>/<problem id>/verify.py
 
