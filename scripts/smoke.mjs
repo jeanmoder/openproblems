@@ -32,6 +32,15 @@ const checks = [
   ['queue', async () => (await get('queue')).j.rows.length > 10],
   ['grants', async () => (await get('grants')).j.totals.awards > 1e7],
   ['funder', async () => (await get('funder/4320332161')).j.portfolio.length > 5],
+  ['journals and universities · stable pages across tied h-indexes', async () => {
+    for (const [path, key, offset] of [['journals?', 'rows', 500], ['universities?', 'rows', 1000],
+      ['search?q=journal&kind=journals&', 'journals', 1000], ['search?q=college&kind=universities&', 'universities', 650]]) {
+      const [first, next] = await Promise.all([get(path + 'offset=' + offset), get(path + 'offset=' + (offset + 50))]);
+      const a = first.j[key], b = next.j[key];
+      if (a.length !== 50 || b.length !== 50 || new Set([...a, ...b].map((r) => r.id)).size !== 100) return false;
+    }
+    return true;
+  }],
   ['the two sections that were removed are gone', async () => (await get('schemes')).status === 404 && (await get('self?q=history')).status === 404],
   ['work board', async () => Array.isArray((await get('cases')).j.rows)],
   ['results · list', async () => { const r = (await get('results')).j; return r.total === r.rows.length && r.rows.every((x) => x.status && x.headline && x.problem?.s); }],
