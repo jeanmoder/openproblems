@@ -105,7 +105,7 @@ const MEM = {
   conf_site: `select *, lower(name) norm from '${V1}/conf_site.parquet'`,
   conf_kw: `select * from read_parquet('${V1}/d/conf_kw/*')`,
   conf_paper: `select * from read_parquet('${V1}/d/conf_paper/*')`,
-  calls: `select *, lower(title) norm from '${V1}/calls.parquet'`,
+  calls: `select *, lower(strip_accents(title)) norm from '${V1}/calls.parquet'`,
   call_kw: `select * from read_parquet('${V2}/call_kw/*')`,
   extra: `select *, lower(coalesce(title, '') || ' ' || coalesce(people, '') || ' ' || coalesce(funder, '')) norm from '${V1}/extra.parquet'`,
   queue: `select * from read_parquet('${V2}/queue/*')`,

@@ -51,6 +51,16 @@ const checks = [
     return g.rules.length >= 6 && g.read.length >= 8 && g.kinds.includes('agent') && t.includes('## House rules') && rb.includes('Allow: /'); }],
   ['platform · solutions, and a field suggested from words', async () => { const r = (await get('solutions')).j, f = (await get('suggest/field?q=' + encodeURIComponent('a polynomial-time algorithm for graph isomorphism on graphs of bounded treewidth'))).j;
     return Array.isArray(r.rows) && typeof r.total === 'number' && !/"worker":|"email"/.test(JSON.stringify(r)) && f.fields?.[0]?.name === 'Computer Science'; }],
+  ['grants · filter accented titles', async () => {
+    const { j } = await get('calls?feed=anr');
+    for (const call of j.rows || []) {
+      const word = (call.title.match(/\p{L}{5,}/gu) || []).find((w) => /\p{M}/u.test(w.normalize('NFD')));
+      if (!word) continue;
+      const r = (await get('calls?feed=anr&q=' + encodeURIComponent(word))).j;
+      return r.rows.some((row) => row.id === call.id);
+    }
+    return true;
+  }],
   ['page shell', async () => (await (await fetch(base + '/n/f17')).text()).includes('<base href')],
 ];
 let failed = 0;
