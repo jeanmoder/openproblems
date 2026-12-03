@@ -40,6 +40,13 @@ print('K8 pair: cospectral on 11 vertices; clique numbers', w0, w1)
 assert w0 == 8 and w1 < 8
 g6 = lambda G: nx.to_graph6_bytes(G, header=False).decode().strip()
 rows.append((8, 'G~~~~{', 11, g6(G0), g6(G1)))
+expected_counts = {3: 2, 4: 11, 5: 34, 6: 156, 7: 1044, 8: 12346}
+target_counts = collections.Counter(row[0] for row in rows)
+distinct_targets = len({(row[0], row[1]) for row in rows})
+if target_counts != expected_counts or distinct_targets != len(rows):
+    raise SystemExit(f'Incomplete spectral recognition witnesses: {distinct_targets} distinct targets in {len(rows)} rows. '
+                     f'Counts by order: {dict(target_counts)}; expected {expected_counts} with no repeated targets. '
+                     'Rebuild the search files before assembling.')
 rows.sort(key=lambda r: (r[0], r[1]))
 with gzip.open(os.path.join(HERE, 'witnesses.csv.gz'), 'wt', newline='') as f:
     w = csv.writer(f); w.writerow(['n', 'G_graph6', 'host_order', 'H1_contains_G_graph6', 'H2_avoids_G_graph6']); w.writerows(rows)
