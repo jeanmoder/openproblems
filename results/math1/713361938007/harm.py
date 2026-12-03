@@ -201,6 +201,8 @@ def crossing_j2(m, a, h2a_lo, h2a_hi, nmax, chunk=10_000_000, log=None, record=(
             sl = np.cumsum(s & np.uint64(0xFFFFFFFF), dtype=np.uint64)
 
             def exact_prefix(i):          # exact sum of floor(t 2^86) for a < k <= lo_k + i
+                if i == -1:               # the last index in the preceding chunk
+                    return total
                 return total + (int(sh[i]) << 32) + int(sl[i])
 
             def bounds(i):                # enclosure of h_2(lo_k + i) - h_2(a)
@@ -220,7 +222,7 @@ def crossing_j2(m, a, h2a_lo, h2a_hi, nmax, chunk=10_000_000, log=None, record=(
                 # locate by a float estimate, then certify with exact fractions
                 est = (sh.astype(np.float64) * 2.0 ** 32 + sl.astype(np.float64) + float(total)) * 2.0 ** -SHIFT
                 i0 = int(np.searchsorted(est, float(target_hi)))
-                for i in range(max(1, i0 - 3), min(len(k), i0 + 4)):
+                for i in range(max(0, a + 1 - lo_k, i0 - 3), min(len(k), i0 + 4)):
                     lb_prev, hb_prev = bounds(i - 1)
                     lb, hb = bounds(i)
                     if hb_prev < target_lo and lb > target_hi:
