@@ -473,7 +473,7 @@ async function search(text, kind, off) {
     const lead = [...toks].sort((a, b) => b.length - a.length)[0];
     if (lead.length < 2) { out.people = []; return; }
     const key = [...lead].slice(0, 3).join(''), { s } = await one('select (hash(?) % 16)::int s', [key]);
-    out.people = withTopic(await all(`select ${CARD} from ${shard('by_name', s)} where key = ? and ${toks.map(WORD).join(' and ')} order by h desc limit ? offset ?`, [key, lim, off]));
+    out.people = withTopic(await all(`select ${CARD} from ${shard('by_name', s)} where key = ? and ${toks.map(WORD).join(' and ')} order by h desc, id limit ? offset ?`, [key, lim, off]));
   })());
   await Promise.all(jobs);
   return out;
@@ -695,7 +695,7 @@ async function apiGet(req, res, p, sp, user, ip) {
   if (p[0] === 'university') {
     const i = await one('select * from institution where id = ?', [+p[1]]);
     if (!i) return send(req, res, 404, { error: 'no such institution' });
-    if (p[2] === 'people') return ok({ rows: withTopic(await all(`select ${CARD} from ${shard('by_inst', i.id)} where key = ? order by h desc limit ? offset ?`, [i.id, PAGE, off])) });
+    if (p[2] === 'people') return ok({ rows: withTopic(await all(`select ${CARD} from ${shard('by_inst', i.id)} where key = ? order by h desc, id limit ? offset ?`, [i.id, PAGE, off])) });
     return ok({ ...strip(i), about: await community.about('institution:' + i.id, who) });
   }
   if (p[0] === 'journals' || p[0] === 'universities') {
