@@ -28,6 +28,14 @@ const checks = [
   ['microfield', async () => (await get('kw/reinforcement-learning')).j.problems.length > 5],
   ['problem', async () => { const p = (await get('node/t10462/s/problems')).j.rows[0]; return (await get('problem/' + p.pid)).j.sentence === p.s; }],
   ['person search + page', async () => { const s = (await get('search?q=francisco+herrera&kind=people')).j.people[0]; return !!(await get('person/' + s.id)).j.recent; }],
+  ['people · tied h-indexes paginate in ID order', async () => {
+    for (const [route, key] of [['search?q=smith&kind=people&', 'people'], ['university/201448701/people?', 'rows']]) {
+      const [first, next] = await Promise.all([get(route + 'offset=1000'), get(route + 'offset=1050')]);
+      const rows = [...first.j[key], ...next.j[key]];
+      if (!rows.length || !rows.every((x, i) => !i || (rows[i - 1].h ?? -1) > (x.h ?? -1) || (rows[i - 1].h === x.h && rows[i - 1].id < x.id))) return false;
+    }
+    return true;
+  }],
   ['explore', async () => (await get('explore?node=f27')).j.rows.length === 50],
   ['queue', async () => (await get('queue')).j.rows.length > 10],
   ['grants', async () => (await get('grants')).j.totals.awards > 1e7],
