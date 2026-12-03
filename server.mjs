@@ -699,11 +699,17 @@ async function apiGet(req, res, p, sp, user, ip) {
     return ok({ ...strip(i), about: await community.about('institution:' + i.id, who) });
   }
   if (p[0] === 'journals' || p[0] === 'universities') {
-    const table = p[0] === 'journals' ? 'source' : 'institution', where = [], args = [];
-    for (const k of p[0] === 'journals' ? ['country', 'type', 'field'] : ['country', 'type']) if (sp.get(k)) { where.push(`${k} = ?`); args.push(clean(sp.get(k), 40)); }
-    if (p[0] === 'journals' && sp.get('oa') === '1') where.push('is_oa = 1');
-    const w = where.length ? 'where ' + where.join(' and ') : '', ctry = clean(sp.get('country'), 4), byC = p[0] === 'universities' && ctry;
-    const [{ n: total }, types, rows] = await Promise.all([one(`select count(*) n from ${table} ${w}`, args), all(`select type, count(*) n from ${table} ${byC ? 'where country = ?' : ''} group by type order by n desc`, byC ? [ctry] : []),
+    const journals = p[0] === 'journals', table = journals ? 'source' : 'institution', where = [], args = [];
+    for (const k of journals ? ['country', 'field'] : ['country']) if (sp.get(k)) { where.push(`${k} = ?`); args.push(clean(sp.get(k), 40)); }
+    if (journals && sp.get('oa') === '1') where.push('is_oa = 1');
+    const scope = where.join(' and ');
+    // Keep every journal kind available, including the selected kind when it has zero matches.
+    const count = journals && scope ? `count(*) filter (where ${scope})` : 'count(*)';
+    const typeWhere = !journals && scope ? `where ${scope}` : '';
+    const typesQuery = all(`select type, ${count} n from ${table} ${typeWhere} group by type order by n desc`, [...args]);
+    if (sp.get('type')) { where.push('type = ?'); args.push(clean(sp.get('type'), 40)); }
+    const w = where.length ? 'where ' + where.join(' and ') : '';
+    const [{ n: total }, types, rows] = await Promise.all([one(`select count(*) n from ${table} ${w}`, args), typesQuery,
       all(`select ${p[0] === 'journals' ? SOURCE_COLS : INST_COLS} from ${table} ${w} order by h desc limit ? offset ?`, [...args, PAGE, off])]);
     return ok({ total, types, rows });
   }

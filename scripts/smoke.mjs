@@ -15,6 +15,11 @@ const checks = [
   ['healthz', async () => (await (await fetch(base + '/healthz')).json()).ok],
   ['meta', async () => (await get('meta')).j.counts.problems > 1e6],
   ['tree', async () => (await get('tree')).j.nodes.length === 30],
+  ['journals · kind counts respect other filters', async () => {
+    const path = 'journals?country=BR&field=f17&oa=1', { j: all } = await get(path), { j: journals } = await get(path + '&type=journal');
+    return all.total > 0 && all.types.reduce((n, t) => n + t.n, 0) === all.total && journals.types.length === all.types.length &&
+      journals.types.every((t) => t.n === all.types.find((x) => x.type === t.type)?.n) && journals.types.find((t) => t.type === 'journal')?.n === journals.total;
+  }],
   ['node', async () => (await get('node/f17')).j.stat.n_prob > 1000],
   ['node · open directions', async () => (await get('node/s1702/s/open')).j.themes.length > 5],
   ['node · problems', async () => (await get('node/t10462/s/problems')).j.rows.length > 20],
