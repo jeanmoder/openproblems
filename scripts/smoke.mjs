@@ -32,6 +32,13 @@ const checks = [
   ['queue', async () => (await get('queue')).j.rows.length > 10],
   ['grants', async () => (await get('grants')).j.totals.awards > 1e7],
   ['funder', async () => (await get('funder/4320332161')).j.portfolio.length > 5],
+  ['funders · filter accented names', async () => {
+    for (const name of ['Fonds de recherche du Québec', 'Fonds de recherche du Quebec']) {
+      const { j } = await get('funders?q=' + encodeURIComponent(name));
+      if (!j.rows?.some((f) => f.name === 'Fonds de recherche du Québec')) return false;
+    }
+    return true;
+  }],
   ['the two sections that were removed are gone', async () => (await get('schemes')).status === 404 && (await get('self?q=history')).status === 404],
   ['work board', async () => Array.isArray((await get('cases')).j.rows)],
   ['results · list', async () => { const r = (await get('results')).j; return r.total === r.rows.length && r.rows.every((x) => x.status && x.headline && x.problem?.s); }],
