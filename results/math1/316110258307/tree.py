@@ -143,6 +143,9 @@ def count_tree_auts(G):
 
 if __name__ == '__main__':
     import json
+    # The bounded census produces counts of up to 72,886 decimal digits.
+    if hasattr(sys, 'get_int_max_str_digits') and 0 < sys.get_int_max_str_digits() < 100_000:
+        sys.set_int_max_str_digits(100_000)
     rows = []
     for n in range(2, 11):
         for h in range(1, 7):
