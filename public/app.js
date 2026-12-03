@@ -38,8 +38,9 @@ wall.listeners.push(drawWall); session.listeners.push(drawWall);
 wallBox?.addEventListener('click', keepPlace);
 stale.listeners.push(() => say('the site was updated since you opened this page. reload it to see it as it is now.'));
 const say = (text) => { notice.hidden = !text; notice.textContent = text || ''; };
-let turn = 0, lastPath = null;
+let turn = 0, lastPath = null, typing;
 async function route() {
+  clearTimeout(typing);
   const mine = ++turn, rel = location.pathname.slice(BASE.length).replace(/\/+$/, '');
   let view = null, section = '-';
   clearWall();
@@ -65,7 +66,6 @@ document.addEventListener('click', (e) => {            // internal links change 
   if (u.origin !== location.origin || !u.pathname.startsWith(BASE)) return;
   e.preventDefault(); history.pushState({}, '', u.pathname + u.search + u.hash); route();
 });
-let typing;
 $('#q').addEventListener('input', (e) => { clearTimeout(typing); const v = e.target.value.trim(); typing = setTimeout(() => { if (v.length > 1) go('s/' + encodeURIComponent(v), location.pathname.slice(BASE.length).startsWith('s/')); }, 280); });
 $('#find').addEventListener('submit', (e) => { e.preventDefault(); const v = $('#q').value.trim(); if (v) go('s/' + encodeURIComponent(v)); });
 addEventListener('error', (e) => say('this page hit an error: ' + e.message));
