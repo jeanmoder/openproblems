@@ -279,11 +279,17 @@ if __name__ == "__main__":
         print("B slice %d/%d: %d classes done  %.0fs" % (i, m, len(out), time.time() - t0), flush=True)
     elif cmd == "report":
         m = int(sys.argv[2])
+        if m <= 0:
+            raise SystemExit("Number of B shards must be positive")
         prep = pickle.load(open(W + "/prep.pkl", "rb"))
         merged = pickle.load(open(W + "/merged.pkl", "rb"))
         res8 = []
         for i in range(m):
-            res8 += pickle.load(open(W + "/B_%d_%d.pkl" % (i, m), "rb"))
+            with open(W + "/B_%d_%d.pkl" % (i, m), "rb") as f:
+                shard = pickle.load(f)
+            if sorted(r["code"] for r in shard) != merged["codes"][i::m]:
+                raise SystemExit(f"B shard {i}/{m} does not match the merged tournament codes. Rerun B {i} {m}.")
+            res8.extend(shard)
         allres = prep["res7"] + res8
         hist = {}
         for r in allres:
