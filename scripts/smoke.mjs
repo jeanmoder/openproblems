@@ -32,6 +32,18 @@ const checks = [
   ['queue', async () => (await get('queue')).j.rows.length > 10],
   ['grants', async () => (await get('grants')).j.totals.awards > 1e7],
   ['funder', async () => (await get('funder/4320332161')).j.portfolio.length > 5],
+  ['conferences · stable order across pages', async () => {
+    const { j: first } = await get('conferences');
+    if (!first.rows?.length) return false;
+    const offset = Math.max(0, Math.floor((first.total - 1) / 50) * 50 - 50);
+    const { j: page } = offset ? await get('conferences?offset=' + offset) : { j: first };
+    const { j: next } = await get('conferences?offset=' + (offset + 50));
+    const rows = [...page.rows, ...next.rows];
+    return rows.length === first.total - offset && rows.every((x, i) => {
+      const before = rows[i - 1];
+      return !before || before.works > x.works || (before.works === x.works && before.id < x.id);
+    });
+  }],
   ['the two sections that were removed are gone', async () => (await get('schemes')).status === 404 && (await get('self?q=history')).status === 404],
   ['work board', async () => Array.isArray((await get('cases')).j.rows)],
   ['results · list', async () => { const r = (await get('results')).j; return r.total === r.rows.length && r.rows.every((x) => x.status && x.headline && x.problem?.s); }],
