@@ -8,7 +8,7 @@
 Proposals are whatever their authors chose to publish: funded and unfunded are mixed and the outcome is usually not stated.
   uv run scripts/more_grants.py
 """
-import io, json, os, re, ssl, time, urllib.parse, urllib.request, zipfile
+import html, io, json, os, re, ssl, time, urllib.parse, urllib.request, zipfile
 import certifi, duckdb
 
 BUCKET = os.environ['ACADEMIA_BUCKET']
@@ -67,7 +67,8 @@ def zenodo():
             m = r['metadata']
             cr = m.get('creators') or [{}]
             funder = ((m.get('grants') or [{}])[0].get('funder') or {}).get('name')
-            rows.append(('proposal', 'zenodo', None, m.get('title'), re.sub(r'<[^>]+>', ' ', m.get('description') or '')[:700], '; '.join(c.get('name', '') for c in cr[:6]), cr[0].get('affiliation'),
+            summary = html.unescape(re.sub(r'<[^>]+>', ' ', m.get('description') or ''))[:700]
+            rows.append(('proposal', 'zenodo', None, m.get('title'), summary, '; '.join(c.get('name', '') for c in cr[:6]), cr[0].get('affiliation'),
                          funder, None, None, None, (m.get('publication_date') or '')[:10] or None, None, r['links'].get('self_html')))
         if len(hits) < 25 or page >= 400:
             return rows
