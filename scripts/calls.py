@@ -13,10 +13,6 @@ Rejected and pending applications are not here: no funder publishes them.
 import json, os, ssl, time, urllib.parse, urllib.request, uuid
 import certifi, duckdb
 
-urllib.request.install_opener(urllib.request.build_opener(urllib.request.HTTPSHandler(context=ssl.create_default_context(cafile=certifi.where()))))
-
-BUCKET = os.environ['ACADEMIA_BUCKET']
-REGION = os.environ.get('ACADEMIA_REGION', 'us-east-2')
 UA = {'User-Agent': 'academia-atlas-build/0.1'}
 
 
@@ -37,7 +33,8 @@ def grants_gov():
 
 def eu():
     rows, page = [], 1
-    query = {'bool': {'must': [{'terms': {'type': ['1', '2', '8']}}, {'terms': {'status': ['31094501', '31094502']}}]}}
+    statuses = {'31094501': 'forthcoming', '31094502': 'open'}  # EU Funding & Tenders Facet API
+    query = {'bool': {'must': [{'terms': {'type': ['1', '2', '8']}}, {'terms': {'status': list(statuses)}}]}}
     while True:
         b = uuid.uuid4().hex
         part = lambda name, val: f'--{b}\r\nContent-Disposition: form-data; name="{name}"; filename="blob"\r\nContent-Type: application/json\r\n\r\n{json.dumps(val)}\r\n'
@@ -48,10 +45,11 @@ def eu():
             m = r.get('metadata') or {}
             one = lambda k: (m.get(k) or [None])[0]
             ident = one('identifier')
-            if not ident:
+            status = statuses.get(one('status'))
+            if not ident or not status:
                 continue
             rows.append(('eu', ident, one('title') or r.get('summary') or ident, 'European Commission', 'EU', (one('startDate') or '')[:10] or None, (one('deadlineDate') or '')[:10] or None,
-                         'open' if one('status') == '31094501' else 'forthcoming', one('callIdentifier') or ident,
+                         status, one('callIdentifier') or ident,
                          r.get('url') or f'https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/topic-details/{ident}'))
         if page * 100 >= (d.get('totalResults') or 0) or not d.get('results'):
             return rows
@@ -114,19 +112,29 @@ FEEDS = (('grants.gov', grants_gov), ('eu', eu), ('nih guide', nih_guide), ('res
          ('ukri', lambda: rss('ukri', 'UK Research and Innovation', 'UK', [f'https://www.ukri.org/opportunity/feed/?paged={i}' for i in range(1, 12)])),
          ('nsf', lambda: rss('nsf', 'National Science Foundation', 'US', ['https://www.nsf.gov/rss/rss_www_funding_pgm_annc_inf.xml'])),
          ('anr', lambda: rss('anr', 'Agence Nationale de la Recherche', 'FR', ['https://anr.fr/rss/?aap'])))
-rows = []
-for name, feed in FEEDS:
-    try:
-        got = feed()
-    except Exception as e:  # one portal being down must not lose the others
-        print(name, 'FAILED', str(e)[:120], flush=True)
-        continue
-    print(name, len(got), flush=True)
-    rows += got
-c = duckdb.connect()
-c.execute('install httpfs; load httpfs; install aws; load aws')
-c.execute(f"create secret s3 (type s3, provider credential_chain, region '{REGION}')")
-c.execute('create table calls(feed varchar, id varchar, title varchar, funder varchar, region varchar, opens varchar, closes varchar, status varchar, number varchar, url varchar)')
-c.executemany('insert into calls values (?,?,?,?,?,?,?,?,?,?)', rows)
-c.execute(f"copy (select distinct on (feed, id) *, '{time.strftime('%Y-%m-%d')}' fetched from calls) to 's3://{BUCKET}/v1/calls.parquet' (format parquet)")
-print(c.execute(f"select feed, status, count(*) from 's3://{BUCKET}/v1/calls.parquet' group by all order by all").fetchall())
+
+
+def main():
+    bucket = os.environ['ACADEMIA_BUCKET']
+    region = os.environ.get('ACADEMIA_REGION', 'us-east-2')
+    urllib.request.install_opener(urllib.request.build_opener(urllib.request.HTTPSHandler(context=ssl.create_default_context(cafile=certifi.where()))))
+    rows = []
+    for name, feed in FEEDS:
+        try:
+            got = feed()
+        except Exception as e:  # one portal being down must not lose the others
+            print(name, 'FAILED', str(e)[:120], flush=True)
+            continue
+        print(name, len(got), flush=True)
+        rows += got
+    c = duckdb.connect()
+    c.execute('install httpfs; load httpfs; install aws; load aws')
+    c.execute(f"create secret s3 (type s3, provider credential_chain, region '{region}')")
+    c.execute('create table calls(feed varchar, id varchar, title varchar, funder varchar, region varchar, opens varchar, closes varchar, status varchar, number varchar, url varchar)')
+    c.executemany('insert into calls values (?,?,?,?,?,?,?,?,?,?)', rows)
+    c.execute(f"copy (select distinct on (feed, id) *, '{time.strftime('%Y-%m-%d')}' fetched from calls) to 's3://{bucket}/v1/calls.parquet' (format parquet)")
+    print(c.execute(f"select feed, status, count(*) from 's3://{bucket}/v1/calls.parquet' group by all order by all").fetchall())
+
+
+if __name__ == '__main__':
+    main()
