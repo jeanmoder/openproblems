@@ -252,6 +252,7 @@ check(len(rows) == 130 and sum(r['n'] == '9' for r in rows) == 10, 'CSV does not
 cnt = {('9', 1): 0, ('9', 2): 0, ('10', 1): 0, ('10', 2): 0, ('9', 'b'): 0, ('10', 'b'): 0}
 for r in rows:
     A = g6_to_adj(r['graph6'])
+    check(r['n'] == str(len(A)), f"{r['graph6']}: CSV order {r['n']} does not match graph order {len(A)}")
     r1, r0, rm = (R_spec_charpoly(A, x) for x in (1, 0, -1))
     check(str(r1) == r['R_plus1'] and str(r0) == r['R_0'] and str(rm) == r['R_minus1'], r['graph6'] + ': CSV value mismatch')
     f1, f2 = r1 < r0, rm > r0
