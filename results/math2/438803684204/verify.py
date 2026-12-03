@@ -88,6 +88,8 @@ allmin = json.load(open(os.path.join(HERE, 'minimisers_all.json')))
 tot = nm = 0
 for key, v in allmin.items():
     n, m = map(int, key.split(',')); lo, hi = (2 * m) // n, -((-2 * m) // n)
+    row = table_rows[(n, m)]
+    check(row['minimiser_g6'] in v['minimisers'], f'{key}: table minimiser is missing from the list')
     mn = mp.mpf(v['min_rho'])
     for g in v['minimisers']:
         A = g6_to_adj(g); deg = [sum(x) for x in A]; tot += 1
@@ -100,7 +102,7 @@ for key, v in allmin.items():
         check(mp.mpf(10) ** -12 < ex < mp.mpf(10) ** -7 and abs(ex - mp.mpf(nmiss['excess'])) < mp.mpf(10) ** -12, f'{key}: near-miss excess wrong')
     if (2 * m) % n == 0:
         check(abs(mn - mp.mpf(2 * m) / n) < mp.mpf(10) ** -20, f'{key}: regular case, minimum should be 2m/n')
-    check(len(v['minimisers']) == int(table_rows[(n, m)]['n_minimisers']), f'{key}: minimiser count differs from the table')
+    check(len(v['minimisers']) == int(row['n_minimisers']), f'{key}: minimiser count differs from the table')
 check(tot == 470 and nm == 5, f'{tot} minimisers and {nm} near-misses listed, expected 470 and 5')
 # one exact tie re-certified here with Sturm sequences (sympy): (n,m) = (10,24), 46 minimisers, rho = 2 + 2*sqrt(2)
 try:
