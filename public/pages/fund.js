@@ -14,10 +14,10 @@ export async function grants() {
   const fq = h('input', { type: 'search', placeholder: 'find a funder', value: sp.get('funder') || '', onchange: (e) => setQuery('funder', e.target.value) });
   return [h('h2', {}, 'grants'),
     h('div', { class: 'facts' }, sep([[h('b', {}, full(g.totals.awards)), ' awards on record from ', h('b', {}, full(g.totals.funders)), ' funders'], [h('b', {}, full(g.totals.active)), ' running now'], [h('b', {}, full(count('open'))), ' calls open'], [h('b', {}, full(count('forthcoming'))), ' announced']])),
-    h('div', { class: 'facts' }, sep([[h('b', {}, usd(m.usd_desc)), ' of declared awards placed in fields by their own text'], [h('b', {}, usd(m.usd_active)), ' of it running'], [h('b', {}, usd(m.usd_traced)), ' traced to specific papers since 2021'], [h('b', {}, usd(m.usd_traced_p)), ' to papers that state an open problem']])),
+    h('div', { class: 'facts' }, sep([[h('b', {}, usd(m.usd_desc)), ' of declared awards placed in fields by their own text'], [h('b', {}, usd(m.usd_active)), ' of it running'], [h('b', {}, usd(m.usd_traced)), ' traced to specific papers since 2021'], [h('b', {}, usd(m.usd_traced_p)), ' to papers with problem statements']])),
     h('p', { class: 'note' }, 'what can be known: calls that are open, and awards that were made. applications that are pending or were rejected are published by almost no funder; the few that authors deposited themselves are listed below.'),
-    h('h3', {}, 'money by open problem ', h('span', { class: 'muted' }, 'an award’s amount is split over the papers it lists as funded; where such a paper states a problem, that share counts toward it')),
-    h('details', {}, h('summary', {}, 'the 150 open problems with the most traced funding'), lazy(api('funded'), (f) => f.rows.map((p) => problemCard(p, { topic: true })))),
+    h('h3', {}, 'funding traced to papers with problem statements ', h('span', { class: 'muted' }, 'each award’s amount is split over the papers it lists as funded; each entry shows one statement from the paper')),
+    h('details', {}, h('summary', {}, 'up to 150 papers ranked by traced funding'), lazy(api('funded'), (f) => f.rows.map((p) => problemCard(p, { topic: true })))),
     h('h3', {}, 'calls ', h('span', { class: 'muted' }, [...new Set(g.calls.map((c) => c.feed))].join(' · ') + ' · fetched ' + (g.calls[0]?.fetched || ''))),
     h('div', { class: 'chips' }, ['open', 'forthcoming'].map((st) => h('a', { class: 'chip' + (status === st ? ' on' : ''), href: 'grants?status=' + st }, st, ' ', h('span', { class: 'num' }, full(count(st)))))),
     h('div', { class: 'filter' }, h('input', { type: 'search', placeholder: 'filter calls', value: q, onchange: (e) => setQuery('q', e.target.value) })),
